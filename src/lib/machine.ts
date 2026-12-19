@@ -1,4 +1,4 @@
-import { guide, licenseNotice, packages, script } from "./guide";
+import { guide, licenseNotice, packages, script, selectionRule } from "./guide";
 import { version } from "../../packages/web/package.json";
 import { DEFAULT_STROKE, ICONS } from "./icons";
 
@@ -18,7 +18,7 @@ export type Node =
 
 export type Section = { id?: string; nodes: Node[] };
 
-const FRAMEWORKS = ["react", "vue", "svelte", "web"];
+const FRAMEWORKS = ["react", "tabs", "vue", "svelte", "web"];
 
 export function machinePage(origin: string): Section[] {
   const url = (path: string) => origin + path;
@@ -66,11 +66,12 @@ export function machinePage(origin: string): Section[] {
     {
       nodes: [
         { kind: "title", text: "Every state, designed" },
+        { kind: "text", text: selectionRule },
         { kind: "item", title: "Default", text: `Calm at rest. Every icon sits on a 24-unit grid with a 2-unit margin and a ${DEFAULT_STROKE} stroke.`, example: "<Heart />" },
         { kind: "item", title: "Hover", text: "A small lift, tilt or nudge tells people the icon is interactive.", example: '<Heart state="hover" />' },
         { kind: "item", title: "Press", text: "Icons squash under the pointer, so taps feel physical.", example: '<Heart state="press" />' },
         { kind: "item", title: "Click", text: "A unique animation per icon: the bell rings, the heart beats, the paper plane flies.", example: '<Bell state="click" />' },
-        { kind: "item", title: "Fill", text: "Set active and the outline floods with color while inner details become cut-outs.", example: "<Home active />" },
+        { kind: "item", title: "Active", text: "Set active and the outline floods with color while inner details become cut-outs.", example: "<Home active />" },
       ],
     },
     {
@@ -91,7 +92,7 @@ export function machinePage(origin: string): Section[] {
       nodes: [
         { kind: "title", text: "Designed to compose" },
         { kind: "text", text: "Pick the package that matches your framework. Styles and registration are included, and icons animate on pointer and keyboard input." },
-        ...frameworks.map((s): Node => ({ kind: "code", label: s.title.toUpperCase(), code: [s.code, s.markup].filter(Boolean).join("\n\n") })),
+        ...frameworks.map((s): Node => ({ kind: "code", label: s.title.toUpperCase(), code: s.code ?? "" })),
       ],
     },
     {

@@ -27,7 +27,7 @@ export default function Documentation() {
         </nav>
         <article className="min-w-0 space-y-10 leading-7">
           <p className="border-l-2 border-accent pl-5">{objective}</p>
-          {sections.map(({id,title,paragraphs,code,markup}) => (
+          {sections.map(({id,title,paragraphs,code}) => (
             <section key={id} id={id} className="scroll-mt-8 space-y-4">
               <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
               {paragraphs.map(text => <p key={text} className="break-words text-muted">{text}</p>)}
@@ -55,9 +55,9 @@ export default function Documentation() {
                   ))}
                 </details>
               )}
-              {id !== "install" && [code,markup].map(block => block && (
-                <pre key={block} className="overflow-x-auto rounded-xl border border-line-strong bg-surface p-5 font-mono text-sm leading-6"><code>{block}</code></pre>
-              ))}
+              {id !== "install" && code && (
+                <pre className="overflow-x-auto rounded-xl border border-line-strong bg-surface p-5 font-mono text-sm leading-6"><code>{code}</code></pre>
+              )}
               {id === "html" && <a href={script} download className="text-sm text-accent">Download browser module ↓</a>}
             </section>
           ))}

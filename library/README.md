@@ -30,18 +30,52 @@ For plain HTML, copy dist/web.js to your site as modern-icon.js and load it with
 
 Import the stylesheet once in your app entry point or Next.js root layout. Without it, icons render without motion.
 
-```tsx
-import "modern-icon-react/styles.css";
-import { Heart } from "modern-icon-react";
+## Like button
 
-export function FavoriteButton() {
+`state` controls motion. `active` controls whether an outline icon stays filled. Your app owns the selection. A click alone never saves it.
+
+```jsx
+"use client";
+import { useState } from "react";
+import "modern-icon-react/styles.css";
+import { Heart, useIconState } from "modern-icon-react";
+
+export function LikeButton() {
+  const [liked, setLiked] = useState(false);
+  const { state, handlers } = useIconState();
   return (
-    <button type="button" aria-label="Add to favorites">
-      <Heart size={24} variant="filled" color="crimson" />
+    <button type="button" {...handlers} aria-pressed={liked}
+      onClick={() => setLiked(value => !value)}>
+      <Heart state={state} active={liked} /> Like
     </button>
   );
 }
 ```
+
+If saving fails, restore the previous value. For one-time actions like Share, omit `active`. React briefly fills an uncontrolled outline on click. Pass `active={false}` to suppress that fill.
+
+## Tab bar
+
+Pass the current pathname from your router to the tab bar. Both links read the same value, so navigating to Saved clears Home. Back and Forward follow the same rule.
+
+```jsx
+import { Home, Bookmark } from "modern-icon-react";
+
+export function TabBar({ currentPath }) {
+  return (
+    <nav aria-label="Main">
+      <a href="/" aria-current={currentPath === "/" ? "page" : undefined}>
+        <Home active={currentPath === "/"} /> Home
+      </a>
+      <a href="/saved" aria-current={currentPath === "/saved" ? "page" : undefined}>
+        <Bookmark active={currentPath === "/saved"} /> Saved
+      </a>
+    </nav>
+  );
+}
+```
+
+## Button motion
 
 Icons respond to pointer interactions by default. For a larger hit area and keyboard animation, attach the handlers to a native button. In Next.js, use a client component for the hook.
 

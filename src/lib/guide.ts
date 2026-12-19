@@ -21,6 +21,8 @@ export const script = "/modern-icon.js";
 export const licenseNotice = "All four packages are MIT licensed. The license covers the code and original artwork. Brand marks belong to their respective owners and are included for identification only.";
 export const objective = "Integrate Modern Icon into the requested part of my web project. Inspect the code first, make the changes, then run the project’s checks.";
 
+export const selectionRule = "The state prop controls motion. The active prop controls whether an outline icon stays filled. Your app owns the selection. A click alone never saves it.";
+
 export function guide(origin = "") {
   return [
     {
@@ -43,21 +45,52 @@ export function guide(origin = "") {
       ).join("\n\n"),
     },
     {
+      id: "selection",
+      title: "Motion and selection",
+      paragraphs: [
+        selectionRule,
+        "Bind active and aria-pressed to the same boolean for a Like button. If saving fails, restore the previous value. For actions like Share or Download, omit active. React can briefly fill an uncontrolled outline during a click. Pass active={false} to keep it outlined.",
+        "In 0.2.0, automatic motion in Vue, Svelte and web components can overwrite the fill. The Vue, Svelte and web examples set state explicitly and return it to idle after the Heart animation. Only the button changes the selection.",
+      ],
+    },
+    {
       id: "react",
       title: "React and Next.js",
       paragraphs: [
         "For React 18 or 19, import the stylesheet once in the app entry or root layout. Use named imports. Icons animate automatically on pointer input. To animate the entire button, put the hook in a client component, spread its handlers on the button and pass state to the icon. Preserve existing actions.",
       ],
       code: `"use client";
+import { useState } from "react";
 import "modern-icon-react/styles.css";
 import { Heart, useIconState } from "modern-icon-react";
 
-export function Favorite() {
+export function LikeButton() {
+  const [liked, setLiked] = useState(false);
   const { state, handlers } = useIconState();
   return (
-    <button type="button" aria-label="Favorite" {...handlers}>
-      <Heart state={state} variant="filled" size={24} />
+    <button type="button" {...handlers} aria-pressed={liked}
+      onClick={() => setLiked(value => !value)}>
+      <Heart state={state} active={liked} /> Like
     </button>
+  );
+}`,
+    },
+    {
+      id: "tabs",
+      title: "Tab bar in React",
+      paragraphs: ["Pass the current pathname from your router to the tab bar. Both links read the same value, so navigating to Saved clears Home. Back and Forward follow the same rule."],
+      code: `import { Home, Bookmark } from "modern-icon-react";
+
+export function TabBar({ currentPath }) {
+  return (
+    <nav aria-label="Main">
+      <a href="/" aria-current={currentPath === "/" ? "page" : undefined}>
+        <Home active={currentPath === "/"} /> Home
+      </a>
+      <a href="/saved" aria-current={currentPath === "/saved" ? "page" : undefined}>
+        <Bookmark active={currentPath === "/saved"} /> Saved
+      </a>
+    </nav>
   );
 }`,
     },
@@ -68,12 +101,24 @@ export function Favorite() {
         "For Vue 3, import components directly in script setup. The package registers the web component and includes motion styles. No compiler configuration is needed. The SVG appears when the browser loads the module.",
       ],
       code: `<script setup>
+import { ref, onUnmounted } from "vue";
 import { Heart } from "modern-icon-vue";
+
+const liked = ref(false);
+const motion = ref("idle");
+let timer;
+function toggleLike() {
+  liked.value = !liked.value;
+  motion.value = "click";
+  clearTimeout(timer);
+  timer = setTimeout(() => { motion.value = "idle"; }, 650);
+}
+onUnmounted(() => clearTimeout(timer));
 </script>
 
 <template>
-  <button type="button" aria-label="Favorite">
-    <Heart :size="24" variant="filled" />
+  <button type="button" :aria-pressed="liked" @click="toggleLike">
+    <Heart :state="motion" :active="liked" /> Like
   </button>
 </template>`,
     },
@@ -84,11 +129,23 @@ import { Heart } from "modern-icon-vue";
         "Use Svelte 5 with a Svelte-aware bundler. Registration and styles are included. The server renders the element and the browser draws the SVG.",
       ],
       code: `<script>
+  import { onDestroy } from "svelte";
   import { Heart } from "modern-icon-svelte";
+
+  let liked = $state(false);
+  let motion = $state("idle");
+  let timer;
+  function toggleLike() {
+    liked = !liked;
+    motion = "click";
+    clearTimeout(timer);
+    timer = setTimeout(() => { motion = "idle"; }, 650);
+  }
+  onDestroy(() => clearTimeout(timer));
 </script>
 
-<button type="button" aria-label="Favorite">
-  <Heart size={24} variant="filled" />
+<button type="button" aria-pressed={liked} onclick={toggleLike}>
+  <Heart state={motion} active={liked} /> Like
 </button>`,
     },
     {
@@ -98,10 +155,26 @@ import { Heart } from "modern-icon-vue";
         "For a bundled app, import only the icons it uses, such as `import \"modern-icon/icons/heart\"`; this registers that icon and keeps unused icon data out of the bundle. Import `modern-icon` only when the app needs to resolve icon names dynamically, because that entry registers the full catalog. The runtime includes animation CSS and needs no React runtime. For SSR, register on the client after mounting. Use attributes on the custom element. It listens to its nearest button or link.",
         "For Angular, add CUSTOM_ELEMENTS_SCHEMA to the consuming standalone component or NgModule and register in the browser entry. For Astro, use a processed script in a shared layout.",
       ],
-      code: `import "modern-icon";`,
-      markup: `<button type="button" aria-label="Favorite">
-  <modern-icon name="heart" variant="filled" size="24"></modern-icon>
-</button>`,
+      code: `<button id="like" type="button" aria-pressed="false">
+  <modern-icon name="heart" state="idle" active="false"></modern-icon>
+  Like
+</button>
+
+<script type="module">
+  import "modern-icon/icons/heart";
+
+  const button = document.querySelector("#like");
+  const heart = button.querySelector("modern-icon");
+  let timer;
+  button.addEventListener("click", () => {
+    const liked = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(liked));
+    heart.setAttribute("active", String(liked));
+    heart.setAttribute("state", "click");
+    clearTimeout(timer);
+    timer = setTimeout(() => heart.setAttribute("state", "idle"), 650);
+  });
+</script>`,
     },
     {
       id: "html",
@@ -143,7 +216,7 @@ export function instructions(origin: string, concise = false) {
     "# Modern Icon", objective,
     ...body.map(section => [
       "## " + section.title, ...section.paragraphs,
-      ...[section.code, section.markup].filter(Boolean).map(code => "```\n" + code + "\n```"),
+      ...(section.code ? ["```\n" + section.code + "\n```"] : []),
       ...(section.id === "install" ? [
         offlineInstall,
         packages.map(({ name, archive }) => `- [${name}](${origin}${archive})`).join("\n"),
