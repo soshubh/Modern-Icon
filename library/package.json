@@ -2,10 +2,12 @@
   "name": "modern-icon-react",
   "version": "0.1.0",
   "description": "Animated SVG icons for React and web components, with standalone SVGs and TypeScript types.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "THIRD-PARTY-MARKS.md"
   ],
   "sideEffects": [
     "**/*.css",

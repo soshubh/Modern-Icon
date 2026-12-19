@@ -868,18 +868,6 @@ export const ICONS: IconDef[] = [
     ],
   },
   {
-    slug: "iconography",
-    name: "Iconography",
-    tags: ["shapes", "symbols", "grid", "design"],
-    root: { hover: "rotate(-6deg)", press: "scale(.9)", click: `mi-rearrange 750ms ${OUT}` },
-    parts: [
-      { id: "square", shapes: [rect(4, 4, 6, 6, "small")] },
-      { id: "circle", shapes: [circle(17, 7, 3)] },
-      { id: "diamond", shapes: [path("M7 13.5 10.5 17 7 20.5 3.5 17Z")] },
-      { id: "plus", shapes: [line(14, 17, 20, 17), line(17, 14, 17, 20)] },
-    ],
-  },
-  {
     slug: "moon",
     name: "Moon",
     tags: ["night", "dark mode", "sleep"],

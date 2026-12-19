@@ -51,12 +51,15 @@ writeFileSync(`${dist}/index.d.ts`, index.join("\n") + "\n");
 
 await build({
   absWorkingDir: process.cwd(),
-  entryPoints: ["src/lib/web.ts"],
+  entryPoints: {
+    web: "src/lib/web.ts",
+    runtime: "src/lib/web-runtime.ts",
+  },
   bundle: true,
   format: "esm",
   target: "es2020",
   loader: { ".css": "text" },
-  outfile: dist + "/web.js",
+  outdir: dist,
   minify: true,
 });
 writeFileSync(dist + "/web.d.ts", `export {};

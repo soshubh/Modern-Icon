@@ -1,4 +1,4 @@
-import { guide, packages, script } from "./guide";
+import { guide, licenseNotice, packages, script } from "./guide";
 import { DEFAULT_STROKE, ICONS } from "./icons";
 
 export type Link = { label: string; href: string; note?: string };
@@ -105,6 +105,7 @@ export function machinePage(origin: string): Section[] {
     {
       nodes: [
         { kind: "title", text: "Packages" },
+        { kind: "text", text: licenseNotice },
         { kind: "table", head: ["Package", "Use with"], rows: packages.map((p) => [p.name, p.label]) },
         { kind: "links", links: packages.map((p) => ({ label: p.name, href: url(p.archive) })) },
       ],

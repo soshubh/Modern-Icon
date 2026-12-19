@@ -16,6 +16,9 @@ export default function Home() {
         <HeroStrip />
       </div>
       <IconLibrary />
+      <footer className="mt-[var(--section-space)] border-t border-line pt-6 text-center text-sm text-muted">
+        Released under the <Link href="/documentation#install" className="text-accent hover:underline">MIT license</Link>.
+      </footer>
       <nav aria-label="Choose audience" className="fixed bottom-5 left-1/2 z-40 flex w-fit -translate-x-1/2 items-center gap-1 rounded-full border border-line-strong bg-surface/95 p-1 text-xs font-medium uppercase tracking-wide text-muted shadow-lg backdrop-blur-md">
         <span aria-current="page" className="flex items-center gap-2 rounded-full bg-accent/10 px-3 py-2 text-accent">
           <span aria-hidden="true">◉</span> Human

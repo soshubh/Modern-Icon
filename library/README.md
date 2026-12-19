@@ -76,7 +76,7 @@ SVG props and refs pass through. Decorative icons are hidden from assistive tech
 
 ## Icons
 
-Heart, Star, Bell, Home, Search, Settings, Bookmark, Trash, Send, Lock, User, Mail, Camera, Cloud, Sun, Download, Iconography.
+Heart, Star, Bell, Home, Search, Settings, Bookmark, Trash, Send, Lock, User, Mail, Camera, Cloud, Sun, Download.
 
 Use named imports or import a single module directly.
 
@@ -94,3 +94,7 @@ import heartUrl from "modern-icon-react/svg/filled/heart.svg";
 ```
 
 You can also copy files from `node_modules/modern-icon-react/dist/svg/outline/` or `filled/` into your public assets. Inline SVG markup inherits text color. SVGs loaded with an image tag use their own color.
+
+## License
+
+[MIT](LICENSE) © 2026 Shubh Singh. [Brand marks](THIRD-PARTY-MARKS.md) belong to their respective owners and are included for identification only.

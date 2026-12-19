@@ -2,13 +2,16 @@
   "name": "modern-icon",
   "version": "0.1.0",
   "description": "Animated outline and filled SVG icons for JavaScript.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "THIRD-PARTY-MARKS.md"
   ],
   "sideEffects": [
-    "./dist/web.js"
+    "./dist/web.js",
+    "./dist/icons/*.js"
   ],
   "main": "./dist/web.js",
   "types": "./dist/web.d.ts",
@@ -16,7 +19,8 @@
     ".": {
       "types": "./dist/web.d.ts",
       "default": "./dist/web.js"
-    }
+    },
+    "./icons/*": "./dist/icons/*.js"
   },
   "scripts": {
     "prepack": "node ../../scripts/build-icons.mjs"

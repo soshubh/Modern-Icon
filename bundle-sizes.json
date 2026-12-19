@@ -1,18 +1,22 @@
 {
   "modern-icon": {
-    "minified": 15071,
-    "gzip": 4823
+    "minified": 105041,
+    "gzip": 34648
+  },
+  "modern-icon-heart": {
+    "minified": 34909,
+    "gzip": 7639
   },
   "modern-icon-react": {
-    "minified": 7930,
-    "gzip": 2690
+    "minified": 27667,
+    "gzip": 6618
   },
   "modern-icon-vue": {
-    "minified": 15242,
-    "gzip": 4902
+    "minified": 35099,
+    "gzip": 7722
   },
   "modern-icon-svelte": {
-    "minified": 15501,
-    "gzip": 5038
+    "minified": 35404,
+    "gzip": 7886
   }
 }

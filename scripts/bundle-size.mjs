@@ -8,6 +8,7 @@ const update = process.argv.includes("--update");
 const previous = update ? {} : JSON.parse(readFileSync(baseline, "utf8"));
 const entries = {
   "modern-icon": 'import "modern-icon";',
+  "modern-icon-heart": 'import "modern-icon/icons/heart";',
   "modern-icon-react": 'import "modern-icon-react/styles.css"; export { Heart } from "modern-icon-react";',
   "modern-icon-vue": 'export { Heart } from "modern-icon-vue";',
   "modern-icon-svelte": 'export { Heart } from "modern-icon-svelte";',

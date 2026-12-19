@@ -11,6 +11,7 @@ export const packages = [
   { label: "Svelte 5 / SvelteKit", pkg: svelte },
 ].map(({ label, pkg }) => ({ label, name: pkg.name, archive: `/${pkg.name}-${pkg.version}.tgz` }));
 export const script = "/modern-icon.js";
+export const licenseNotice = "All four packages are MIT licensed. The license covers the code and original artwork. Brand marks belong to their respective owners and are included for identification only.";
 export const objective = "Integrate Modern Icon into the requested part of my web project. Inspect the code first, make the changes, then run the project’s checks.";
 
 export function guide(origin = "") {
@@ -27,6 +28,7 @@ export function guide(origin = "") {
       id: "install",
       title: "Install the library",
       paragraphs: [
+        licenseNotice,
         "Reuse a compatible existing installation. Otherwise select just one archive below and use the workspace’s package manager. Skip installation for standalone HTML. For local or inaccessible URLs, obtain the matching archive, save it in vendor/ and install from that relative path. Avoid localhost dependencies in lockfiles.",
       ],
       code: packages.map(({ label, archive }) =>
@@ -86,7 +88,7 @@ import { Heart } from "modern-icon-vue";
       id: "web",
       title: "Web components",
       paragraphs: [
-        "Import the registration module once in browser code. It includes the animation CSS and needs no React runtime. For SSR, register on the client after mounting. Use attributes on the custom element. It listens to its nearest button or link.",
+        "For a bundled app, import only the icons it uses, such as `import \"modern-icon/icons/heart\"`; this registers that icon and keeps unused icon data out of the bundle. Import `modern-icon` only when the app needs to resolve icon names dynamically, because that entry registers the full catalog. The runtime includes animation CSS and needs no React runtime. For SSR, register on the client after mounting. Use attributes on the custom element. It listens to its nearest button or link.",
         "For Angular, add CUSTOM_ELEMENTS_SCHEMA to the consuming standalone component or NgModule and register in the browser entry. For Astro, use a processed script in a shared layout.",
       ],
       code: `import "modern-icon";`,

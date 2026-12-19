@@ -29,17 +29,33 @@ Development startup and production builds regenerate the browser module and inst
 
 ## Bundle size monitoring
 
-Use Node 24 and run `npm run size`. The check rebuilds the workspaces, minifies consumer imports with esbuild and compares gzip bytes with `bundle-sizes.json`. React includes Heart and the motion stylesheet. Vue and Svelte import Heart, which registers the bundled web component with the full catalog. JavaScript registers the full catalog directly. Framework runtimes are external. CSS and JS are compressed separately. These figures measure browser payloads and exclude npm archive metadata.
+Use Node 24 and run `npm run size`. The check rebuilds the workspaces, minifies consumer imports with esbuild and compares gzip bytes with `bundle-sizes.json`. Each framework example imports Heart with its motion styles. JavaScript measures both Heart alone and the full catalog. Framework runtimes are external. CSS and JS are compressed separately. These figures measure browser payloads and exclude npm archive metadata.
 
 Each package may grow by up to 10% above its recorded gzip baseline, rounded up to a whole byte. Exceeding any limit exits with a failure. The Bundle size GitHub Actions workflow runs on pull requests and pushes to main. Review the table in the job summary. For an intentional change, run `npm run size:update` and review the baseline diff before committing it.
 
 ## Release with Changesets
 
-The gallery is a private workspace root. The four published package names form a fixed group in `.changeset/config.json`. They take the highest requested version bump together. Confirm package ownership and licensing before public distribution. All four manifests initially use UNLICENSED.
+The gallery is a private workspace root. The four packages form a fixed group in `.changeset/config.json`. They take the highest requested version bump together.
 
 1. Run `npm run changeset` and select the packages whose changelogs should describe your change. Select all four for a shared icon or animation. Choose the bump and write a user-facing summary. Commit the generated Markdown file with the change.
 2. Run `npm run release:status` to preview the plan. Use `npm run release:version` when ready to consume pending changesets, update versions, changelogs and the lockfile, and rebuild downloads. Review and commit the generated changes.
-3. Run `npm run lint`, `npm run test:icons`, `npm run test:packages` and `npm run size`. Preview an archive with `npm publish ./packages/vue --dry-run` or substitute another package directory from the table.
+3. All four packages use MIT. Review the included third-party marks notice and confirm package ownership before public distribution. Run `npm run lint`, `npm run test:icons`, `npm run test:packages` and `npm run size`. Preview an archive with `npm publish ./packages/vue --dry-run` or substitute another package directory from the table.
 4. Only for an authorized public release, authenticate with `npm login` and run `npm run release:publish` from a clean checkout. It rebuilds and checks sizes before publishing unpublished workspace versions and creating local Git tags. npm lifecycle scripts are disabled for that publish step because parallel prepack hooks would otherwise rebuild the same files. Review tags before pushing.
 
 The size workflow never publishes packages.
+
+Current browser payloads, measured with the default minified and gzip pipeline:
+
+| Import pattern | Minified | Gzip |
+| --- | ---: | ---: |
+| JavaScript full catalog (`import "modern-icon"`) | 105.1 KB | 34.7 KB |
+| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 34.9 KB | 7.7 KB |
+| React Heart + styles | 27.7 KB | 6.6 KB |
+| Vue Heart | 35.1 KB | 7.7 KB |
+| Svelte Heart | 35.4 KB | 7.9 KB |
+
+The JavaScript package supports per-icon imports; Vue and Svelte include the shared renderer once and only the imported icon definitions. Framework runtimes are excluded. Run `npm run size` to compare against the tracked baseline and see the current CI budget status.
+
+## License and third-party marks
+
+The code and original icon artwork are available under the [MIT License](LICENSE). Brand icons are included for identification; their marks remain the property of their respective owners. See [THIRD-PARTY-MARKS.md](THIRD-PARTY-MARKS.md).
