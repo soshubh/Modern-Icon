@@ -32,7 +32,9 @@ Import the stylesheet once in your app entry point or Next.js root layout. Witho
 
 ## Like button
 
-`state` controls motion. `active` controls whether an outline icon stays filled. Your app owns the selection. A click alone never saves it.
+`state` controls motion. Your app controls selection. On outline icons, `active=true` keeps the icon filled and `active=false` keeps it outlined throughout hover, press, click and idle. The filled variant stays filled either way.
+
+Bind `active` and `aria-pressed` to the same value. The first click selects the icon and the second clears it.
 
 ```jsx
 "use client";
@@ -52,7 +54,7 @@ export function LikeButton() {
 }
 ```
 
-If saving fails, restore the previous value. For one-time actions like Share, omit `active`. React briefly fills an uncontrolled outline on click. Pass `active={false}` to suppress that fill.
+If saving fails, restore the previous value. React briefly fills an outline on click when you omit `active`. Pass `active={false}` for actions like Share that should stay outlined.
 
 ## Tab bar
 

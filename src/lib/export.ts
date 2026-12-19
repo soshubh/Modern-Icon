@@ -112,5 +112,5 @@ export function buildPrompt(icon: IconDef, { variant, color, strokeWidth }: Expo
   ].join(", ");
   return `Add the Modern Icon "${icon.name}" (${icon.tags.join(", ")}) to this project: ${style}.
 Use the package that matches the framework: <${icon.name} /> from modern-icon-react, modern-icon-vue or modern-icon-svelte, or <modern-icon name="${icon.slug}"> for plain HTML.
-Follow the setup guide at ${origin}/llms-full.txt. Keep its hover, press and click animations. Use active={true} for selected icons that should stay filled, and active={false} to clear the selection. Give icon-only buttons an accessible label.`;
+Follow the setup guide at ${origin}/llms-full.txt. Keep its hover, press and click animations. Bind active to the app’s selection. True keeps an outline filled and false keeps it outlined throughout the animation. The filled variant always stays filled. Give icon-only buttons an accessible label.`;
 }

@@ -4,29 +4,22 @@ Install with `npm install modern-icon-svelte`.
 
 ## Like button
 
-`state` controls motion. `active` controls whether an outline icon stays filled. Your app owns the selection. A click alone never saves it.
+`state` controls motion. Your app controls selection. On outline icons, `active=true` keeps the icon filled and `active=false` keeps it outlined throughout hover, press, click and idle. The filled variant stays filled either way.
 
-In 0.2.0, automatic motion can overwrite the fill. This example controls `state` explicitly, so the Heart stays selected when motion returns to `idle`.
+With 0.2.1 or later, omit `state` for automatic motion. The example works with any icon. The first click selects it and the second clears it.
 
 ```svelte
 <script>
-  import { onDestroy } from "svelte";
   import { Heart } from "modern-icon-svelte";
 
   let liked = $state(false);
-  let motion = $state("idle");
-  let timer;
   function toggleLike() {
     liked = !liked;
-    motion = "click";
-    clearTimeout(timer);
-    timer = setTimeout(() => { motion = "idle"; }, 650);
   }
-  onDestroy(() => clearTimeout(timer));
 </script>
 
 <button type="button" aria-pressed={liked} onclick={toggleLike}>
-  <Heart state={motion} active={liked} /> Like
+  <Heart active={liked} /> Like
 </button>
 ```
 

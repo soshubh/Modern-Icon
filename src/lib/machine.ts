@@ -71,7 +71,7 @@ export function machinePage(origin: string): Section[] {
         { kind: "item", title: "Hover", text: "A small lift, tilt or nudge tells people the icon is interactive.", example: '<Heart state="hover" />' },
         { kind: "item", title: "Press", text: "Icons squash under the pointer, so taps feel physical.", example: '<Heart state="press" />' },
         { kind: "item", title: "Click", text: "A unique animation per icon: the bell rings, the heart beats, the paper plane flies.", example: '<Bell state="click" />' },
-        { kind: "item", title: "Active", text: "Set active and the outline floods with color while inner details become cut-outs.", example: "<Home active />" },
+        { kind: "item", title: "Active", text: "Bind active to the current route or toggle value. Clicking animates the icon without changing that value.", example: "<Home active={isHome} />" },
       ],
     },
     {

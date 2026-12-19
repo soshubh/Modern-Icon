@@ -40,6 +40,9 @@ try {
       const slug = name.toLowerCase();
       const entry = await import("modern-icon-react/icons/" + slug);
       assert.equal(entry[name], icons[name]);
+      const selected = renderToStaticMarkup(createElement(entry[name], { active: true }));
+      assert.ok(selected.includes("mi-liquid"), name + " needs a selectable fill");
+
       for (const variant of ["outline", "filled"]) {
         const url = import.meta.resolve("modern-icon-react/svg/" + variant + "/" + slug + ".svg");
         const svg = readFileSync(new URL(url), "utf8");

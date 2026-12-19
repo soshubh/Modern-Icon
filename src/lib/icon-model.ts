@@ -121,8 +121,8 @@ export function shapeAttributes(s: Shape, mode: Variant | "mask", sw: number) {
   } else if (s.role === "knock") {
     attrs.fill = "currentColor";
     attrs.stroke = "none";
-    if (s.bare) attrs.transform = s.bare;
   }
+  if (mode === "outline" && s.bare) attrs.transform = s.bare;
   if (s.swMul) attrs.strokeWidth = sw * s.swMul;
   return attrs;
 }

@@ -448,28 +448,33 @@
   72% { transform: scaleX(1.12); }
 }
 
+/* Keep moving cut-outs inside the rounded plate. */
+.mi mask {
+  --mi-travel: 0.55;
+}
+
 @keyframes mi-arrowleft-shaft {
-  18% { transform: translate(1.5px,0px); }
-  50% { transform: translate(-3px,0px) scaleX(.86); }
-  75% { transform: translate(.5px,0px); }
+  18% { transform: translate(calc(1.5px * var(--mi-travel, 1)), 0px); }
+  50% { transform: translate(calc(-3px * var(--mi-travel, 1)), 0px) scaleX(.86); }
+  75% { transform: translate(calc(.5px * var(--mi-travel, 1)), 0px); }
 }
 
 @keyframes mi-arrowright-shaft {
-  18% { transform: translate(-1.5px,0px); }
-  50% { transform: translate(3px,0px) scaleX(.86); }
-  75% { transform: translate(-.5px,0px); }
+  18% { transform: translate(calc(-1.5px * var(--mi-travel, 1)), 0px); }
+  50% { transform: translate(calc(3px * var(--mi-travel, 1)), 0px) scaleX(.86); }
+  75% { transform: translate(calc(-.5px * var(--mi-travel, 1)), 0px); }
 }
 
 @keyframes mi-arrowup-shaft {
-  20% { transform: translate(0px,2px) scaleY(.8); }
-  52% { transform: translate(0px,-3px) scaleY(.9); }
-  76% { transform: translate(0px,.5px); }
+  20% { transform: translate(0px, calc(2px * var(--mi-travel, 1))) scaleY(.8); }
+  52% { transform: translate(0px, calc(-3px * var(--mi-travel, 1))) scaleY(.9); }
+  76% { transform: translate(0px, calc(.5px * var(--mi-travel, 1))); }
 }
 
 @keyframes mi-arrowdown-shaft {
-  16% { transform: translate(0px,-2px); }
-  45% { transform: translate(0px,3px) scaleY(.78); }
-  70% { transform: translate(0px,-.8px); }
+  16% { transform: translate(0px, calc(-2px * var(--mi-travel, 1))); }
+  45% { transform: translate(0px, calc(3px * var(--mi-travel, 1))) scaleY(.78); }
+  70% { transform: translate(0px, calc(-.8px * var(--mi-travel, 1))); }
 }
 
 @keyframes mi-menu-top {
@@ -566,31 +571,31 @@
 }
 
 @keyframes mi-login-arrow {
-  22% { transform: translate(-2px,0px); }
-  55% { transform: translate(3px,0px) scaleX(.7); }
-  75% { transform: translate(3px,0px) scaleX(.7); }
+  22% { transform: translate(calc(-2px * var(--mi-travel, 1)), 0px); }
+  55% { transform: translate(calc(3px * var(--mi-travel, 1)), 0px) scaleX(.7); }
+  75% { transform: translate(calc(3px * var(--mi-travel, 1)), 0px) scaleX(.7); }
 }
 
 @keyframes mi-logout-arrow {
-  18% { transform: translate(-2px,0px); }
-  48% { transform: translate(5px,0px) scaleX(.6); }
-  72% { transform: translate(-.5px,0px); }
+  18% { transform: translate(calc(-2px * var(--mi-travel, 1)), 0px); }
+  48% { transform: translate(calc(5px * var(--mi-travel, 1)), 0px) scaleX(.6); }
+  72% { transform: translate(calc(-.5px * var(--mi-travel, 1)), 0px); }
 }
 
 @keyframes mi-externallink-arrow {
-  22% { transform: translate(-3px,3px); }
-  56% { transform: translate(2px,-2px); }
-  78% { transform: translate(-.5px,.5px); }
+  22% { transform: translate(calc(-3px * var(--mi-travel, 1)), calc(3px * var(--mi-travel, 1))); }
+  56% { transform: translate(calc(2px * var(--mi-travel, 1)), calc(-2px * var(--mi-travel, 1))); }
+  78% { transform: translate(calc(-.5px * var(--mi-travel, 1)), calc(.5px * var(--mi-travel, 1))); }
 }
 
 @keyframes mi-link-left {
-  35% { transform: translate(-2px,0px); }
-  60% { transform: translate(1px,0px); }
+  35% { transform: translate(calc(-2px * var(--mi-travel, 1)), 0px); }
+  60% { transform: translate(calc(1px * var(--mi-travel, 1)), 0px); }
 }
 
 @keyframes mi-link-right {
-  35% { transform: translate(2px,0px); }
-  60% { transform: translate(-1px,0px); }
+  35% { transform: translate(calc(2px * var(--mi-travel, 1)), 0px); }
+  60% { transform: translate(calc(-1px * var(--mi-travel, 1)), 0px); }
 }
 
 @keyframes mi-link-bridge {
@@ -822,13 +827,13 @@
 }
 
 @keyframes mi-code-left {
-  25% { transform: translate(1.8px,0px); }
-  54% { transform: translate(-1.8px,0px); }
+  25% { transform: translate(calc(1.8px * var(--mi-travel, 1)), 0px); }
+  54% { transform: translate(calc(-1.8px * var(--mi-travel, 1)), 0px); }
 }
 
 @keyframes mi-code-right {
-  25% { transform: translate(-1.8px,0px); }
-  54% { transform: translate(1.8px,0px); }
+  25% { transform: translate(calc(-1.8px * var(--mi-travel, 1)), 0px); }
+  54% { transform: translate(calc(1.8px * var(--mi-travel, 1)), 0px); }
 }
 
 @keyframes mi-code-slash {

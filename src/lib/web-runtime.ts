@@ -161,7 +161,6 @@ function defineElement() {
       const target = this.closest("button,a[href],[role=button]") ?? this;
       this.interaction = createInteraction(state => {
         svg.dataset.s = state;
-        if (variant === "outline") svg.dataset.active = String(state === "click");
       }, icon.clickMs);
       const h = this.interaction.handlers;
       target.addEventListener("pointerenter", h.onPointerEnter, options);

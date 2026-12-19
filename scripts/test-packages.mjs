@@ -69,6 +69,24 @@ try {
     await page.locator("button").click();
     assert.equal(await svg.getAttribute("data-s"), "click");
     assert.equal(await svg.locator("g").first().evaluate(node => getComputedStyle(node).animationName), "mi-beat");
+    // Automatic motion must preserve the app's selection through click → idle.
+    await page.mouse.move(0, 0);
+    const icon = page.locator("modern-icon");
+    await icon.evaluate(el => {
+      el.setAttribute("variant", "outline");
+      el.setAttribute("active", "true");
+    });
+    await page.locator("button").focus();
+    for (const active of ["true", "false"]) {
+      await icon.evaluate((el, value) => el.setAttribute("active", value), active);
+      await page.keyboard.down("Space");
+      assert.equal(await svg.getAttribute("data-active"), active, target + " press");
+      await page.keyboard.up("Space");
+      assert.equal(await svg.getAttribute("data-s"), "click");
+      assert.equal(await svg.getAttribute("data-active"), active, target + " click");
+      await icon.locator('svg[data-s="idle"]').waitFor();
+      assert.equal(await svg.getAttribute("data-active"), active, target + " idle");
+    }
     await page.close();
     console.log(target, "rendered and animated from the installed archive");
   }

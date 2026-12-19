@@ -4,30 +4,24 @@ Install with `npm install modern-icon-vue`.
 
 ## Like button
 
-`state` controls motion. `active` controls whether an outline icon stays filled. Your app owns the selection. A click alone never saves it.
+`state` controls motion. Your app controls selection. On outline icons, `active=true` keeps the icon filled and `active=false` keeps it outlined throughout hover, press, click and idle. The filled variant stays filled either way.
 
-In 0.2.0, automatic motion can overwrite the fill. This example controls `state` explicitly, so the Heart stays selected when motion returns to `idle`.
+With 0.2.1 or later, omit `state` for automatic motion. The example works with any icon. The first click selects it and the second clears it.
 
 ```vue
 <script setup>
-import { ref, onUnmounted } from "vue";
+import { ref } from "vue";
 import { Heart } from "modern-icon-vue";
 
 const liked = ref(false);
-const motion = ref("idle");
-let timer;
 function toggleLike() {
   liked.value = !liked.value;
-  motion.value = "click";
-  clearTimeout(timer);
-  timer = setTimeout(() => { motion.value = "idle"; }, 650);
 }
-onUnmounted(() => clearTimeout(timer));
 </script>
 
 <template>
   <button type="button" :aria-pressed="liked" @click="toggleLike">
-    <Heart :state="motion" :active="liked" /> Like
+    <Heart :active="liked" /> Like
   </button>
 </template>
 ```

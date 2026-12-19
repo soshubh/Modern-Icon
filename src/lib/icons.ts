@@ -356,17 +356,32 @@ const dot = (x: number, y: number) => circle(x, y, 1, "knock");
 const screen = () => rect(3.5, 4.5, 17, 12, "medium");
 const speaker = () => path("M4 10a1 1 0 0 1 1-1h2l4.4-3.52A1 1 0 0 1 13 6.3v11.4a1 1 0 0 1-1.6.78L7 15H5a1 1 0 0 1-1-1Z");
 
+// Open strokes have no interior. Keep their outline and animate the same paths
+// as cut-outs in the existing rounded plate when selected or filled.
+function platedSymbol(name: string, tags: string[], parts: IconDef["parts"]): IconDef {
+  const marks = parts.map(part => ({
+    ...part,
+    shapes: part.shapes.map((shape): Shape => ({
+      ...shape,
+      role: "knockLine",
+      attrs: { ...shape.attrs, transform: grow(0.7) },
+      bare: "scale(1)",
+    })),
+  }));
+  return symbol(name, tags, [{ id: "plate", shapes: [plate()] }, ...marks], bloom);
+}
+
 const navigation: IconDef[] = [
-  symbol("ArrowLeft", ["back", "previous", "arrow left"], [
+  platedSymbol("ArrowLeft", ["back", "previous", "arrow left"], [
     moving("shaft", [ink("M19 12H5M11 6l-6 6 6 6")], "translate(-1.5px,0px)", "arrowleft-shaft"),
   ]),
-  symbol("ArrowRight", ["next", "forward", "arrow right"], [
+  platedSymbol("ArrowRight", ["next", "forward", "arrow right"], [
     moving("shaft", [ink("M5 12h14M13 6l6 6-6 6")], "translate(1.5px,0px)", "arrowright-shaft"),
   ]),
-  symbol("ArrowUp", ["top", "increase", "arrow up"], [
+  platedSymbol("ArrowUp", ["top", "increase", "arrow up"], [
     moving("shaft", [ink("M12 19V5M6 11l6-6 6 6")], "translate(0px,-1.5px)", "arrowup-shaft"),
   ]),
-  symbol("ArrowDown", ["bottom", "decrease", "arrow down"], [
+  platedSymbol("ArrowDown", ["bottom", "decrease", "arrow down"], [
     moving("shaft", [ink("M12 5v14M6 13l6 6 6-6")], "translate(0px,1.5px)", "arrowdown-shaft"),
   ]),
   symbol("Menu", ["hamburger", "navigation", "drawer"], [
@@ -418,19 +433,19 @@ const utility: IconDef[] = [
     moving("stroke", [groove("M12 9v4")], "translate(0px,-1px)", "alert-stroke"),
     moving("point", [dot(12, 16.25)], "scale(1.2)", "alert-point", "12px 16.25px"),
   ]),
-  symbol("Login", ["sign in", "enter", "access"], [
+  platedSymbol("Login", ["sign in", "enter", "access"], [
     { id: "door", shapes: [ink("M12 4h5a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-5")] },
     moving("arrow", [ink("M4 12h10M10.5 8.5 14 12l-3.5 3.5")], "translate(1.5px,0px)", "login-arrow"),
   ]),
-  symbol("Logout", ["sign out", "exit", "leave"], [
+  platedSymbol("Logout", ["sign out", "exit", "leave"], [
     { id: "door", shapes: [ink("M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h5")] },
     moving("arrow", [ink("M10 12h10M16.5 8.5 20 12l-3.5 3.5")], "translate(1px,0px)", "logout-arrow"),
   ]),
-  symbol("ExternalLink", ["external link", "open", "new tab"], [
+  platedSymbol("ExternalLink", ["external link", "open", "new tab"], [
     { id: "frame", shapes: [ink("M10 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3")] },
     moving("arrow", [ink("M11 13l8-8M14 5h5v5")], "translate(1px,-1px)", "externallink-arrow"),
   ]),
-  symbol("Link", ["url", "chain", "hyperlink"], [
+  platedSymbol("Link", ["url", "chain", "hyperlink"], [
     moving("left", [ink("M10 8H8a4 4 0 0 0 0 8h2")], "translate(-1px,0px)", "link-left"),
     moving("right", [ink("M14 8h2a4 4 0 0 1 0 8h-2")], "translate(1px,0px)", "link-right"),
     moving("bridge", [line(9, 12, 15, 12)], "scaleX(1.15)", "link-bridge"),
@@ -535,7 +550,7 @@ const technology: IconDef[] = [
     moving("prompt", [groove("M7.5 9l3 3-3 3")], "translate(1px,0px)", "terminal-prompt"),
     moving("cursor", [groove("M13.5 15H17")], "scaleX(1.25)", "terminal-cursor", "15px 15px"),
   ], sweep),
-  symbol("Code", ["developer", "html", "syntax"], [
+  platedSymbol("Code", ["developer", "html", "syntax"], [
     moving("left", [ink("M7 8l-3.5 4L7 16")], "translate(-1px,0px)", "code-left"),
     moving("right", [ink("M17 8l3.5 4-3.5 4")], "translate(1px,0px)", "code-right"),
     moving("slash", [ink("M14 5l-4 14")], "rotate(16deg)", "code-slash"),

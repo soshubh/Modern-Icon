@@ -21,7 +21,7 @@ export const script = "/modern-icon.js";
 export const licenseNotice = "All four packages are MIT licensed. The license covers the code and original artwork. Brand marks belong to their respective owners and are included for identification only.";
 export const objective = "Integrate Modern Icon into the requested part of my web project. Inspect the code first, make the changes, then run the project’s checks.";
 
-export const selectionRule = "The state prop controls motion. The active prop controls whether an outline icon stays filled. Your app owns the selection. A click alone never saves it.";
+export const selectionRule = "In 0.2.1, state controls motion and your app controls selection. On outline icons, active=true keeps the icon filled and active=false keeps it outlined through hover, press, click and idle. The filled variant stays filled either way.";
 
 export function guide(origin = "") {
   return [
@@ -49,8 +49,8 @@ export function guide(origin = "") {
       title: "Motion and selection",
       paragraphs: [
         selectionRule,
-        "Bind active and aria-pressed to the same boolean for a Like button. If saving fails, restore the previous value. For actions like Share or Download, omit active. React can briefly fill an uncontrolled outline during a click. Pass active={false} to keep it outlined.",
-        "In 0.2.0, automatic motion in Vue, Svelte and web components can overwrite the fill. The Vue, Svelte and web examples set state explicitly and return it to idle after the Heart animation. Only the button changes the selection.",
+        "Bind active and aria-pressed to the same boolean on a toggle. The first click selects the icon and the second clears it. Both clicks animate. If saving fails, restore the previous value.",
+        "Omit state for automatic motion. For actions like Share or Download, set active to false to keep the outline. React briefly fills an outline on click when active is omitted.",
       ],
     },
     {
@@ -101,24 +101,18 @@ export function TabBar({ currentPath }) {
         "For Vue 3, import components directly in script setup. The package registers the web component and includes motion styles. No compiler configuration is needed. The SVG appears when the browser loads the module.",
       ],
       code: `<script setup>
-import { ref, onUnmounted } from "vue";
+import { ref } from "vue";
 import { Heart } from "modern-icon-vue";
 
 const liked = ref(false);
-const motion = ref("idle");
-let timer;
 function toggleLike() {
   liked.value = !liked.value;
-  motion.value = "click";
-  clearTimeout(timer);
-  timer = setTimeout(() => { motion.value = "idle"; }, 650);
 }
-onUnmounted(() => clearTimeout(timer));
 </script>
 
 <template>
   <button type="button" :aria-pressed="liked" @click="toggleLike">
-    <Heart :state="motion" :active="liked" /> Like
+    <Heart :active="liked" /> Like
   </button>
 </template>`,
     },
@@ -129,23 +123,16 @@ onUnmounted(() => clearTimeout(timer));
         "Use Svelte 5 with a Svelte-aware bundler. Registration and styles are included. The server renders the element and the browser draws the SVG.",
       ],
       code: `<script>
-  import { onDestroy } from "svelte";
   import { Heart } from "modern-icon-svelte";
 
   let liked = $state(false);
-  let motion = $state("idle");
-  let timer;
   function toggleLike() {
     liked = !liked;
-    motion = "click";
-    clearTimeout(timer);
-    timer = setTimeout(() => { motion = "idle"; }, 650);
   }
-  onDestroy(() => clearTimeout(timer));
 </script>
 
 <button type="button" aria-pressed={liked} onclick={toggleLike}>
-  <Heart state={motion} active={liked} /> Like
+  <Heart active={liked} /> Like
 </button>`,
     },
     {
@@ -156,7 +143,7 @@ onUnmounted(() => clearTimeout(timer));
         "For Angular, add CUSTOM_ELEMENTS_SCHEMA to the consuming standalone component or NgModule and register in the browser entry. For Astro, use a processed script in a shared layout.",
       ],
       code: `<button id="like" type="button" aria-pressed="false">
-  <modern-icon name="heart" state="idle" active="false"></modern-icon>
+  <modern-icon name="heart" active="false"></modern-icon>
   Like
 </button>
 
@@ -165,14 +152,10 @@ onUnmounted(() => clearTimeout(timer));
 
   const button = document.querySelector("#like");
   const heart = button.querySelector("modern-icon");
-  let timer;
   button.addEventListener("click", () => {
     const liked = button.getAttribute("aria-pressed") !== "true";
     button.setAttribute("aria-pressed", String(liked));
     heart.setAttribute("active", String(liked));
-    heart.setAttribute("state", "click");
-    clearTimeout(timer);
-    timer = setTimeout(() => heart.setAttribute("state", "idle"), 650);
   });
 </script>`,
     },
@@ -203,7 +186,7 @@ onUnmounted(() => clearTimeout(timer));
       id: "verify",
       title: "Verify the result",
       paragraphs: [
-        "Check outline and filled rendering, inherited color, pointer and keyboard interactions, reduced motion and hydration. Run the app’s type check, lint, tests and production build where available. Report changed files and any unverified behavior. Keep unrelated icons and dependencies intact.",
+        "Verify that selected icons stay filled and inactive icons stay outlined after click returns to idle. Check both directions of a toggle, inherited color, pointer and keyboard interactions, reduced motion and hydration. Run the app’s type check, lint, tests and production build where available. Report changed files and any unverified behavior. Keep unrelated icons and dependencies intact.",
       ],
     },
   ];
@@ -211,7 +194,7 @@ onUnmounted(() => clearTimeout(timer));
 
 export function instructions(origin: string, concise = false) {
   const sections = guide(origin);
-  const body = concise ? sections.slice(0, 2) : sections;
+  const body = concise ? sections.filter(section => ["detect", "install", "selection"].includes(section.id)) : sections;
   return [
     "# Modern Icon", objective,
     ...body.map(section => [
