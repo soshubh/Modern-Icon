@@ -72,6 +72,11 @@ body {
   }
 }
 
+/* The machine view lists its own navigation as text. */
+body:has(main[data-machine]) > header {
+  display: none;
+}
+
 /* Click previews remount each cycle. Start their fills in sync with the staggered motion. */
 @media (prefers-reduced-motion: no-preference) {
   #library .mi[data-s="click"][data-active="true"] .mi-liquid {

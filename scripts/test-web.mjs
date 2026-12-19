@@ -268,7 +268,16 @@ try {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await activeStep.waitFor();
   assert.deepEqual(errors, []);
-  await page.getByRole("link", { name: "For AI" }).click();
+  await page.goto("/ai");
+  assert.equal(await page.locator("body > header").isVisible(), false);
+  await page.getByRole("button", { name: "Copy page as Markdown" }).click();
+  await page.getByRole("button", { name: "Page copied" }).waitFor();
+  const machine = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(machine, /\[llms-full\.txt\]\(http:\/\/localhost:\d+\/llms-full\.txt\)/);
+  assert.ok(machine.includes("Instagram · YouTube"));
+  assert.equal(await page.getByRole("navigation", { name: "View" }).getByRole("link", { name: "HUMAN" }).getAttribute("href"), "/");
+  await page.getByRole("link", { name: "[READ THE DOCS]" }).first().click();
+  await page.getByRole("link", { name: "Documentation" }).first().waitFor();
   await page.getByRole("button", { name: "Copy AI instructions" }).click();
   await page.getByText("Instructions copied").waitFor();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
