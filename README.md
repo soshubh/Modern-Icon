@@ -9,7 +9,7 @@ The gallery and four packages share icon definitions, interaction logic and moti
 | modern-icon-vue | Vue 3 and Nuxt | [packages/vue](packages/vue/README.md) |
 | modern-icon-svelte | Svelte 5 and SvelteKit | [packages/svelte](packages/svelte/README.md) |
 
-Install only the package for your renderer. Before publication, use a local archive such as `npm install ./vendor/modern-icon-vue-0.1.0.tgz`. The Vue and Svelte adapters include the web component and its CSS. React retains its existing /web compatibility entry point.
+Install only the package for your renderer. Before publication, use a local archive such as `npm install ./vendor/modern-icon-vue-0.2.0.tgz`. The Vue and Svelte adapters include the web component and its CSS. React retains its existing /web compatibility entry point.
 
 ## Development
 
@@ -44,7 +44,9 @@ The gallery is a private workspace root. The four packages form a fixed group in
 
 The size workflow never publishes packages.
 
-Current browser payloads, measured with the default minified and gzip pipeline:
+The React Heart component with motion styles totals **6.6 KB gzip**, excluding React. The full JavaScript web component with all 133 icons and animations totals **34.7 KB gzip**.
+
+These measurements use decimal KB and exclude framework runtimes. JavaScript and CSS are compressed separately and their gzip sizes are added together.
 
 | Import pattern | Minified | Gzip |
 | --- | ---: | ---: |
@@ -54,7 +56,7 @@ Current browser payloads, measured with the default minified and gzip pipeline:
 | Vue Heart | 35.1 KB | 7.7 KB |
 | Svelte Heart | 35.4 KB | 7.9 KB |
 
-The JavaScript package supports per-icon imports; Vue and Svelte include the shared renderer once and only the imported icon definitions. Framework runtimes are excluded. Run `npm run size` to compare against the tracked baseline and see the current CI budget status.
+The JavaScript package supports per-icon imports. Vue and Svelte include the shared renderer once and only the imported icon definitions. Run `npm run size` to check for regressions. A passing result means gzip size is within 10% growth of the committed baseline.
 
 ## License and third-party marks
 

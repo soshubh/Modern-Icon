@@ -1,6 +1,6 @@
 {
   "name": "modern-icon-svelte",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Animated outline and filled SVG icons for Svelte 5.",
   "license": "MIT",
   "type": "module",

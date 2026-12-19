@@ -1,4 +1,5 @@
 import { guide, licenseNotice, packages, script } from "./guide";
+import { version } from "../../packages/web/package.json";
 import { DEFAULT_STROKE, ICONS } from "./icons";
 
 export type Link = { label: string; href: string; note?: string };
@@ -27,7 +28,7 @@ export function machinePage(origin: string): Section[] {
   return [
     {
       nodes: [
-        { kind: "text", strong: true, text: `Modern Icon 0.1: ${ICONS.length} animated icons for React, Vue, Svelte and the web.` },
+        { kind: "text", strong: true, text: `Modern Icon ${version}: ${ICONS.length} animated icons for React, Vue, Svelte and the web.` },
         { kind: "links", links: [{ label: "Browse the library", href: url("/#library") }] },
       ],
     },
