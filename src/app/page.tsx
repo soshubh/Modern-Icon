@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { version } from "../../packages/web/package.json";
 import { HeroStrip } from "@/components/HeroStrip";
 import { IconLibrary } from "@/components/IconLibrary";
 import { ICONS } from "@/lib/icons";
@@ -12,6 +13,7 @@ export default function Home() {
           <p className="mt-4 text-lg font-light leading-relaxed text-foreground/75">
             {ICONS.length} animated icons for React, Vue, Svelte and the web.
           </p>
+          <Link href="/documentation#install" className="mt-4 inline-block text-sm font-medium text-accent hover:underline">Install v{version}</Link>
         </div>
         <HeroStrip />
       </div>

@@ -2,14 +2,16 @@
 
 The gallery and four packages share icon definitions, interaction logic and motion styles.
 
-| Package | Target | Source |
-| --- | --- | --- |
-| modern-icon | JavaScript, Angular, Astro and other custom element consumers | [packages/web](packages/web/README.md) |
-| modern-icon-react | React 18–19 and Next.js | [library](library/README.md) |
-| modern-icon-vue | Vue 3 and Nuxt | [packages/vue](packages/vue/README.md) |
-| modern-icon-svelte | Svelte 5 and SvelteKit | [packages/svelte](packages/svelte/README.md) |
+Install the package for your framework.
 
-Install only the package for your renderer. Before publication, use a local archive such as `npm install ./vendor/modern-icon-vue-0.2.0.tgz`. The Vue and Svelte adapters include the web component and its CSS. React retains its existing /web compatibility entry point.
+| Install | Target | Source |
+| --- | --- | --- |
+| `npm install modern-icon` | JavaScript, Angular, Astro and other custom element consumers | [packages/web](packages/web/README.md) |
+| `npm install modern-icon-react` | React 18–19 and Next.js | [library](library/README.md) |
+| `npm install modern-icon-vue` | Vue 3 and Nuxt | [packages/vue](packages/vue/README.md) |
+| `npm install modern-icon-svelte` | Svelte 5 and SvelteKit | [packages/svelte](packages/svelte/README.md) |
+
+For offline or local installs, save the matching archive from [Documentation](https://modern-icon.vercel.app/documentation#install) in `vendor/` and run `npm install ./vendor/<filename>` with its actual filename.
 
 ## Development
 

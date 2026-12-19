@@ -9,7 +9,14 @@ export const packages = [
   { label: "React 18–19 / Next.js", pkg: react },
   { label: "Vue 3 / Nuxt", pkg: vue },
   { label: "Svelte 5 / SvelteKit", pkg: svelte },
-].map(({ label, pkg }) => ({ label, name: pkg.name, archive: `/${pkg.name}-${pkg.version}.tgz` }));
+].map(({ label, pkg }) => ({
+  label,
+  name: pkg.name,
+  npmUrl: `https://www.npmjs.com/package/${pkg.name}`,
+  install: `npm install ${pkg.name}`,
+  archive: `/${pkg.name}-${pkg.version}.tgz`,
+}));
+export const offlineInstall = "For offline or local installs only, save the matching archive in vendor/. Run npm install ./vendor/<filename> with the actual filename.";
 export const script = "/modern-icon.js";
 export const licenseNotice = "All four packages are MIT licensed. The license covers the code and original artwork. Brand marks belong to their respective owners and are included for identification only.";
 export const objective = "Integrate Modern Icon into the requested part of my web project. Inspect the code first, make the changes, then run the project’s checks.";
@@ -29,10 +36,10 @@ export function guide(origin = "") {
       title: "Install the library",
       paragraphs: [
         licenseNotice,
-        "Reuse a compatible existing installation. Otherwise select just one archive below and use the workspace’s package manager. Skip installation for standalone HTML. For local or inaccessible URLs, obtain the matching archive, save it in vendor/ and install from that relative path. Avoid localhost dependencies in lockfiles.",
+        "Reuse a compatible existing installation. Choose one npm package for your framework and use your project’s package manager. Skip installation for standalone HTML.",
       ],
-      code: packages.map(({ label, archive }) =>
-        `# ${label}\nnpm install "${origin || "./vendor"}${archive}"`
+      code: packages.map(({ label, install }) =>
+        `# ${label}\n${install}`
       ).join("\n\n"),
     },
     {
@@ -137,6 +144,10 @@ export function instructions(origin: string, concise = false) {
     ...body.map(section => [
       "## " + section.title, ...section.paragraphs,
       ...[section.code, section.markup].filter(Boolean).map(code => "```\n" + code + "\n```"),
+      ...(section.id === "install" ? [
+        offlineInstall,
+        packages.map(({ name, archive }) => `- [${name}](${origin}${archive})`).join("\n"),
+      ] : []),
     ].join("\n\n")),
     ...(concise ? [`Read the complete API, framework examples and icon list at ${origin}/llms-full.txt before editing. Standalone module: ${origin}${script}`] : []),
   ].join("\n\n") + "\n";

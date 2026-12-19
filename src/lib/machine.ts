@@ -40,7 +40,7 @@ export function machinePage(origin: string): Section[] {
           { label: "Iconography", href: url("/iconography") },
           { label: "Documentation", href: url("/documentation") },
         ] },
-        { kind: "group", title: "Packages", links: packages.map((p) => ({ label: p.label, href: url(p.archive) })) },
+        { kind: "group", title: "Packages", links: packages.map((p) => ({ label: p.label, href: p.npmUrl })) },
         { kind: "group", title: "Machine", links: [
           { label: "llms.txt", href: url("/llms.txt") },
           { label: "llms-full.txt", href: url("/llms-full.txt") },
@@ -108,7 +108,7 @@ export function machinePage(origin: string): Section[] {
         { kind: "title", text: "Packages" },
         { kind: "text", text: licenseNotice },
         { kind: "table", head: ["Package", "Use with"], rows: packages.map((p) => [p.name, p.label]) },
-        { kind: "links", links: packages.map((p) => ({ label: p.name, href: url(p.archive) })) },
+        { kind: "links", links: packages.map((p) => ({ label: p.install, href: p.npmUrl })) },
       ],
     },
     {

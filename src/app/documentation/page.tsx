@@ -1,4 +1,4 @@
-import { guide, instructions, objective, packages, script } from "@/lib/guide";
+import { guide, instructions, objective, offlineInstall, packages, script } from "@/lib/guide";
 import { CopyInstructions } from "./CopyInstructions";
 
 export const metadata = { title: "Documentation · Modern Icon" };
@@ -33,18 +33,29 @@ export default function Documentation() {
               {paragraphs.map(text => <p key={text} className="break-words text-muted">{text}</p>)}
               {id === "install" && (
                 <div className="divide-y divide-line-strong rounded-xl border border-line-strong bg-surface">
-                  {packages.map(({ label, name, archive }) => (
-                    <a key={name} href={archive} download className="flex items-center justify-between gap-3 px-4 py-3 hover:text-accent">
+                  {packages.map(({ label, name, npmUrl, install }) => (
+                    <a key={name} href={npmUrl} className="flex items-center justify-between gap-3 px-4 py-3 hover:text-accent">
                       <span>
                         <span className="block text-sm font-medium">{label}</span>
-                        <code className="text-xs text-muted">{name}</code>
+                        <code className="break-all text-xs text-muted">{install}</code>
                       </span>
-                      <span className="text-sm text-accent">Download ↓</span>
+                      <span className="text-sm text-accent">npm ↗</span>
                     </a>
                   ))}
                 </div>
               )}
-              {[code,markup].map(block => block && (
+              {id === "install" && (
+                <details className="text-sm">
+                  <summary className="cursor-pointer font-medium hover:text-accent">Offline or local installation</summary>
+                  <p className="my-3 text-muted">{offlineInstall}</p>
+                  {packages.map(({ name, archive }) => (
+                    <a key={name} href={archive} download className="block py-1 font-mono text-accent hover:underline">
+                      {archive.slice(1)} ↓
+                    </a>
+                  ))}
+                </details>
+              )}
+              {id !== "install" && [code,markup].map(block => block && (
                 <pre key={block} className="overflow-x-auto rounded-xl border border-line-strong bg-surface p-5 font-mono text-sm leading-6"><code>{block}</code></pre>
               ))}
               {id === "html" && <a href={script} download className="text-sm text-accent">Download browser module ↓</a>}

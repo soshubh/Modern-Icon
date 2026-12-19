@@ -284,12 +284,12 @@ try {
   const full = await (await page.request.get("/llms-full.txt")).text();
   assert.equal(copied, full);
   assert.ok((await (await page.request.get("/llms.txt")).text()).includes(baseURL + "/llms-full.txt"));
-  const archives = full.match(/https?:\/\/[^"]+\.tgz/g);
-  assert.equal(new Set(archives).size, 4);
-  for (const url of archives) {
-    const response = await page.request.get(url);
-    assert.ok(response.ok());
-    assert.equal((await response.body()).readUInt16BE(0), 0x1f8b);
+  const commands = full.match(/^npm install modern-icon(?:-[a-z]+)?$/gm);
+  assert.equal(new Set(commands).size, 4);
+  for (const command of commands) {
+    const name = command.slice("npm install ".length);
+    const link = page.locator("#install a").filter({ has: page.getByText(command, { exact: true }) });
+    assert.equal(await link.getAttribute("href"), "https://www.npmjs.com/package/" + name);
   }
   await page.setViewportSize({width: 375, height: 812});
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
