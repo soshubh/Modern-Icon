@@ -1,0 +1,29 @@
+{
+  "name": "modern-icon-svelte",
+  "version": "0.1.0",
+  "description": "Animated outline and filled SVG icons for Svelte 5.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/web.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "svelte": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-icons.mjs"
+  }
+}

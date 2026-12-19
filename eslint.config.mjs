@@ -11,6 +11,9 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "library/dist/**",
+    "packages/*/dist/**",
+    "public/modern-icon.js",
     "next-env.d.ts",
   ]),
 ]);

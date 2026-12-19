@@ -1,0 +1,18 @@
+{
+  "modern-icon": {
+    "minified": 15071,
+    "gzip": 4823
+  },
+  "modern-icon-react": {
+    "minified": 7930,
+    "gzip": 2690
+  },
+  "modern-icon-vue": {
+    "minified": 15242,
+    "gzip": 4902
+  },
+  "modern-icon-svelte": {
+    "minified": 15501,
+    "gzip": 5038
+  }
+}

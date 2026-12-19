@@ -1,0 +1,27 @@
+{
+  "name": "modern-icon-vue",
+  "version": "0.1.0",
+  "description": "Animated outline and filled SVG icons for Vue 3.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/web.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-icons.mjs"
+  }
+}

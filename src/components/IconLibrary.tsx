@@ -1,0 +1,273 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { DEFAULT_STROKE, ICONS, type IconDef, type IconState, type Variant } from "@/lib/icons";
+import { AnimatedIcon } from "./AnimatedIcon";
+import { useIconState } from "./useIconState";
+import { Segmented, StrokeControl } from "./IconControls";
+import { ColorPicker } from "./ColorPicker";
+import { ExportControls } from "./ExportControls";
+import { useLoop, useVisibleMotion } from "./useLoop";
+
+type Preview = "live" | Exclude<IconState, "idle">;
+
+// Leave room for the longest click animation (900ms) before each replay.
+const REPLAY_MS = 1900;
+const STAGGER_WINDOW_MS = 750;
+const NEON = "#C8F560";
+
+const PREVIEWS: { id: Preview; label: string }[] = [
+  { id: "live", label: "Live" },
+  { id: "hover", label: "Hover" },
+  { id: "press", label: "Press" },
+  { id: "click", label: "Click" },
+];
+
+export function IconLibrary() {
+  const [variant, setVariant] = useState<Variant>("outline");
+  const [preview, setPreview] = useState<Preview>("live");
+  const [selected, setSelected] = useState(ICONS[0].slug);
+  const [query, setQuery] = useState("");
+  const [color, setColor] = useState(NEON);
+  const [strokeWidth, setStrokeWidth] = useState(DEFAULT_STROKE);
+  const library = useRef<HTMLElement>(null);
+  const visible = useVisibleMotion(library);
+  const tick = useLoop(visible && preview === "click", REPLAY_MS);
+  const replayKey = preview === "click" ? String(tick) : "live";
+  const forced = preview === "live" ? undefined : preview;
+  const q = query.trim().toLowerCase();
+  const results = q
+    ? ICONS.filter(icon => icon.slug.includes(q) || icon.tags.some(tag => tag.includes(q)))
+        .sort((a, b) => Number(b.slug === q) - Number(a.slug === q))
+    : ICONS;
+
+  const selectedIcon = results.find(icon => icon.slug === selected) ?? results[0];
+  const stagger = Math.min(45, STAGGER_WINDOW_MS / Math.max(1, results.length - 1));
+
+  function selectIcon(slug: string) {
+    setSelected(slug);
+    if (window.matchMedia("(width < 64rem)").matches) {
+      requestAnimationFrame(() => {
+        const panel = library.current?.querySelector("aside");
+        panel?.focus({ preventScroll: true });
+        panel?.scrollIntoView({ block: "start" });
+      });
+    }
+  }
+
+  function returnToGrid() {
+    const choice = library.current?.querySelector<HTMLButtonElement>('button[title][aria-pressed="true"]');
+    choice?.focus({ preventScroll: true });
+    choice?.scrollIntoView({ block: "center" });
+  }
+
+  return (
+    <section ref={library} aria-label="Icon library" className="mt-[calc(2*var(--section-space))] grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+      <div>
+        <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
+          <div className="flex h-10 w-full items-center gap-2 rounded-full bg-surface px-4 focus-within:outline-2 focus-within:outline-accent sm:w-0 sm:min-w-0 sm:flex-1">
+            <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="text-muted">
+              <circle cx="11" cy="11" r="6" />
+              <path d="M15.5 15.5 20 20" />
+            </svg>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search icons or keywords"
+              aria-label="Search icons"
+              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
+            />
+            {query && (
+              <button onClick={() => setQuery("")} aria-label="Clear search" className="text-muted hover:text-foreground">
+                <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            )}
+          </div>
+          <Segmented value={preview} onChange={setPreview} options={PREVIEWS} />
+        </div>
+
+        <div className="mt-6 grid grid-cols-3 gap-2 min-[390px]:grid-cols-4 sm:grid-cols-6">
+          {!results.length && (
+            <p role="status" className="col-span-full py-16 text-center text-sm text-muted">No icons found. Try a name like Heart or a keyword like love.</p>
+          )}
+          {results.map((icon, i) => (
+            <IconCard
+              key={icon.slug}
+              icon={icon}
+              variant={variant}
+              forced={forced}
+              replayKey={replayKey}
+              delayMs={Math.round(i * stagger)}
+              selected={icon === selectedIcon}
+              onSelect={() => selectIcon(icon.slug)}
+            />
+          ))}
+        </div>
+      </div>
+      {selectedIcon && (
+        <InspectorPanel
+          key={selectedIcon.slug}
+          returnToGrid={returnToGrid}
+          icon={selectedIcon}
+          variant={variant}
+          setVariant={setVariant}
+          color={color}
+          setColor={setColor}
+          strokeWidth={strokeWidth}
+          setStrokeWidth={setStrokeWidth}
+          forced={forced}
+          replayKey={replayKey}
+          delayMs={0}
+        />
+      )}
+    </section>
+  );
+}
+
+function IconCard({
+  icon,
+  variant,
+  forced,
+  replayKey,
+  delayMs,
+  selected,
+  onSelect,
+}: {
+  icon: IconDef;
+  variant: Variant;
+  forced?: IconState;
+  replayKey: string;
+  delayMs: number;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  const { state, handlers } = useIconState(icon.clickMs);
+  const shown = forced ?? state;
+
+  return (
+    <button
+      {...handlers}
+      onClick={onSelect}
+      aria-pressed={selected}
+      aria-label={icon.name}
+      title={icon.name}
+      className="flex h-24 cursor-pointer select-none flex-col items-center justify-center gap-2 rounded-2xl transition-colors hover:bg-surface-2 focus-visible:outline-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
+    >
+      <AnimatedIcon
+        key={replayKey}
+        icon={icon}
+        variant={variant}
+        state={shown}
+        size={32}
+        delay={forced === "click" ? `${delayMs}ms` : undefined}
+      />
+      <span className={`text-xs ${selected ? "text-accent" : "text-muted"}`}>{icon.name}</span>
+    </button>
+  );
+}
+
+const COLORS = [
+  { id: "#0A0A0B", swatch: "#0A0A0B", label: "Black" },
+  { id: "#FFFFFF", swatch: "#FFFFFF", label: "White" },
+  { id: NEON, swatch: NEON, label: "Neon" },
+];
+
+function InspectorPanel({
+  returnToGrid,
+  icon,
+  variant,
+  setVariant,
+  color,
+  setColor,
+  strokeWidth,
+  setStrokeWidth,
+  forced,
+  replayKey,
+  delayMs,
+}: {
+  icon: IconDef;
+  variant: Variant;
+  returnToGrid: () => void;
+  setVariant: (v: Variant) => void;
+  color: string;
+  setColor: (c: string) => void;
+  strokeWidth: number;
+  setStrokeWidth: (n: number) => void;
+  forced?: IconState;
+  replayKey: string;
+  delayMs: number;
+}) {
+  const { state, handlers } = useIconState(icon.clickMs);
+  const shown = state === "idle" ? forced ?? state : state;
+
+  return (
+    <aside aria-label="Icon preview" tabIndex={-1} className="min-w-0 scroll-mt-6 outline-none lg:sticky lg:top-8">
+      <button type="button" onClick={returnToGrid} className="mb-4 text-sm font-medium text-accent hover:underline lg:hidden">Back to icons</button>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xl font-semibold tracking-tight" aria-live="polite">{icon.name}</h2>
+        <Segmented
+          value={variant}
+          onChange={setVariant}
+          options={[
+            { id: "outline", label: "Outline" },
+            { id: "filled", label: "Filled" },
+          ]}
+        />
+      </div>
+      <button
+        {...handlers}
+        type="button"
+        aria-label={`Interact with ${icon.name}`}
+        className={`mt-6 grid h-44 w-full cursor-pointer select-none place-items-center rounded-2xl [background-image:radial-gradient(var(--line-strong)_1px,transparent_1px)] [background-position:center] [background-size:16px_16px] focus-visible:outline-accent ${color === "#0A0A0B" ? "bg-foreground" : ""}`}
+      >
+        <AnimatedIcon
+          key={replayKey}
+          icon={icon}
+          variant={variant}
+          state={shown}
+          delay={state === "idle" && delayMs ? `${delayMs}ms` : undefined}
+          size={128}
+          strokeWidth={strokeWidth}
+          color={color}
+        />
+      </button>
+      <p className="mt-2 text-center text-xs text-muted">{icon.tags.join(", ")}</p>
+      <div className="mt-6 space-y-3 border-t border-line-strong pt-5">
+        <Field label="Color">
+          <div className="flex gap-2">
+            {COLORS.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setColor(c.id)}
+                aria-pressed={color === c.id}
+                aria-label={c.label}
+                className={`size-6 cursor-pointer rounded-full inset-ring inset-ring-line-strong transition-transform hover:scale-110 ${
+                  color === c.id ? "ring-2 ring-accent ring-offset-2 ring-offset-background" : ""
+                }`}
+                style={{ background: c.swatch }}
+              />
+            ))}
+            <ColorPicker value={color} onChange={setColor} selected={!COLORS.some((c) => c.id === color)} />
+          </div>
+        </Field>
+
+        <Field label={`Stroke · ${strokeWidth.toFixed(2)}`}>
+          <StrokeControl value={strokeWidth} onChange={setStrokeWidth} />
+        </Field>
+      </div>
+
+      <ExportControls icon={icon} variant={variant} color={color} strokeWidth={strokeWidth} />
+    </aside>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <span className="text-sm text-muted">{label}</span>
+      {children}
+    </div>
+  );
+}

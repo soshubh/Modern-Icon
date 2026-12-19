@@ -1,26 +1,102 @@
 @import "tailwindcss";
+@import "../components/motion.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0b;
+  --surface: #111113;
+  --surface-2: #17171a;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --foreground: #ededef;
+  --muted: #8b8b94;
+  --accent: #c8f560;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0a0a0b;
+}
+
+@media (forced-colors: none) {
+  .stroke-slider {
+    --thumb: --spacing(3);
+    --track: --spacing(1);
+    appearance: none;
+    background: linear-gradient(to right, var(--accent) var(--progress), var(--line-strong) var(--progress))
+      center / 100% var(--track) no-repeat;
+  }
+
+  .stroke-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .stroke-slider::-moz-range-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+/* Click previews remount each cycle. Start their fills in sync with the staggered motion. */
+@media (prefers-reduced-motion: no-preference) {
+  #library .mi[data-s="click"][data-active="true"] .mi-liquid {
+    transition-delay: calc(var(--d, 0ms) + 60ms);
+  }
+
+  #library .mi[data-s="click"][data-active="true"] .mi-detail {
+    transition-delay: calc(var(--d, 0ms) + 220ms);
+  }
+
+  #library .mi[data-s="click"][data-active="true"] .mi-bare {
+    transition-delay: var(--d, 0ms);
+  }
+
+  @starting-style {
+    #library .mi[data-s="click"][data-active="true"] .mi-liquid {
+      transform: var(--off);
+    }
+
+    #library .mi[data-s="click"][data-active="true"] .mi-detail {
+      opacity: 1;
+    }
+
+    #library .mi[data-s="click"][data-active="true"] .mi-bare {
+      transform: var(--bare);
+    }
+  }
 }

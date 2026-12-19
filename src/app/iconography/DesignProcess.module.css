@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion: no-preference) {
+  .draw circle {
+    --length: 52;
+    stroke-dasharray: var(--length);
+    animation: trace 700ms ease-out both;
+  }
+
+  .draw path {
+    --length: 9;
+    stroke-dasharray: var(--length);
+    animation: trace 400ms ease-out 650ms both;
+  }
+
+  @keyframes trace {
+    from { stroke-dashoffset: var(--length); }
+    to { stroke-dashoffset: 0; }
+  }
+}
