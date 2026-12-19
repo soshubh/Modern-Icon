@@ -51,7 +51,7 @@ export function machinePage(origin: string): Section[] {
     {
       nodes: [
         { kind: "text", strong: true, text: "Icons that react." },
-        { kind: "text", text: "Outline and filled icons with hover, press and click animations built in. Designed once, used everywhere." },
+        { kind: "text", text: "Outline and filled icons with hover, press and click animations, plus an active state that fills selected icons. Designed once, used everywhere." },
         { kind: "cta", links: [{ label: "START BUILDING", href: "#start" }] },
       ],
     },
@@ -121,7 +121,7 @@ export function machinePage(origin: string): Section[] {
     {
       nodes: [
         { kind: "title", text: "FAQs" },
-        { kind: "item", title: "What is Modern Icon?", text: `A library of ${ICONS.length} animated icons. Each one has outline and filled styles and its own hover, press and click motion.` },
+        { kind: "item", title: "What is Modern Icon?", text: `A library of ${ICONS.length} animated icons. Each one has outline and filled styles, its own hover, press and click motion, and an active state for selected icons.` },
         { kind: "item", title: "Which package should I use?", text: "modern-icon-react for React and Next.js, modern-icon-vue for Vue and Nuxt, modern-icon-svelte for Svelte and SvelteKit, and modern-icon for anything else." },
         { kind: "item", title: "Can I use it without a framework?", text: `Yes. Load ${url(script)} once and write <modern-icon name="heart"></modern-icon>. It listens to its nearest button or link.` },
         { kind: "item", title: "How do I animate a whole button?", text: "In React, spread the handlers from useIconState on the button and pass its state to the icon." },

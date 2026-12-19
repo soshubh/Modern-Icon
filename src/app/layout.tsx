@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Modern Icon — icons that react",
   description:
-    "An icon library with outline and filled variants and built-in default, hover, press and click animations. Download as SVG or PNG.",
+    "An icon library with outline and filled variants, built-in hover, press and click animations, and an active state that fills selected icons. Download as SVG or PNG.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
