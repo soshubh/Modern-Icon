@@ -67,7 +67,7 @@ function Block({ node }: { node: Node }) {
 export function Machine({ origin }: { origin: string }) {
   const page = machinePage(origin);
   return (
-    <main data-machine className="mx-auto w-full max-w-[40rem] pb-40 pt-16 font-mono text-[13px] leading-5 tracking-[0.01em] sm:pt-8">
+    <main className="mx-auto w-full max-w-[40rem] pb-40 pt-16 font-mono text-[13px] leading-5 tracking-[0.01em] sm:pt-8">
       <CopyPage markdown={machineMarkdown(page)} />
       <div className="space-y-20">
         {page.map((section, i) => (

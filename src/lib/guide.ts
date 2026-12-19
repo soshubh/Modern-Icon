@@ -4,12 +4,16 @@ import vue from "../../packages/vue/package.json";
 import svelte from "../../packages/svelte/package.json";
 import web from "../../packages/web/package.json";
 
+// Release measurements from npm run size (decimal KB, framework runtimes external).
 export const packages = [
-  { label: "JavaScript / Web components", pkg: web },
-  { label: "React 18–19 / Next.js", pkg: react },
-  { label: "Vue 3 / Nuxt", pkg: vue },
-  { label: "Svelte 5 / SvelteKit", pkg: svelte },
-].map(({ label, pkg }) => ({
+  { label: "JavaScript / Web components", pkg: web, framework: "Web", gzipKB: 34.9 },
+  { label: "React 18–19 / Next.js", pkg: react, framework: "React", gzipKB: 6.7 },
+  { label: "Vue 3 / Nuxt", pkg: vue, framework: "Vue", gzipKB: 7.9 },
+  { label: "Svelte 5 / SvelteKit", pkg: svelte, framework: "Svelte", gzipKB: 8.1 },
+].map(({ label, pkg, framework, gzipKB }) => ({
+  framework,
+  gzipKB,
+  version: pkg.version,
   label,
   name: pkg.name,
   npmUrl: `https://www.npmjs.com/package/${pkg.name}`,

@@ -275,7 +275,11 @@ try {
   const machine = await page.evaluate(() => navigator.clipboard.readText());
   assert.match(machine, /\[llms-full\.txt\]\(http:\/\/localhost:\d+\/llms-full\.txt\)/);
   assert.ok(machine.includes("Instagram · YouTube"));
-  assert.equal(await page.getByRole("navigation", { name: "View" }).getByRole("link", { name: "HUMAN" }).getAttribute("href"), "/");
+  await page.getByRole("link", { name: /^human$/i }).click();
+  const resources = page.getByRole("navigation", { name: "Resources" });
+  await resources.waitFor();
+  await page.getByRole("link", { name: /^machine$/i }).click();
+  await resources.waitFor({ state: "hidden" });
   await page.getByRole("link", { name: "[READ THE DOCS]" }).first().click();
   await page.getByRole("link", { name: "Documentation" }).first().waitFor();
   await page.getByRole("button", { name: "Copy AI instructions" }).click();

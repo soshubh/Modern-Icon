@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { version } from "../../packages/web/package.json";
-import { HeroStrip } from "@/components/HeroStrip";
+import { HeroInstall } from "@/components/HeroInstall";
+import { packages } from "@/lib/guide";
 import { IconLibrary } from "@/components/IconLibrary";
 import { ICONS } from "@/lib/icons";
 
@@ -8,14 +8,13 @@ export default function Home() {
   return (
     <main id="library" className="scroll-mt-24 pb-24 pt-16 md:pt-24 [--section-space:--spacing(12)] md:[--section-space:--spacing(16)]">
       <div className="flex flex-wrap items-center justify-between gap-6">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-4xl font-medium tracking-tight md:text-6xl">Icons that react.</h1>
           <p className="mt-4 text-lg font-light leading-relaxed text-foreground/75">
             {ICONS.length} animated icons for React, Vue, Svelte and the web.
           </p>
-          <Link href="/documentation#install" className="mt-4 inline-block text-sm font-medium text-accent hover:underline">Install v{version}</Link>
         </div>
-        <HeroStrip />
+        <HeroInstall options={packages} />
       </div>
       <IconLibrary />
       <footer className="mt-[var(--section-space)] border-t border-line pt-6 text-center text-sm text-muted">
