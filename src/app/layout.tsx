@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -29,6 +30,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-4 sm:px-6">
         <SiteHeader />
         {children}
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,"clarity","script","zw4x7xe8ho");`}
+        </Script>
       </body>
     </html>
   );
