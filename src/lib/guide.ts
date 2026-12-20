@@ -44,8 +44,8 @@ export const mobilePlatforms = [
     setup: `React Native and Expo: In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies.`,
   },
   {
-    link: "GitHub release ↗",
-    href: "https://github.com/soshubh/Modern-Icon/tree/0.3.0-alpha.0",
+    link: "SwiftUI guide →",
+    href: "/swiftui",
     id: "swiftui", label: "SwiftUI",
     install: "https://github.com/soshubh/Modern-Icon.git",
     hint: "In Xcode, add this package URL and select the exact version 0.3.0-alpha.0. Link ModernIcon to your target.",

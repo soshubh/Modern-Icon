@@ -116,7 +116,7 @@ export function machinePage(origin: string): Section[] {
       id: mobileGuide.id,
       nodes: [
         { kind: "title", text: mobileGuide.title },
-        { kind: "links", links: Array.from(new Map(mobilePlatforms.map(({ href, link }) => [href, link])), ([href, label]) => ({ href, label })) },
+        { kind: "links", links: Array.from(new Map(mobilePlatforms.map(({ href, link }) => [href, link])), ([href, label]) => ({ href: href.startsWith("/") ? url(href) : href, label })) },
         ...mobileGuide.paragraphs.map((text): Node => ({ kind: "text", text })),
       ],
     },

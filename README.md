@@ -26,7 +26,7 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 | Platform | Installation | Distribution |
 | --- | --- | --- |
 | React Native / Expo | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
-| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.0`; link `ModernIcon` | [Swift package](https://github.com/soshubh/Modern-Icon/tree/0.3.0-alpha.0) |
+| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.0`; link `ModernIcon` | [SwiftUI guide](https://modern-icon.vercel.app/swiftui) |
 | Android Jetpack Compose | Add `native/compose` as a local Gradle module | [Local setup](native/README.md#android-jetpack-compose); Maven Central release pending |
 | Flutter | `flutter pub add modern_icon:0.3.0-alpha.0` | [pub.dev](https://pub.dev/packages/modern_icon) |
 
