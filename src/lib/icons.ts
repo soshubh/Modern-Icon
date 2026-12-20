@@ -95,7 +95,7 @@ const actions: IconDef[] = [
     ],
   },
   symbol("Edit", ["pencil", "write", "rename", "compose"], [
-    moving("pencil", [path("M4 20l1-5L15.5 4.5a2.83 2.83 0 0 1 4 4L9 19Z"), groove("M13.5 6.5l4 4")], "rotate(-8deg)", "edit-pencil", "4px 20px"),
+    moving("pencil", [path("M4.8 19.2l.9-4.5 9.45-9.45a2.55 2.55 0 0 1 3.6 3.6L9.3 18.9Z"), groove("M13.35 6.85l3.6 3.6")], "rotate(-8deg)", "edit-pencil", "4.8px 19.2px"),
   ], sweep),
   {
     slug: "copy", name: "Copy", tags: ["duplicate", "clipboard", "clone"],
@@ -401,7 +401,7 @@ const navigation: IconDef[] = [
     moving("tiles", [rect(4, 4, 6, 6, "small"), rect(14, 4, 6, 6, "small"), rect(4, 14, 6, 6, "small"), rect(14, 14, 6, 6, "small")], "rotate(10deg)", "grid-tiles"),
   ], bloom),
   symbol("Filter", ["funnel", "refine", "narrow"], [
-    moving("funnel", [path("M4.75 5h14.5a.75.75 0 0 1 .57 1.24L14 13v4.6a1 1 0 0 1-.55.9l-2 1A1 1 0 0 1 10 18.6V13L4.18 6.24A.75.75 0 0 1 4.75 5Z")], "scaleX(.88)", "filter-funnel", "12px 5px"),
+    moving("funnel", [path("M5.6 5h12.8a1 1 0 0 1 .77 1.64L14 13v5.5a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5V13L4.83 6.64A1 1 0 0 1 5.6 5Z")], "scaleX(.88)", "filter-funnel", "12px 5px"),
   ], { type: "liquid", from: "top" }),
   symbol("Sort", ["order", "ascending", "descending"], [
     { id: "frame", shapes: [tile()] },
@@ -410,7 +410,11 @@ const navigation: IconDef[] = [
     moving("short", [groove("M7 16h4")], "scaleX(1.5)", "sort-short", "7px 16px"),
   ], sweep),
   symbol("Refresh", ["reload", "sync", "repeat"], [
-    moving("arrows", [ink("M17.5 7.5A7.5 7.5 0 0 0 5.5 8M6.5 16.5A7.5 7.5 0 0 0 18.5 16"), path("M15 10h5V5ZM9 14H4v5Z")], "rotate(-35deg)", "refresh-arrows"),
+    { id: "ring", shapes: [{ ...disc(), role: "plate" }] },
+    moving("arrows", [
+      { ...groove("M4 12a8 8 0 0 1 8-8 8.67 8.67 0 0 1 6 2.44L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-8 8 8.67 8.67 0 0 1-6-2.44L4 15.5M8.5 15.5H4V20"), only: "outline" },
+      { ...groove("M7.5 12A4.5 4.5 0 0 1 12 7.5a4.88 4.88 0 0 1 3.37 1.37L16.5 10M16.5 7.5V10H14M16.5 12a4.5 4.5 0 0 1-4.5 4.5 4.88 4.88 0 0 1-3.37-1.37L7.5 14M10 14H7.5v2.5"), only: "filled" },
+    ], "rotate(-35deg)", "refresh-arrows"),
   ], bloom),
 ];
 
@@ -593,7 +597,7 @@ const commerce: IconDef[] = [
     moving("handle", [ink("M9 7V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5V7")], "translate(0px,-1px)", "briefcase-handle"),
   ]),
   symbol("Package", ["parcel", "shipping", "box"], [
-    moving("box", [path("M12 3.5 20 8v8l-8 4.5L4 16V8Z"), groove("M4 8l8 4.5L20 8M12 12.5v8M8 5.75l8 4.5")], "scaleX(.86)", "package-box"),
+    moving("box", [path("M11.13 3.99Q12 3.5 12.87 3.99L19.13 7.51Q20 8 20 9V15Q20 16 19.13 16.49L12.87 20.01Q12 20.5 11.13 20.01L4.87 16.49Q4 16 4 15V9Q4 8 4.87 7.51Z"), groove("M4.5 8.3 12 12.5l7.5-4.2M12 12.5V20M8 5.75l8 4.5")], "scaleX(.86)", "package-box"),
   ], sweep),
   symbol("Truck", ["delivery", "shipping", "transport"], [
     moving("body", [

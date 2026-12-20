@@ -290,8 +290,8 @@ export const notes: Record<string, IconNotes> = {
     motion: "The four tiles orbit the center in a quarter turn.",
   },
   filter: {
-    scale: "A wide mouth narrows to a short stem.",
-    stroke: "Round joins soften the two bends in the funnel.",
+    scale: "A wide mouth narrows to a short, centered stem.",
+    stroke: "Rounded corners at the mouth and the stem's base match the set.",
     fill: "Color spreads from the mouth into the stem.",
     motion: "The funnel narrows as it stretches down.",
   },
@@ -303,8 +303,8 @@ export const notes: Record<string, IconNotes> = {
   },
   refresh: {
     scale: "Two opposing arcs suggest a continuous cycle.",
-    stroke: "Open gaps keep the arrowheads distinct.",
-    fill: "Only the two arrowheads fill.",
+    stroke: "Open chevron heads match the other arrows in the set.",
+    fill: "A solid disc appears and the arrows cut through it.",
     motion: "Both arrows turn together through one full cycle.",
   },
   minus: {
@@ -537,7 +537,7 @@ export const notes: Record<string, IconNotes> = {
   },
   package: {
     scale: "Three faces meet at a shared corner.",
-    stroke: "The diagonal seams follow the top edges.",
+    stroke: "Rounded corners soften the box; the seams follow its top edges.",
     fill: "The seams cut through the solid box.",
     motion: "The parcel turns to reveal its opposite face.",
   },
