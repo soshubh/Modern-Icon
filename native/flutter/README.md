@@ -4,7 +4,7 @@
 
 ## Install
 
-After the alpha is published, run `flutter pub add modern_icon:0.3.0-alpha.0`.
+After the alpha is published, run `flutter pub add modern_icon:0.3.0-alpha.1`.
 To try the source locally, copy this directory to `vendor/modern_icon` and add the following to pubspec.yaml, then run `flutter pub get`.
 
 ```yaml
@@ -44,6 +44,21 @@ Use a lowercase icon slug from the [gallery](https://icon.whimsaas.online/).
 A tap plays motion. Your app controls selection through `active`. Use
 `ModernIconVariant.filled` for a permanent fill. Motion respects the
 system setting exposed by MediaQuery. Test on your target devices.
+
+## Request feedback
+
+Pass a nullable `ModernIconStatus` from your app. Leave it null for normal taps.
+
+```dart
+ModernIcon('bookmark', label: 'Save', active: saved, status: status, onTap: save)
+```
+
+Set `status` to `ModernIconStatus.loading` while saving to show a spinner and
+block repeat taps. Set it to `ModernIconStatus.success` after saving or
+`ModernIconStatus.error` on failure. Clear it with `null` to restore the normal
+color. Update `active` separately when selection changes. Use `successColor`
+and `errorColor` to match your theme and show a readable result message.
+Set `disabled: true` to dim the icon and block taps.
 
 ## License
 

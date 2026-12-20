@@ -1,3 +1,8 @@
+## 0.3.0-alpha.1
+
+- Add optional loading, success and error feedback with accessible status updates.
+- Block taps while loading or disabled and support custom result colors.
+
 ## 0.3.0-alpha.0
 
 - Introduce 133 icons with outline and filled variants.

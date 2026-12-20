@@ -1,22 +1,31 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:flutter/material.dart' show CircularProgressIndicator;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_drawing/path_drawing.dart';
 
 enum ModernIconVariant { outline, filled }
 
+enum ModernIconStatus { loading, success, error }
+
 typedef _Json = Map<String, dynamic>;
 
 class ModernIcon extends StatefulWidget {
   const ModernIcon(this.name, {super.key, this.size = 24, this.color,
     this.strokeWidth = 1.25, this.active = false, this.onTap, this.label,
+    this.status, this.disabled = false,
+    this.successColor = const Color(0xff22c55e),
+    this.errorColor = const Color(0xffef4444),
     this.variant = ModernIconVariant.outline});
 
   final String name;
   final double size, strokeWidth;
   final Color? color;
   final bool active;
+  final ModernIconStatus? status;
+  final bool disabled;
+  final Color successColor, errorColor;
   final ModernIconVariant variant;
   final VoidCallback? onTap;
   final String? label;
@@ -40,7 +49,13 @@ class _ModernIconState extends State<ModernIcon> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    final color = widget.color ?? IconTheme.of(context).color ?? const Color(0xff000000);
+    final color = switch (widget.status) {
+      ModernIconStatus.success => widget.successColor,
+      ModernIconStatus.error => widget.errorColor,
+      _ => widget.color ?? IconTheme.of(context).color ?? const Color(0xff000000),
+    };
+    final loading = widget.status == ModernIconStatus.loading;
+    final enabled = !widget.disabled && !loading;
     return SizedBox.square(
       dimension: widget.size,
       child: FutureBuilder<_Json>(
@@ -51,21 +66,34 @@ class _ModernIconState extends State<ModernIcon> with SingleTickerProviderStateM
           final icon = snapshot.data![widget.name.toLowerCase()] as _Json?;
           if (icon == null) throw ArgumentError('Unknown icon: ${widget.name}');
           final filled = widget.active || widget.variant == ModernIconVariant.filled;
-          final drawing = CustomPaint(painter: _IconPainter(
-            icon[filled ? 'filled' : 'outline'], color, widget.strokeWidth, controller, reduce));
-          if (widget.onTap == null) return drawing;
+          final drawing = loading
+              ? CircularProgressIndicator(
+                  color: color, strokeWidth: widget.strokeWidth,
+                  value: reduce ? 0.75 : null)
+              : CustomPaint(painter: _IconPainter(
+                  icon[filled ? 'filled' : 'outline'], color, widget.strokeWidth, controller, reduce));
+          final child = widget.disabled
+              ? Opacity(opacity: 0.5, child: drawing)
+              : drawing;
+          if (widget.onTap == null && widget.label == null && widget.status == null) {
+            return child;
+          }
           return Semantics(
-            button: true, selected: widget.active, label: widget.label ?? widget.name,
+            button: widget.onTap != null,
+            enabled: widget.onTap == null ? null : enabled,
+            selected: widget.active, label: widget.label ?? widget.name,
+            value: widget.status?.name,
+            liveRegion: widget.status != null,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () {
+              onTap: !enabled || widget.onTap == null ? null : () {
                 if (!reduce) {
                   controller.duration = Duration(milliseconds: icon['ms']);
                   controller.forward(from: 0);
                 }
                 widget.onTap!();
               },
-              child: SizedBox.expand(child: drawing),
+              child: SizedBox.expand(child: loading ? ExcludeSemantics(child: child) : child),
             ),
           );
         },
