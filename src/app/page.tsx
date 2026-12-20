@@ -34,10 +34,10 @@ export default function Home() {
         <span aria-current="page" className="flex items-center gap-2 rounded-full bg-accent/10 px-3 py-2 text-accent">
           <span aria-hidden="true">◉</span> Human
         </span>
-        <a href="/ai.txt" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-accent">
+        <a href="/ai.txt" target="_blank" rel="noopener noreferrer" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 sm:gap-2 sm:px-3 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-accent">
           <span aria-hidden="true">◯</span> Machine
         </a>
-        <span aria-hidden="true" className="mx-1 h-5 w-px bg-line-strong" />
+        <span aria-hidden="true" className="mx-0.5 h-5 w-px shrink-0 bg-line-strong sm:mx-1" />
         <CopyAiText />
       </nav>
     </main>
