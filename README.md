@@ -69,7 +69,7 @@ New icon slugs are detected against `released-icons.json`. Commit the source and
 1. For changes beyond new icons, use `npm run changeset` for web packages. Select all four for a shared icon or animation. For native changes add a [native release note](.native-releases/README.md). Include user-visible changes and update API examples with the code.
 2. Push the notes with the change. After checks, GitHub opens or refreshes the version PR. Enable GitHub Actions to create pull requests in repository settings. Keep the automation/package-versions branch reserved for this workflow.
 3. Review the versions, README updates and changelogs. Merging the version PR authorizes npm publication of changed stable web versions after checks. The same rule applies to direct version bumps on main. Configure npm publishing for release.yml or provide NPM_TOKEN with package write access.
-4. Follow [native releases](native/RELEASING.md) for native publishing. The Actions summary lists source versions, check results and web publication outcomes. Manual workflow runs check all platforms without releasing. Re-run the original failed push to retry a publication. Already published versions are skipped.
+4. Follow [native releases](native/RELEASING.md) for native publishing. The Actions summary lists source versions, check results and web publication outcomes. Manual runs default to checks only. To retry from the corrected commit, start a new run of Modern Icon checks and releases on main and select **Publish missing web versions to npm**. This checks all platforms and retries the current stable web versions. Already published versions are skipped.
 
 ## Bundle measurements for the 203-icon catalog
 

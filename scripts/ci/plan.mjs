@@ -45,9 +45,23 @@ if (import.meta.main) {
   } else if (paths.includes("released-icons.json") || paths.some(path => /^native\/.*icons\.json$/.test(path))) {
     verifyCatalogs();
   }
+  const retry = process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && String(event.inputs?.publish_missing) === "true";
+  if (retry && (process.env.GITHUB_REF !== "refs/heads/main" || pending || added.length)) {
+    throw Error("Retry only from main after merging pending release notes and icon updates.");
+  }
   const publish = [];
   for (const [id, dir] of Object.entries(web)) {
     const manifest = dir + "/package.json";
+    if (retry) {
+      const { name, version } = JSON.parse(read(manifest));
+      const expected = id === "web" ? "modern-icon" : "modern-icon-" + id;
+      if (name !== expected || !/^\d+\.\d+\.\d+$/.test(version) ||
+          !read(dir + "/CHANGELOG.md").split("\n").includes("## " + version)) {
+        throw Error("Expected a stable version and matching changelog for " + id);
+      }
+      publish.push(id);
+      continue;
+    }
     if (!paths.includes(manifest)) continue;
     const old = JSON.parse(git("show", base + ":" + manifest));
     if (old.version === current[id]) continue;
