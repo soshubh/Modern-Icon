@@ -1,12 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buildSvg } from "@/lib/export";
+import { DEFAULT_STROKE } from "@/lib/icon-model";
 import { ICONS } from "@/lib/icons";
 import { AnimatedIcon } from "./AnimatedIcon";
 
-const marks = ["sun", "heart", "bookmark", "star", "camera", "cloud"].map(
+const marks = ["heart", "sun", "bookmark", "star", "camera", "cloud"].map(
   slug => ICONS.find(icon => icon.slug === slug)!,
 );
+
+const favicons = marks.map(icon => {
+  const glyph = buildSvg(icon, { variant: "filled", color: "#C8F560", strokeWidth: DEFAULT_STROKE });
+  const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0A0A0B"/>${glyph}</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(tile)}`;
+});
 
 export function BrandMark() {
   const [playing, setPlaying] = useState(false);
@@ -27,6 +35,10 @@ export function BrandMark() {
   const [{ index, pending, automatic }, setRotation] = useState({ index: 0, pending: 0, automatic: false });
   const manual = pending > 0;
   const icon = marks[index];
+
+  useEffect(() => {
+    for (const link of document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')) link.href = favicons[index];
+  }, [index]);
 
   useEffect(() => {
     if (manual) {

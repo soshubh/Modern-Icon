@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Modern Icon — icons that react",
+  title: "Modern Icon · Icons that react",
   description:
     "An icon library with outline and filled variants, built-in hover, press and click animations, and an active state that fills selected icons. Download as SVG or PNG.",
 };
