@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { buildSvg } from "@/lib/export";
 import { DEFAULT_STROKE } from "@/lib/icon-model";
 import { ICONS } from "@/lib/icons";
@@ -31,9 +31,8 @@ export function BrandMark() {
     };
   }, []);
 
-  const svg = useRef<SVGSVGElement>(null);
-  const [{ index, pending, automatic }, setRotation] = useState({ index: 0, pending: 0, automatic: false });
-  const manual = pending > 0;
+  const [index, setIndex] = useState(0);
+  const [automatic, setAutomatic] = useState(false);
   const icon = marks[index];
 
   useEffect(() => {
@@ -41,48 +40,23 @@ export function BrandMark() {
   }, [index]);
 
   useEffect(() => {
-    if (manual) {
-      // Wait for every moving part, including icons with different animation lengths.
-      let cancelled = false;
-      const animations = svg.current?.getAnimations({ subtree: true }) ?? [];
-      Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-        if (!cancelled) {
-          setRotation(previous => ({
-            index: (previous.index + 1) % marks.length,
-            pending: previous.pending - 1,
-            automatic: false,
-          }));
-        }
-      });
-      return () => { cancelled = true; };
-    }
-
     if (!playing) return;
     const timer = window.setTimeout(() => {
-      setRotation(previous => previous.pending ? previous : {
-        index: (previous.index + 1) % marks.length,
-        pending: 0,
-        automatic: true,
-      });
-    }, 2400);
+      setIndex(previous => (previous + 1) % marks.length);
+      setAutomatic(true);
+    }, 1200);
     return () => window.clearTimeout(timer);
-  }, [index, manual, playing]);
+  }, [index, playing]);
 
   return (
-    <button
-      type="button"
-      aria-label="Show next logo icon"
-      className="-mx-2 grid size-11 cursor-pointer place-items-center text-accent focus-visible:outline-accent"
-      onClick={() => setRotation(previous => ({ ...previous, pending: previous.pending + 1 }))}
-    >
+    <span aria-hidden="true" className="-mx-2 grid size-11 place-items-center text-accent">
       <AnimatedIcon
-        key={`${icon.slug}-${manual}`}
-        svgRef={svg}
+        key={icon.slug}
         icon={icon}
         variant="filled"
         size={28}
-        state={manual || automatic ? "click" : "idle"}
+        state={playing && automatic ? "click" : "idle"}
       />
-    </button>
+    </span>
   );
 }
