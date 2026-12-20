@@ -8,6 +8,8 @@ const props = `export interface IconProps {
   delay?: string;
   state?: "idle" | "hover" | "press" | "click";
   active?: boolean;
+  disabled?: boolean;
+  status?: "loading" | "success" | "error";
 }`;
 
 export function buildAdapters(icons) {

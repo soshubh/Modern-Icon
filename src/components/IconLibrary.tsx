@@ -6,7 +6,8 @@ import { AnimatedIcon } from "./AnimatedIcon";
 import { useIconState } from "./useIconState";
 import { GRID_ICON_SIZE, Segmented, StrokeControl } from "./IconControls";
 import { ColorPicker } from "./ColorPicker";
-import { ExportControls } from "./ExportControls";
+import { ExportControls, Select } from "./ExportControls";
+import type { PreviewState } from "@/lib/export";
 import { useLoop, useVisibleMotion } from "./useLoop";
 
 type Preview = "live" | Exclude<IconState, "idle">;
@@ -30,6 +31,7 @@ export function IconLibrary() {
   const [query, setQuery] = useState("");
   const [color, setColor] = useState(NEON);
   const [strokeWidth, setStrokeWidth] = useState(DEFAULT_STROKE);
+  const [look, setLook] = useState<PreviewState>("default");
   const library = useRef<HTMLElement>(null);
   const visible = useVisibleMotion(library);
   const tick = useLoop(visible && preview === "click", REPLAY_MS);
@@ -120,6 +122,8 @@ export function IconLibrary() {
           forced={forced}
           replayKey={replayKey}
           delayMs={0}
+          look={look}
+          setLook={setLook}
         />
       )}
     </section>
@@ -168,6 +172,15 @@ function IconCard({
   );
 }
 
+const STATES: { id: PreviewState; label: string }[] = [
+  { id: "default", label: "Default" },
+  { id: "active", label: "Active" },
+  { id: "disabled", label: "Disabled" },
+  { id: "loading", label: "Loading" },
+  { id: "success", label: "Success" },
+  { id: "error", label: "Error" },
+];
+
 const COLORS = [
   { id: "#0A0A0B", swatch: "#0A0A0B", label: "Black" },
   { id: "#FFFFFF", swatch: "#FFFFFF", label: "White" },
@@ -186,9 +199,13 @@ function InspectorPanel({
   forced,
   replayKey,
   delayMs,
+  look,
+  setLook,
 }: {
   icon: IconDef;
   variant: Variant;
+  look: PreviewState;
+  setLook: (state: PreviewState) => void;
   returnToGrid: () => void;
   setVariant: (v: Variant) => void;
   color: string;
@@ -201,6 +218,7 @@ function InspectorPanel({
 }) {
   const { state, handlers } = useIconState(icon.clickMs);
   const shown = state === "idle" ? forced ?? state : state;
+  const status = look === "loading" || look === "success" || look === "error" ? look : undefined;
 
   return (
     <aside aria-label="Icon preview" tabIndex={-1} className="min-w-0 scroll-mt-6 outline-none lg:sticky lg:top-8">
@@ -227,6 +245,9 @@ function InspectorPanel({
           icon={icon}
           variant={variant}
           state={shown}
+          active={look === "active" ? true : undefined}
+          disabled={look === "disabled"}
+          status={status}
           delay={state === "idle" && delayMs ? `${delayMs}ms` : undefined}
           size={128}
           strokeWidth={strokeWidth}
@@ -235,6 +256,11 @@ function InspectorPanel({
       </button>
       <p className="mt-2 text-center text-xs text-muted">{icon.tags.join(", ")}</p>
       <div className="mt-6 space-y-3 border-t border-line-strong pt-5">
+        <Field label="State">
+          <div className="flex rounded-full bg-surface focus-within:ring-1 focus-within:ring-line-strong">
+            <Select label="Preview state" value={look} onChange={setLook} options={STATES} fit />
+          </div>
+        </Field>
         <Field label="Color">
           <div className="flex gap-2">
             {COLORS.map((c) => (
@@ -258,7 +284,7 @@ function InspectorPanel({
         </Field>
       </div>
 
-      <ExportControls icon={icon} variant={variant} color={color} strokeWidth={strokeWidth} />
+      <ExportControls icon={icon} variant={variant} color={color} strokeWidth={strokeWidth} state={look} />
     </aside>
   );
 }

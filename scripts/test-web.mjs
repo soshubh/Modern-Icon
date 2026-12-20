@@ -92,6 +92,17 @@ try {
   assert.doesNotMatch(tsx, / [a-z]+-[a-z]+=/);
   assert.match(await copyAs("react"), /<Camera variant="filled" size=\{24\} strokeWidth=\{1.5\} color="#C8F560" \/>/);
   assert.match(await copyAs("prompt"), /Modern Icon "Camera"/);
+  const look = inspector.getByLabel("Preview state");
+  const preview = inspector.getByRole("button", { name: "Interact with Camera" }).locator("svg.mi");
+  await look.selectOption("loading");
+  assert.equal(await preview.getAttribute("data-status"), "loading");
+  assert.match(await copyAs("react"), /status="loading" \/>/);
+  await look.selectOption("disabled");
+  assert.equal(await preview.getAttribute("data-disabled"), "true");
+  await inspector.getByRole("button", { name: "Interact with Camera" }).hover();
+  assert.equal(await preview.getAttribute("data-s"), "idle");
+  assert.match(await copyAs("react"), / disabled \/>/);
+  await look.selectOption("default");
   await action.selectOption("download");
   for (const [type, name] of [["svg", "camera-filled.svg"], ["tsx", "CameraIcon.tsx"], ["png", "camera-filled-256.png"]]) {
     await format.selectOption(type);

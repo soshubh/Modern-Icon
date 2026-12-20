@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { IconDef, Variant } from "@/lib/icons";
-import { buildPrompt, buildReact, buildSvg, buildTsx, downloadBlob, downloadSvg, pngBlob } from "@/lib/export";
+import { buildPrompt, buildReact, buildSvg, buildTsx, downloadBlob, downloadSvg, pngBlob, type PreviewState } from "@/lib/export";
 import { siteOrigin } from "@/lib/site";
 
 type Mode = "copy" | "download";
@@ -25,7 +25,7 @@ const FORMATS: Record<Mode, { id: Format; label: string }[]> = {
 
 const PNG_BASE = 64;
 
-function Select<T extends string>({ label, value, options, onChange, fit = false }: {
+export function Select<T extends string>({ label, value, options, onChange, fit = false }: {
   label: string;
   value: T;
   options: { id: T; label: string }[];
@@ -52,11 +52,12 @@ function Select<T extends string>({ label, value, options, onChange, fit = false
   );
 }
 
-export function ExportControls({ icon, variant, color, strokeWidth }: {
+export function ExportControls({ icon, variant, color, strokeWidth, state }: {
   icon: IconDef;
   variant: Variant;
   color: string;
   strokeWidth: number;
+  state: PreviewState;
 }) {
   const [mode, setMode] = useState<Mode>("copy");
   const [format, setFormat] = useState<Format>("svg");
@@ -94,7 +95,7 @@ export function ExportControls({ icon, variant, color, strokeWidth }: {
           svg: () => buildSvg(icon, options),
           prompt: () => buildPrompt(icon, options, siteOrigin(location.origin)),
           tsx: () => buildTsx(icon, options),
-          react: () => buildReact(icon, options),
+          react: () => buildReact(icon, options, state),
         }[format]();
         await navigator.clipboard.writeText(text);
       }

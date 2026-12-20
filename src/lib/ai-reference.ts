@@ -22,6 +22,20 @@ Run npm run lint, npm run test:icons and npm run test:packages for web changes. 
 
 For native changes, run the platform tests described below. The native workflow in .github/workflows/native.yml checks each platform. Changesets manages the four web package versions as a fixed group. Use npm run changeset and npm run release:status to prepare a release. Publishing requires explicit authorization.
 
+## Web interaction and result states
+
+The default appearance is the resting state. Hover and press are temporary feedback. Click runs the icon motion sequence and is not a persistent result state. Touch input skips hover. Active is app-owned selection and can persist independently.
+
+Loading, success, error and disabled are opt-in web icon props. The icon never starts requests or infers outcomes. Set status="loading" while an app operation is pending, then "success" or "error" from its result. Clear status when appropriate. Loading shows a spinner and sets aria-busy. Success and error recolor the icon using --mi-success and --mi-error. Disabled dims the icon and blocks hover, press and click. Pair color feedback with visible text or an accessible live region. Native previews currently support active selection and tap motion, not these status props.
+
+\`\`\`tsx
+const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
+
+<Bookmark status={status} />
+\`\`\`
+
+For a complete request lifecycle, see the “Interaction and result states” section in /documentation.
+
 ## Native renderer behavior
 
 Native renderers use a 24-unit drawing grid, a default 1.25-unit stroke, outline and filled variants, and sampled tap animation. The app owns active selection. Repeated taps replay motion. Native implementations switch between outline and filled geometry and respect reduced motion. Web hover and liquid-fill transitions do not apply to these native renderers. Native packages include the full catalog.

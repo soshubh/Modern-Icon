@@ -2,13 +2,17 @@
 
 import { createElement, useId, type ComponentPropsWithoutRef, type CSSProperties, type Ref } from "react";
 import { DEFAULT_STROKE, bareStyle, fillShapes, hasKnock, isKnock, liquidShape, motionStyle, shapeAttributes } from "../lib/icon-model.ts";
-import type { IconDef, IconState, Shape, Variant } from "../lib/icon-model.js";
+import type { IconDef, IconState, IconStatus, Shape, Variant } from "../lib/icon-model.js";
 
 export type IconProps = Omit<ComponentPropsWithoutRef<"svg">, "children" | "strokeWidth" | "color"> & {
   variant?: Variant;
   state?: IconState;
   /** Fills the outline with an animated liquid, like a selected tab. */
   active?: boolean;
+  /** Dims the icon and ignores hover, press and click. */
+  disabled?: boolean;
+  /** Loading shows a spinner; success and error recolour the icon. */
+  status?: IconStatus;
   size?: number;
   strokeWidth?: number;
   color?: string;
@@ -32,8 +36,10 @@ function renderShape(s: Shape, mode: Variant | "mask", sw: number, key: number) 
 export function AnimatedIcon({
   icon,
   variant = "outline",
-  state = "idle",
+  state: requestedState = "idle",
   active,
+  disabled,
+  status,
   size = 24,
   strokeWidth = DEFAULT_STROKE,
   color,
@@ -45,6 +51,7 @@ export function AnimatedIcon({
   ...svgProps
 }: IconProps & { icon: IconDef; svgRef?: Ref<SVGSVGElement> }) {
   const uid = `mi-${icon.slug}-${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
+  const state = disabled || status === "loading" ? "idle" : requestedState;
   // The liquid layer only exists when a consumer opts into the active state.
   const isActive = active ?? state === "click";
   const liquid = variant === "outline" && (active !== undefined || state === "click");
@@ -58,6 +65,9 @@ export function AnimatedIcon({
       className={`mi ${className ?? ""}`}
       data-s={state}
       data-active={liquid ? String(isActive) : undefined}
+      data-disabled={disabled ? "true" : undefined}
+      data-status={status}
+      aria-busy={status === "loading" ? true : undefined}
       viewBox="0 0 24 24"
       width={size}
       height={size}
@@ -121,6 +131,10 @@ export function AnimatedIcon({
             ))}
           </g>
         )}
+      </g>
+      <g className="mi-spinner">
+        <circle cx="12" cy="12" r="8" opacity="0.2" />
+        <circle cx="12" cy="12" r="8" strokeDasharray="14 37" />
       </g>
     </svg>
   );

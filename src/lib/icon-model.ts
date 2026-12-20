@@ -1,6 +1,7 @@
 export const DEFAULT_STROKE = 1.25;
 
 export type IconState = "idle" | "hover" | "press" | "click";
+export type IconStatus = "loading" | "success" | "error";
 export type Variant = "outline" | "filled";
 
 /**

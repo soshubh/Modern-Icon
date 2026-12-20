@@ -120,6 +120,48 @@ export function guide(origin = ""): Array<{ id: string; title: string; paragraph
       ],
     },
     {
+      id: "states",
+      title: "Interaction and result states",
+      paragraphs: [
+        "The default appearance is the resting state. Hover and press are temporary pointer or keyboard feedback. A click runs the icon’s motion sequence; it is not a persistent result state. On touch screens, the sequence skips hover. Active is persistent selection controlled by your app.",
+        "Loading, success and error are optional status presentations. The icon does not start a request or infer a result. Set status to loading while your app waits, then set it to success or error after the operation completes. Clear status when the result message should disappear. Disabled is also controlled by your app and prevents interaction.",
+        "Loading replaces the icon with a spinner and marks it busy. Success and error recolor it using --mi-success and --mi-error. Pair these visual cues with readable text or an accessible live region so the result is clear without color. Keep disabled on while a request is in progress if repeat actions should be blocked.",
+      ],
+      code: `"use client";
+import { useState } from "react";
+import { Bookmark } from "modern-icon-react";
+
+type Status = "loading" | "success" | "error" | undefined;
+
+export function SaveButton() {
+  const [status, setStatus] = useState<Status>();
+  const [message, setMessage] = useState("");
+
+  async function save() {
+    setStatus("loading");
+    setMessage("Saving…");
+    try {
+      await saveItem();
+      setStatus("success");
+      setMessage("Saved");
+    } catch {
+      setStatus("error");
+      setMessage("Could not save. Try again.");
+    }
+  }
+
+  return (
+    <>
+      <button type="button" onClick={save} disabled={status === "loading"}>
+        <Bookmark status={status} />
+        Save
+      </button>
+      <p role="status" aria-live="polite">{message}</p>
+    </>
+  );
+}`,
+    },
+    {
       id: "react",
       title: "React and Next.js",
       paragraphs: [
@@ -238,7 +280,7 @@ function toggleLike() {
       id: "api",
       title: "Appearance and motion",
       paragraphs: [
-        `Defaults are size 24, variant outline, inherited color and stroke width ${DEFAULT_STROKE}. Use filled for solid icons. Set strokeWidth in React, Vue or Svelte and stroke-width in HTML. Use delay with a CSS time such as 120ms for staggered clicks. Set active to true on a selected tab or toggle to fill the outline with an animated liquid, and false to drain it; in HTML use active=\"true\" or active=\"false\".`,
+        `Defaults are size 24, variant outline, inherited color and stroke width ${DEFAULT_STROKE}. Use filled for solid icons. Set strokeWidth in React, Vue or Svelte and stroke-width in HTML. Use delay with a CSS time such as 120ms for staggered clicks. Set active to true on a selected tab or toggle to fill the outline with an animated liquid, and false to drain it; in HTML use active=\"true\" or active=\"false\". Use disabled and status (loading, success or error) for the remaining states.`,
         "Omit state for automatic animation. For controlled animation use idle, hover, press or click, then reset to idle after the animation. Keep reduced motion support. Label icon-only buttons and hide decorative icons from assistive technology. For a meaningful standalone web component, use role=\"img\" and aria-label.",
       ],
     },

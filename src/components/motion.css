@@ -64,12 +64,53 @@
   transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease;
 }
 
+/* Status: shared by every icon. Status colours beat the color prop. */
+.mi {
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+.mi[data-status="success"] {
+  color: var(--mi-success, #22c55e) !important;
+}
+
+.mi[data-status="error"] {
+  color: var(--mi-error, #ef4444) !important;
+}
+
+.mi[data-disabled="true"] {
+  opacity: var(--mi-disabled-opacity, 0.4);
+}
+
+.mi-spinner {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: opacity 160ms ease;
+}
+
+.mi[data-status="loading"] > .mi-part {
+  opacity: 0;
+}
+
+.mi[data-status="loading"] .mi-spinner {
+  opacity: 1;
+  animation: mi-loading 800ms linear infinite;
+}
+
+@keyframes mi-loading {
+  to { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mi-part,
   .mi-liquid,
   .mi-detail {
     transition: none !important;
     animation: none !important;
+  }
+
+  .mi[data-status="loading"] .mi-spinner {
+    animation-duration: 1600ms;
   }
 }
 

@@ -34,6 +34,8 @@ try {
     import * as icons from "modern-icon-react";
     const css = readFileSync(new URL(import.meta.resolve("modern-icon-react/styles.css")), "utf8");
     assert.ok(css.includes("prefers-reduced-motion"));
+    const frames = [...css.matchAll(/@keyframes ([\\w-]+)/g)].map(match => match[1]);
+    assert.deepEqual(frames.filter((name, i) => frames.indexOf(name) !== i), [], "Duplicate @keyframes names");
     const catalog = Object.keys(icons).filter(name => name !== "useIconState");
     assert.ok(catalog.length >= 16);
     for (const name of catalog) {

@@ -1,4 +1,4 @@
-import { DEFAULT_STROKE, hasKnock, shapeAttributes, type IconDef, type Shape, type Variant } from "./icon-model.ts";
+import { DEFAULT_STROKE, hasKnock, shapeAttributes, type IconDef, type IconStatus, type Shape, type Variant } from "./icon-model.ts";
 
 type ExportOptions = {
   variant: Variant;
@@ -94,10 +94,14 @@ export function ${icon.name}Icon({ size = 24, ...props }: SVGProps<SVGSVGElement
 `;
 }
 
-export function buildReact(icon: IconDef, { variant, color, strokeWidth }: ExportOptions): string {
+export type PreviewState = "default" | "active" | "disabled" | IconStatus;
+
+export function buildReact(icon: IconDef, { variant, color, strokeWidth }: ExportOptions, state: PreviewState = "default"): string {
   const props = [`variant="${variant}"`, "size={24}"];
   if (strokeWidth !== DEFAULT_STROKE) props.push(`strokeWidth={${strokeWidth}}`);
   if (color !== "currentColor") props.push(`color="${color}"`);
+  if (state === "active" || state === "disabled") props.push(state);
+  else if (state !== "default") props.push(`status="${state}"`);
   return `import "modern-icon-react/styles.css";
 import { ${icon.name} } from "modern-icon-react";
 

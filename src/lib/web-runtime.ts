@@ -36,6 +36,10 @@ function activeValue(value: string | null) {
   return value === null ? undefined : String(value !== "false");
 }
 
+function flag(value: string | null) {
+  return value !== null && value !== "false";
+}
+
 function numeric(value: string | null, fallback: number) {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? n : fallback;
@@ -44,7 +48,7 @@ function numeric(value: string | null, fallback: number) {
 function defineElement() {
   if (typeof customElements === "undefined" || customElements.get("modern-icon")) return;
   customElements.define("modern-icon", class extends HTMLElement {
-    static observedAttributes = ["name", "variant", "size", "stroke-width", "color", "delay", "state", "active"];
+    static observedAttributes = ["name", "variant", "size", "stroke-width", "color", "delay", "state", "active", "disabled", "status"];
     private root = this.attachShadow({ mode: "open" });
     private events?: AbortController;
     private interaction?: ReturnType<typeof createInteraction>;
@@ -61,13 +65,30 @@ function defineElement() {
 
     attributeChangedCallback(name: string, previous: string | null, value: string | null) {
       if (!this.isConnected || previous === value) return;
-      if (name === "state" && this.svg && previous && value) {
-        this.svg.dataset.s = value;
+      if ((name === "disabled" || name === "status") && this.svg) {
+        this.applyStatus(this.svg);
+      } else if (name === "state" && this.svg && previous && value) {
+        this.svg.dataset.s = this.blocked() ? "idle" : value;
       } else if (name === "active" && this.svg && previous !== null && value !== null) {
         this.svg.dataset.active = activeValue(value);
       } else {
         this.render();
       }
+    }
+
+    private blocked() {
+      return flag(this.getAttribute("disabled")) || this.getAttribute("status") === "loading";
+    }
+
+    private applyStatus(svg: SVGElement) {
+      const status = this.getAttribute("status");
+      if (status === "loading" || status === "success" || status === "error") svg.dataset.status = status;
+      else delete svg.dataset.status;
+      if (flag(this.getAttribute("disabled"))) svg.dataset.disabled = "true";
+      else delete svg.dataset.disabled;
+      if (status === "loading") svg.setAttribute("aria-busy", "true");
+      else svg.removeAttribute("aria-busy");
+      if (this.blocked()) svg.dataset.s = "idle";
     }
 
     private render() {
@@ -152,7 +173,13 @@ function defineElement() {
         }
         body.append(fills);
       }
-      svg.append(body);
+      const spinner = svgNode("g", { class: "mi-spinner" });
+      spinner.append(
+        svgNode("circle", { cx: 12, cy: 12, r: 8, opacity: 0.2 }),
+        svgNode("circle", { cx: 12, cy: 12, r: 8, "stroke-dasharray": "14 37" }),
+      );
+      svg.append(body, spinner);
+      this.applyStatus(svg);
       this.root.append(style, svg);
       if (this.getAttribute("state")) return;
 
@@ -160,7 +187,7 @@ function defineElement() {
       const options = { signal: this.events.signal };
       const target = this.closest("button,a[href],[role=button]") ?? this;
       this.interaction = createInteraction(state => {
-        svg.dataset.s = state;
+        svg.dataset.s = this.blocked() ? "idle" : state;
       }, icon.clickMs);
       const h = this.interaction.handlers;
       target.addEventListener("pointerenter", h.onPointerEnter, options);

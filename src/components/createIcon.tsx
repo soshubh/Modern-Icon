@@ -8,7 +8,7 @@ import { useIconState } from "./useIconState.js";
 export function createIcon(icon: IconDef) {
   const Component = forwardRef<SVGSVGElement, IconProps>(function Icon(props, ref) {
     const { state, handlers } = useIconState(icon.clickMs);
-    if (props.state !== undefined) {
+    if (props.state !== undefined || props.disabled) {
       return <AnimatedIcon {...props} icon={icon} svgRef={ref} />;
     }
 

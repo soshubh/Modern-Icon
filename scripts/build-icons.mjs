@@ -46,7 +46,7 @@ export declare const ${name}: ReturnType<typeof createIcon>;
 }
 writeFileSync(`${dist}/index.js`, index.join("\n") + "\n");
 index.push('export type { IconProps } from "./components/AnimatedIcon.js";',
-  'export type { IconState, Variant } from "./lib/icon-model.js";');
+  'export type { IconState, IconStatus, Variant } from "./lib/icon-model.js";');
 writeFileSync(`${dist}/index.d.ts`, index.join("\n") + "\n");
 
 await build({
