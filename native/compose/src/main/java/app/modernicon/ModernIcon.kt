@@ -64,7 +64,7 @@ private class Layer(json: JSONObject) {
     }
 }
 
-private class Glyph(json: JSONObject) {
+private class Glyph(private val json: JSONObject) {
     val duration = json.getInt("ms")
     private fun layers(key: String) = json.getJSONArray(key).let { list ->
         List(list.length()) { Layer(list.getJSONObject(it)) }
