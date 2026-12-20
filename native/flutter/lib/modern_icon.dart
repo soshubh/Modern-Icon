@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:flutter/material.dart' show CircularProgressIndicator;
+import 'dart:math' show pi;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_drawing/path_drawing.dart';
@@ -67,9 +67,7 @@ class _ModernIconState extends State<ModernIcon> with SingleTickerProviderStateM
           if (icon == null) throw ArgumentError('Unknown icon: ${widget.name}');
           final filled = widget.active || widget.variant == ModernIconVariant.filled;
           final drawing = loading
-              ? CircularProgressIndicator(
-                  color: color, strokeWidth: widget.strokeWidth,
-                  value: reduce ? 0.75 : null)
+              ? _LoadingRing(color, widget.strokeWidth, reduce)
               : CustomPaint(painter: _IconPainter(
                   icon[filled ? 'filled' : 'outline'], color, widget.strokeWidth, controller, reduce));
           final child = widget.disabled
@@ -93,13 +91,81 @@ class _ModernIconState extends State<ModernIcon> with SingleTickerProviderStateM
                 }
                 widget.onTap!();
               },
-              child: SizedBox.expand(child: loading ? ExcludeSemantics(child: child) : child),
+              child: SizedBox.expand(child: child),
             ),
           );
         },
       ),
     );
   }
+}
+
+class _LoadingRing extends StatefulWidget {
+  const _LoadingRing(this.color, this.strokeWidth, this.reduce);
+
+  final Color color;
+  final double strokeWidth;
+  final bool reduce;
+
+  @override
+  State<_LoadingRing> createState() => _LoadingRingState();
+}
+
+class _LoadingRingState extends State<_LoadingRing> with SingleTickerProviderStateMixin {
+  late final AnimationController turns = AnimationController(
+    vsync: this, duration: const Duration(seconds: 1),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.reduce) turns.repeat();
+  }
+
+  @override
+  void didUpdateWidget(_LoadingRing oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.reduce == widget.reduce) return;
+    if (widget.reduce) {
+      turns.reset();
+    } else {
+      turns.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    turns.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RotationTransition(
+    turns: turns,
+    child: CustomPaint(painter: _RingPainter(widget.color, widget.strokeWidth)),
+  );
+}
+
+class _RingPainter extends CustomPainter {
+  const _RingPainter(this.color, this.strokeWidth);
+
+  final Color color;
+  final double strokeWidth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth * size.shortestSide / 24
+      ..strokeCap = StrokeCap.round;
+    final bounds = (Offset.zero & size).deflate(size.shortestSide / 8);
+    canvas.drawArc(bounds, -pi / 2, 1.5 * pi, false, paint);
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      color != old.color || strokeWidth != old.strokeWidth;
 }
 
 class _IconPainter extends CustomPainter {
