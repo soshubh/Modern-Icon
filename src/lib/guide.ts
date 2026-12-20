@@ -44,11 +44,12 @@ export const mobilePlatforms = [
     setup: `React Native and Expo — In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies.`,
   },
   {
-    ...source,
+    link: "GitHub release ↗",
+    href: "https://github.com/soshubh/Modern-Icon/tree/0.3.0-alpha.0",
     id: "swiftui", label: "SwiftUI",
-    install: "native/swift",
-    hint: "Unzip the source. In Xcode, add this local package and link ModernIcon to your target.",
-    setup: "iOS 15+ and macOS 12+ — In Xcode, add native/swift as a local Swift package and link the ModernIcon product to your SwiftUI app target.",
+    install: "https://github.com/soshubh/Modern-Icon.git",
+    hint: "In Xcode, add this package URL and select the 0.3.0-alpha.0 version. Link ModernIcon to your target.",
+    setup: "iOS 15+ and macOS 12+ — In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.0 and link the ModernIcon product.",
   },
   {
     ...source,
@@ -58,11 +59,12 @@ export const mobilePlatforms = [
     setup: 'Android 23+ — Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project.',
   },
   {
-    ...source,
+    link: "pub.dev ↗",
+    href: "https://pub.dev/packages/modern_icon",
     id: "flutter", label: "Flutter",
-    install: `modern_icon: {path: vendor/modern_icon}`,
-    hint: "Copy native/flutter to vendor/modern_icon. Add this under dependencies in pubspec.yaml.",
-    setup: "Flutter — Copy native/flutter to vendor/modern_icon. Add modern_icon as a path dependency pointing to vendor/modern_icon in pubspec.yaml, then run flutter pub get.",
+    install: "flutter pub add modern_icon:0.3.0-alpha.0",
+    hint: "Run this command in your Flutter app directory.",
+    setup: "Flutter — Run flutter pub add modern_icon:0.3.0-alpha.0 in your app directory.",
   },
 ];
 
@@ -70,7 +72,7 @@ export const mobileGuide = {
   id: "mobile",
   title: "Mobile apps (preview)",
   paragraphs: [
-    "React Native and Expo use the npm alpha. For SwiftUI, Jetpack Compose and Flutter, download and unzip the source, then follow the local setup for your platform.",
+    "React Native, SwiftUI and Flutter have alpha releases. Android Compose currently requires the local source module. Download the source for local Compose setup.",
     ...mobilePlatforms.map(platform => platform.setup),
     "Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.",
   ],

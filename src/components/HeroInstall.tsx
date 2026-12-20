@@ -108,8 +108,8 @@ export function HeroInstall({ options, previews }: {
           onChange={selectFramework}
         />
       </div>
-      <div role="group" aria-label="Mobile previews" className="space-y-2">
-        <p className="text-xs font-medium text-muted">Mobile previews</p>
+      <div role="group" aria-label="Mobile platforms" className="space-y-2">
+        <p className="text-xs font-medium text-muted">Mobile platforms</p>
         <Segmented
           stretch
           value={framework}
