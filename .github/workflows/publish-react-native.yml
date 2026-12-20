@@ -1,0 +1,36 @@
+name: Publish React Native package to npm
+
+on:
+  push:
+    tags:
+      - "modern-icon-native-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Install React Native package dependencies
+        run: npm install --legacy-peer-deps
+        working-directory: native/react-native
+
+      - name: Test package
+        run: npm test
+        working-directory: native/react-native
+
+      - name: Publish alpha to npm
+        run: npm publish --access public --tag alpha
+        working-directory: native/react-native
