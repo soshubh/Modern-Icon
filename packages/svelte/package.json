@@ -2,6 +2,11 @@
   "name": "modern-icon-svelte",
   "version": "0.4.0",
   "description": "Animated outline and filled SVG icons for Svelte 5.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soshubh/Modern-Icon.git",
+    "directory": "packages/svelte"
+  },
   "license": "MIT",
   "type": "module",
   "files": [
