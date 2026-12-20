@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { DEFAULT_STROKE, ICONS, type IconDef, type IconState, type Variant } from "@/lib/icons";
 import { AnimatedIcon } from "./AnimatedIcon";
 import { useIconState } from "./useIconState";
-import { Segmented, StrokeControl } from "./IconControls";
+import { GRID_ICON_SIZE, Segmented, StrokeControl } from "./IconControls";
 import { ColorPicker } from "./ColorPicker";
 import { ExportControls } from "./ExportControls";
 import { useLoop, useVisibleMotion } from "./useLoop";
@@ -62,7 +62,7 @@ export function IconLibrary() {
   }
 
   return (
-    <section ref={library} aria-label="Icon library" className="mt-[calc(2*var(--section-space))] grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+    <section ref={library} aria-label="Icon library" className="mt-[var(--section-space)] sm:mt-[calc(2*var(--section-space))] grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
       <div>
         <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
           <div className="flex h-10 w-full items-center gap-2 rounded-full bg-surface px-4 focus-within:outline-2 focus-within:outline-accent sm:w-0 sm:min-w-0 sm:flex-1">
@@ -160,7 +160,7 @@ function IconCard({
         icon={icon}
         variant={variant}
         state={shown}
-        size={32}
+        size={GRID_ICON_SIZE}
         delay={forced === "click" ? `${delayMs}ms` : undefined}
       />
       <span className={`text-xs ${selected ? "text-accent" : "text-muted"}`}>{icon.name}</span>

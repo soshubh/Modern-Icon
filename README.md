@@ -19,6 +19,10 @@ For offline or local installs, save the matching archive from [Documentation](ht
 
 Bind `active` to the same value as `aria-pressed` on a toggle or to the current route for navigation. A click plays the animation. Only your app changes the selection. In React, omitting `active` allows a brief fill on click.
 
+## Native previews
+
+[Try the local React Native / Expo, SwiftUI, Jetpack Compose and Flutter packages](native/README.md). These experimental packages are separate from the published web packages.
+
 ## Development
 
 Run `npm ci --legacy-peer-deps` and `npm run dev`. The legacy peer setting accommodates the existing ESLint plugin peer ranges. Add icons to `src/lib/icons.ts` with a unique PascalCase name and lowercase slug. Motion lives in `src/components/motion.css`.

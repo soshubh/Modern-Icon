@@ -1,4 +1,4 @@
-import { guide, licenseNotice, packages, script, selectionRule } from "./guide";
+import { guide, licenseNotice, mobileGuide, packages, script, selectionRule } from "./guide";
 import { version } from "../../packages/web/package.json";
 import { DEFAULT_STROKE, ICONS } from "./icons";
 
@@ -59,7 +59,7 @@ export function machinePage(origin: string): Section[] {
     {
       nodes: [
         { kind: "title", text: "Works where you build" },
-        { kind: "text", text: "One drawing, four packages, every framework." },
+        { kind: "text", text: "One drawing shared across four web packages and four native previews." },
         { kind: "row", items: ["React", "Next.js", "Vue", "Nuxt", "Svelte", "SvelteKit", "Astro", "Angular", "Plain HTML"] },
       ],
     },
@@ -113,6 +113,13 @@ export function machinePage(origin: string): Section[] {
       ],
     },
     {
+      id: mobileGuide.id,
+      nodes: [
+        { kind: "title", text: mobileGuide.title },
+        ...mobileGuide.paragraphs.map((text): Node => ({ kind: "text", text })),
+      ],
+    },
+    {
       id: "start",
       nodes: [
         { kind: "title", text: "Start building" },
@@ -125,7 +132,7 @@ export function machinePage(origin: string): Section[] {
       nodes: [
         { kind: "title", text: "FAQs" },
         { kind: "item", title: "What is Modern Icon?", text: `A library of ${ICONS.length} animated icons. Each one has outline and filled styles, its own hover, press and click motion, and an active state for selected icons.` },
-        { kind: "item", title: "Which package should I use?", text: "modern-icon-react for React and Next.js, modern-icon-vue for Vue and Nuxt, modern-icon-svelte for Svelte and SvelteKit, and modern-icon for anything else." },
+        { kind: "item", title: "Which package should I use?", text: "modern-icon-react for React and Next.js, modern-icon-vue for Vue and Nuxt, modern-icon-svelte for Svelte and SvelteKit, and modern-icon for other web apps. Native apps use the local mobile previews." },
         { kind: "item", title: "Can I use it without a framework?", text: `Yes. Load ${url(script)} once and write <modern-icon name="heart"></modern-icon>. It listens to its nearest button or link.` },
         { kind: "item", title: "How do I animate a whole button?", text: "In React, spread the handlers from useIconState on the button and pass its state to the icon." },
         { kind: "item", title: "Does it respect reduced motion?", text: "Yes. With prefers-reduced-motion, icons stay still and fills switch instantly." },

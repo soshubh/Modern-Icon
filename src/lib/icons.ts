@@ -56,6 +56,7 @@ const disc = () => circle(12, 12, 8.5);
 const tile = () => rect(3.5, 3.5, 17, 17, "large");
 const cut = (d: string) => path(d, "knock");
 const groove = (d: string) => path(d, "knockLine");
+const wheel = (x: number) => circle(x, 18.25, 1.75);
 
 function moving(id: string, shapes: Shape[], hover: string, animation: string,
   origin = "12px 12px"): IconDef["parts"][number] {
@@ -94,7 +95,7 @@ const actions: IconDef[] = [
     ],
   },
   symbol("Edit", ["pencil", "write", "rename", "compose"], [
-    moving("pencil", [path("M4 20l1-5L15.5 4.5a2.83 2.83 0 0 1 4 4L9 19Z"), groove("M13.5 6.5l4 4")], "rotate(-8deg)", "edit-pencil"),
+    moving("pencil", [path("M4 20l1-5L15.5 4.5a2.83 2.83 0 0 1 4 4L9 19Z"), groove("M13.5 6.5l4 4")], "rotate(-8deg)", "edit-pencil", "4px 20px"),
   ], sweep),
   {
     slug: "copy", name: "Copy", tags: ["duplicate", "clipboard", "clone"],
@@ -136,8 +137,8 @@ const actions: IconDef[] = [
     moving("lens", [path("M15 10l5.5-3v10L15 14Z")], "scaleX(.75)", "video-lens", "15px 12px"),
   ], sweep),
   symbol("Cart", ["shop", "basket", "checkout", "buy"], [
-    moving("basket", [path("M3.5 4.5h2L6.25 8", "stroke"), path("M6.25 8H20.5l-2 7H8Z")], "rotate(-5deg)", "cart-basket", "9.5px 15px"),
-    moving("wheels", [circle(9.5, 19.5, 1), circle(17.25, 19.5, 1)], "translate(.5px,0px)", "cart-wheels"),
+    moving("basket", [path("M3.5 4.5h2L6.25 8", "stroke"), path("M6.25 8H20.5l-1.6 5.5H7.6Z")], "rotate(-4deg)", "cart-basket", "9.5px 16.5px"),
+    moving("wheels", [wheel(9.5), wheel(17)], "translate(.5px,0px)", "cart-wheels"),
   ], sweep),
   symbol("Image", ["photo", "gallery", "landscape", "picture"], [
     { id: "frame", shapes: [rect(4, 4, 16, 16, "medium")] },
@@ -595,9 +596,17 @@ const commerce: IconDef[] = [
     moving("box", [path("M12 3.5 20 8v8l-8 4.5L4 16V8Z"), groove("M4 8l8 4.5L20 8M12 12.5v8M8 5.75l8 4.5")], "scaleX(.86)", "package-box"),
   ], sweep),
   symbol("Truck", ["delivery", "shipping", "transport"], [
-    moving("body", [rect(3.5, 6, 10.5, 10, "small"), path("M14 9h3.4a1.5 1.5 0 0 1 1.25.67l1.6 2.4a1.5 1.5 0 0 1 .25.83v1.6a1.5 1.5 0 0 1-1.5 1.5H14Z"), groove("M16 11.5h2.2")], "translate(1px,0px)", "truck-body"),
-    moving("rear", [circle(7, 18, 2), circle(7, 18, .7, "knock")], "translate(1px,0px)", "truck-rear"),
-    moving("front", [circle(17, 18, 2), circle(17, 18, .7, "knock")], "translate(1px,0px)", "truck-front"),
+    moving("body", [
+      { ...path("M5.25 18.25H4.5a1 1 0 0 1-1-1V7A1.5 1.5 0 0 1 5 5.5h7A1.5 1.5 0 0 1 13.5 7v11.25M8.75 18.25h6.5M13.5 9h3.3a1 1 0 0 1 .8.4l2.7 3.4a1 1 0 0 1 .2.6v3.85a1 1 0 0 1-1 1h-.75", "stroke"), only: "outline" },
+      path("M4.5 18.25a1 1 0 0 1-1-1V7A1.5 1.5 0 0 1 5 5.5h7A1.5 1.5 0 0 1 13.5 7v2h3.3a1 1 0 0 1 .8.4l2.7 3.4a1 1 0 0 1 .2.6v3.85a1 1 0 0 1-1 1Z", "plate"),
+      { ...groove("M13.5 9.75v6"), only: "filled" },
+      groove("M15.25 11.5h2.5"),
+    ], "rotate(-2deg)", "truck-body", "7px 18.25px"),
+    moving("wheels", [
+      wheel(7), wheel(17),
+      { ...circle(7, 18.25, 2.75, "knockLine"), swMul: .6, only: "filled" },
+      { ...circle(17, 18.25, 2.75, "knockLine"), swMul: .6, only: "filled" },
+    ], "translate(.5px,0px)", "truck-wheels"),
   ], sweep),
 ];
 
@@ -690,10 +699,10 @@ export const ICONS: IconDef[] = [
     slug: "search",
     name: "Search",
     tags: ["find", "magnifier", "zoom"],
-    root: { origin: "11px 11px", hover: "rotate(-10deg) scale(1.05)", press: "scale(.88)", click: `mi-search 800ms ${OUT}` },
+    root: { origin: "11px 11px", hover: "rotate(-10deg) scale(1.05)", press: "scale(.88)", click: "mi-search-scan 820ms ease-in-out" },
     fill: { type: "bloom", cx: 11, cy: 11, r: 7.5 },
     parts: [
-      { id: "lens", shapes: [circle(11, 11, 6.25), path("M8.25 10a2.75 2.75 0 0 1 2-2.25", "knockLine")] },
+      { id: "lens", origin: "11px 11px", click: "mi-search-zoom 820ms ease-in-out", shapes: [circle(11, 11, 6.25), path("M8.25 10a2.75 2.75 0 0 1 2-2.25", "knockLine")] },
       { id: "handle", shapes: [line(15.75, 15.75, 19.5, 19.5)] },
     ],
   },
@@ -783,9 +792,9 @@ export const ICONS: IconDef[] = [
     slug: "user",
     name: "User",
     tags: ["profile", "account", "person"],
-    root: { origin: "12px 20px", press: "scale(1.04,.9)", click: `mi-bounce 650ms ${OUT}` },
+    root: { origin: "12px 20px", press: "scale(1.04,.9)", click: "mi-user-hop 820ms ease-in-out" },
     parts: [
-      { id: "head", hover: "translateY(-1px)", click: `mi-nod 650ms ${OUT}`, shapes: [circle(12, 7.5, 3)] },
+      { id: "head", origin: "12px 10.5px", hover: "translateY(-1px)", click: "mi-user-hello 820ms ease-in-out", shapes: [circle(12, 7.5, 3)] },
       {
         id: "body",
         shapes: [path("M5.5 19.2c0-3.1 2.9-5.45 6.5-5.45s6.5 2.35 6.5 5.45a.8.8 0 0 1-.8.8H6.3a.8.8 0 0 1-.8-.8Z")],

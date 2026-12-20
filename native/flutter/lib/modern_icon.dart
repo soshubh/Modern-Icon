@@ -1,0 +1,127 @@
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:path_drawing/path_drawing.dart';
+
+enum ModernIconVariant { outline, filled }
+
+typedef _Json = Map<String, dynamic>;
+
+class ModernIcon extends StatefulWidget {
+  const ModernIcon(this.name, {super.key, this.size = 24, this.color,
+    this.strokeWidth = 1.25, this.active = false, this.onTap, this.label,
+    this.variant = ModernIconVariant.outline});
+
+  final String name;
+  final double size, strokeWidth;
+  final Color? color;
+  final bool active;
+  final ModernIconVariant variant;
+  final VoidCallback? onTap;
+  final String? label;
+
+  @override
+  State<ModernIcon> createState() => _ModernIconState();
+}
+
+class _ModernIconState extends State<ModernIcon> with SingleTickerProviderStateMixin {
+  static final Future<_Json> catalog = rootBundle
+      .loadString('packages/modern_icon/assets/icons.json')
+      .then((data) => jsonDecode(data) as _Json);
+  late final AnimationController controller = AnimationController(vsync: this);
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final color = widget.color ?? IconTheme.of(context).color ?? const Color(0xff000000);
+    return SizedBox.square(
+      dimension: widget.size,
+      child: FutureBuilder<_Json>(
+        future: catalog,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) throw snapshot.error!;
+          if (!snapshot.hasData) return const SizedBox.shrink();
+          final icon = snapshot.data![widget.name.toLowerCase()] as _Json?;
+          if (icon == null) throw ArgumentError('Unknown icon: ${widget.name}');
+          final filled = widget.active || widget.variant == ModernIconVariant.filled;
+          final drawing = CustomPaint(painter: _IconPainter(
+            icon[filled ? 'filled' : 'outline'], color, widget.strokeWidth, controller, reduce));
+          if (widget.onTap == null) return drawing;
+          return Semantics(
+            button: true, selected: widget.active, label: widget.label ?? widget.name,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                if (!reduce) {
+                  controller.duration = Duration(milliseconds: icon['ms']);
+                  controller.forward(from: 0);
+                }
+                widget.onTap!();
+              },
+              child: drawing,
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _IconPainter extends CustomPainter {
+  _IconPainter(this.layers, this.color, this.stroke, this.animation, this.reduce)
+      : super(repaint: animation);
+
+  final List layers;
+  final Color color;
+  final double stroke;
+  final AnimationController animation;
+  final bool reduce;
+  static final _paths = <String, Path>{};
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 24);
+    canvas.saveLayer(null, Paint());
+    for (final layer in layers) {
+      final List frames = layer['frames'];
+      final index = reduce || !animation.isAnimating || frames.length == 1
+          ? 0 : 1 + (animation.value * (frames.length - 2)).floor();
+      final f = (frames[index] as List).cast<num>().map((v) => v.toDouble()).toList();
+      canvas.save();
+      canvas.transform(Float64List.fromList([
+        f[0], f[1], 0, 0, f[2], f[3], 0, 0, 0, 0, 1, 0, f[4], f[5], 0, 1,
+      ]));
+      final cut = layer['cut'] as bool;
+      final ink = cut ? const Color(0xff000000) : color;
+      final paint = Paint()
+        ..color = ink.withAlpha((ink.alpha * f[6]).round())
+        ..blendMode = cut ? BlendMode.dstOut : BlendMode.srcOver
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      for (final shape in layer['shapes']) {
+        final String d = shape['d'];
+        final path = _paths.putIfAbsent(d, () => parseSvgPathData(d));
+        if (shape['fill']) canvas.drawPath(path, paint..style = PaintingStyle.fill);
+        final double width = stroke * shape['stroke'];
+        if (width > 0) {
+          canvas.drawPath(path, paint..style = PaintingStyle.stroke..strokeWidth = width);
+        }
+      }
+      canvas.restore();
+    }
+    canvas.restore();
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_IconPainter old) => layers != old.layers || color != old.color ||
+      stroke != old.stroke || reduce != old.reduce;
+}

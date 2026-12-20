@@ -1,0 +1,10 @@
+**/node_modules/
+**/.gradle/
+**/.build/
+**/.swiftpm/
+**/.dart_tool/
+**/build/
+**/local.properties
+**/pubspec.lock
+**/package-lock.json
+**/.flutter-plugins-dependencies

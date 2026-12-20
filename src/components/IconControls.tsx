@@ -1,9 +1,13 @@
+export const GRID_ICON_SIZE = 32;
+
 export function Segmented<T extends string>({
   value,
   options,
+  stretch = false,
   onChange,
 }: {
   value: T;
+  stretch?: boolean;
   options: { id: T; label: string }[];
   onChange: (v: T) => void;
 }) {
@@ -15,7 +19,7 @@ export function Segmented<T extends string>({
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+          className={`rounded-full ${stretch ? "h-10 flex-1" : "px-3.5 py-1.5"} text-[13px] font-medium transition-colors ${
             value === o.id ? "bg-foreground text-background" : "text-muted hover:text-foreground"
           }`}
         >

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
-import { Segmented, StrokeControl } from "@/components/IconControls";
+import { GRID_ICON_SIZE, Segmented, StrokeControl } from "@/components/IconControls";
 import { useIconState } from "@/components/useIconState";
 import { DEFAULT_STROKE, ICONS, type IconDef, type Variant } from "@/lib/icons";
 import { IconDetails } from "./IconDetails";
@@ -37,7 +37,7 @@ function IconChoice({ icon, selected, onSelect }: {
       onClick={onSelect}
       className="grid h-11 cursor-pointer place-items-center rounded-xl transition-colors hover:bg-surface-2 focus-visible:outline-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
     >
-      <AnimatedIcon icon={icon} state={state} active={selected} />
+      <AnimatedIcon icon={icon} state={state} active={selected} size={GRID_ICON_SIZE} />
     </button>
   );
 }

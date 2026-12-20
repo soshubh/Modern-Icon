@@ -1,20 +1,29 @@
 import Link from "next/link";
 import { HeroInstall } from "@/components/HeroInstall";
-import { packages } from "@/lib/guide";
+import { mobilePlatforms, packages } from "@/lib/guide";
 import { IconLibrary } from "@/components/IconLibrary";
 import { ICONS } from "@/lib/icons";
 
 export default function Home() {
   return (
-    <main id="library" className="scroll-mt-24 pb-24 pt-16 md:pt-24 [--section-space:--spacing(12)] md:[--section-space:--spacing(16)]">
+    <main id="library" className="scroll-mt-24 pb-24 pt-8 sm:pt-16 md:pt-24 [--section-space:--spacing(12)] md:[--section-space:--spacing(16)]">
       <div className="flex flex-wrap items-center justify-between gap-6">
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-md">
           <h1 className="text-4xl font-medium tracking-tight md:text-6xl">Icons that react.</h1>
-          <p className="mt-4 text-lg font-light leading-relaxed text-foreground/75">
-            {ICONS.length} animated icons for React, Vue, Svelte and the web.
-          </p>
+          <div className="mt-3 space-y-3 text-pretty leading-relaxed text-foreground/75 sm:mt-4">
+            <p className="text-balance text-lg text-foreground">
+              Built-in motion for every interaction. Full control over every state.
+            </p>
+            <p>
+              Modern Icon gives you {ICONS.length} animated SVG icons for buttons, tabs, and menus.
+              A bookmark can animate on click and stay filled while the page is saved.
+            </p>
+          </div>
         </div>
-        <HeroInstall options={packages} />
+        <HeroInstall
+          options={packages.toSorted((a, b) => Number(a.framework === "Web") - Number(b.framework === "Web"))}
+          previews={mobilePlatforms.map(({ id, label, install, hint }) => ({ id, label, install, hint }))}
+        />
       </div>
       <IconLibrary />
       <footer className="mt-[var(--section-space)] border-t border-line pt-6 text-center text-sm text-muted">

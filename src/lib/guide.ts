@@ -1,4 +1,5 @@
 import { DEFAULT_STROKE, ICONS } from "./icons";
+import native from "../../native/react-native/package.json";
 import react from "../../library/package.json";
 import vue from "../../packages/vue/package.json";
 import svelte from "../../packages/svelte/package.json";
@@ -22,24 +23,61 @@ export const packages = [
 }));
 export const offlineInstall = "For offline or local installs only, save the matching archive in vendor/. Run npm install ./vendor/<filename> with the actual filename.";
 export const script = "/modern-icon.js";
-export const licenseNotice = "All four packages are MIT licensed. The license covers the code and original artwork. Brand marks belong to their respective owners and are included for identification only.";
-export const objective = "Integrate Modern Icon into the requested part of my web project. Inspect the code first, make the changes, then run the project’s checks.";
+export const licenseNotice = "All four web packages are MIT licensed. The license covers the code and original artwork. Brand marks belong to their respective owners and are included for identification only.";
+export const objective = "Integrate Modern Icon into the requested part of my project. Inspect the code first, make the changes, then run the project’s checks.";
 
 export const selectionRule = "In 0.2.1, state controls motion and your app controls selection. On outline icons, active=true keeps the icon filled and active=false keeps it outlined through hover, press, click and idle. The filled variant stays filled either way.";
 
-export function guide(origin = "") {
+export const mobilePlatforms = [
+  {
+    id: "react-native", label: "React Native",
+    install: `npm install ./${native.name}-${native.version}.tgz`,
+    hint: "Pack the preview and copy the archive into your app first. Install react-native-svg before running this command.",
+    setup: `React Native and Expo — Run npm pack ./native/react-native in the repository root. Copy the archive into your app. In Expo, run npx expo install react-native-svg. In bare React Native, install react-native-svg 15.x and rebuild the app. Run npm install ./${native.name}-${native.version}.tgz in the app and import icons from ${native.name}.`,
+  },
+  {
+    id: "swiftui", label: "SwiftUI",
+    install: `native/swift`,
+    hint: "In Xcode, add this local package from the Modern Icon checkout and link ModernIcon to your app.",
+    setup: "iOS 15+ and macOS 12+ — In Xcode, add native/swift as a local Swift package and link the ModernIcon product to your SwiftUI app target.",
+  },
+  {
+    id: "compose", label: "Android Compose",
+    install: `implementation(project(":modern-icon-compose"))`,
+    hint: "Include the local module in settings.gradle.kts first. Paste this into your Android app’s Gradle dependencies.",
+    setup: 'Android 23+ — Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project.',
+  },
+  {
+    id: "flutter", label: "Flutter",
+    install: `modern_icon: {path: vendor/modern_icon}`,
+    hint: "Copy native/flutter to vendor/modern_icon. Add this under dependencies in pubspec.yaml and run flutter pub get.",
+    setup: "Flutter — Copy native/flutter to vendor/modern_icon. Add modern_icon as a path dependency pointing to vendor/modern_icon in pubspec.yaml, then run flutter pub get.",
+  },
+];
+
+export const mobileGuide = {
+  id: "mobile",
+  title: "Mobile apps (preview)",
+  paragraphs: [
+    "These four experimental packages are unpublished. Use a Modern Icon checkout that includes native/ and follow native/README.md for examples. If the folder is missing, ask for the preview files before proceeding.",
+    ...mobilePlatforms.map(platform => platform.setup),
+    "Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.",
+  ],
+};
+
+export function guide(origin = ""): Array<{ id: string; title: string; paragraphs: string[]; code?: string }> {
   return [
     {
       id: "detect",
       title: "Detect the project",
       paragraphs: [
         "Find the target app in the workspace. Read its manifest, lockfile, entry points, templates, build config and existing icon components. Identify the actual renderer and server/client boundaries. Use the project’s package manager and design tokens. If you cannot inspect files, ask for the manifest and entry point.",
-        "Choose the matching framework package below. For Angular, Astro, other browser frameworks or unsupported framework versions, use the JavaScript package. For plain HTML or a CMS without a bundler, use the standalone script. Choose one integration per app.",
+        "For native apps, follow only the mobile preview instructions below. For mobile websites, use the web packages. For Angular, Astro, other browser frameworks or unsupported framework versions, use the JavaScript package. For plain HTML or a CMS without a bundler, use the standalone script. Choose one integration per app.",
       ],
     },
     {
       id: "install",
-      title: "Install the library",
+      title: "Install for the web",
       paragraphs: [
         licenseNotice,
         "Reuse a compatible existing installation. Choose one npm package for your framework and use your project’s package manager. Skip installation for standalone HTML.",
@@ -48,6 +86,7 @@ export function guide(origin = "") {
         `# ${label}\n${install}`
       ).join("\n\n"),
     },
+    mobileGuide,
     {
       id: "selection",
       title: "Motion and selection",
@@ -198,7 +237,7 @@ function toggleLike() {
 
 export function instructions(origin: string, concise = false) {
   const sections = guide(origin);
-  const body = concise ? sections.filter(section => ["detect", "install", "selection"].includes(section.id)) : sections;
+  const body = concise ? sections.filter(section => ["detect", "install", "mobile", "selection"].includes(section.id)) : sections;
   return [
     "# Modern Icon", objective,
     ...body.map(section => [

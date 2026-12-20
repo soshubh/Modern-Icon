@@ -186,9 +186,9 @@ try {
   assert.equal(seen.size, readdirSync("library/dist/icons").filter(file => file.endsWith(".js")).length);
   while (await previous.count()) await previous.press("Enter");
   assert.equal(await picker.locator("button").first().getAttribute("aria-label"), "Heart");
-  await picker.getByRole("button", { name: "Iconography", exact: true }).click();
-  await buttonNamed("Animate Iconography").press("Enter");
-  assert.equal(await buttonNamed("Animate Iconography").locator("svg.mi").getAttribute("data-s"), "click");
+  await picker.getByRole("button", { name: "Camera", exact: true }).click();
+  await buttonNamed("Animate Camera").press("Enter");
+  assert.equal(await buttonNamed("Animate Camera").locator("svg.mi").getAttribute("data-s"), "click");
   for (const name of ["Liquid", "Bloom", "Sweep"]) {
     const example = page.getByRole("button", { name: new RegExp(name, "i") });
     await example.click();
@@ -273,7 +273,7 @@ try {
   await page.getByRole("button", { name: "Copy page as Markdown" }).click();
   await page.getByRole("button", { name: "Page copied" }).waitFor();
   const machine = await page.evaluate(() => navigator.clipboard.readText());
-  assert.match(machine, /\[llms-full\.txt\]\(http:\/\/localhost:\d+\/llms-full\.txt\)/);
+  assert.match(machine, /\[llms-full\.txt\]\(\/llms-full\.txt\)/);
   assert.ok(machine.includes("Instagram · YouTube"));
   await page.getByRole("link", { name: /^human$/i }).click();
   const resources = page.getByRole("navigation", { name: "Resources" });

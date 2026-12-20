@@ -1,0 +1,16 @@
+name: modern_icon
+description: Animated Modern Icon vectors for Flutter.
+version: 0.3.0-alpha.0
+publish_to: none
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  path_drawing: ^1.0.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  assets:
+    - assets/icons.json

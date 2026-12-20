@@ -1,0 +1,49 @@
+{
+  "name": "modern-icon-native",
+  "version": "0.3.0-alpha.0",
+  "description": "Animated SVG icons for React Native and Expo with tap motion and controlled selection.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soshubh/Modern-Icon.git",
+    "directory": "native/react-native"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  },
+  "license": "MIT",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "renderer.js",
+    "icons.json",
+    "LICENSE",
+    "THIRD-PARTY-MARKS.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.73",
+    "react-native-svg": ">=15"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@react-native/babel-preset": "^0.81.5",
+    "@types/react": "^19.3.4",
+    "jest": "^29.7.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-svg": "^15.16.2",
+    "react-test-renderer": "19.1.0"
+  },
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "jest": {
+    "preset": "react-native",
+    "transformIgnorePatterns": [
+      "node_modules/(?!((@)?react-native|react-native-svg)/)"
+    ]
+  }
+}

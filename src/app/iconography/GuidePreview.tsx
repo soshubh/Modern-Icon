@@ -85,7 +85,7 @@ export function GuidePreview({ guide, name, reason, cycling }: { cycling: boolea
     ["safe", <rect key="safe" x="2" y="2" width="20" height="20" />],
   ] as const;
   return (
-    <figure id="guide-preview" className="sticky top-0 z-10 flex items-center gap-4 bg-background py-4 md:static md:flex-col md:gap-6 md:py-0">
+    <figure id="guide-preview" className="sticky top-(--mobile-header-height) z-10 sm:top-0 flex items-center gap-4 bg-background py-4 md:static md:flex-col md:gap-6 md:py-0">
       <svg
         viewBox="-0.25 -0.25 24.5 24.5"
         className="size-24 shrink-0 text-accent sm:size-32 md:size-72"

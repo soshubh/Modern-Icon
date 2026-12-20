@@ -223,10 +223,10 @@ export const notes: Record<string, IconNotes> = {
     motion: "The viewfinder folds back against the camera.",
   },
   cart: {
-    scale: "Two small wheels sit below the sloped basket.",
+    scale: "Two wheels, shared with Truck, sit clear of the sloped basket.",
     stroke: "The handle and basket meet at the upper left corner.",
     fill: "The basket and wheels fill while the handle stays a line.",
-    motion: "The basket tips back and rolls onto its wheels.",
+    motion: "The basket tips back on its wheels as the cart is pushed forward.",
   },
   image: {
     scale: "A small sun balances the taller peak on the right.",
@@ -542,10 +542,10 @@ export const notes: Record<string, IconNotes> = {
     motion: "The parcel turns to reveal its opposite face.",
   },
   truck: {
-    scale: "Two wheels line up under the cargo box and cab.",
+    scale: "The wheels, shared with Cart, sit on the chassis line that runs between them.",
     stroke: "The sloping windshield distinguishes the cab.",
     fill: "A vertical seam separates the filled cab from the box.",
-    motion: "The truck accelerates and its cab bobs over a bump.",
+    motion: "The truck pulls away: the nose lifts, then settles on its springs.",
   },
   instagram: {
     scale: "The lens sits in the middle of the tile. A small dot occupies the upper right corner.",

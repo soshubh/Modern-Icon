@@ -135,12 +135,35 @@
   100% { transform: translateY(0); }
 }
 
-@keyframes mi-search {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-1.5px, -1.5px); }
-  50% { transform: translate(1.5px, -1.5px); }
-  75% { transform: translate(1.5px, 1.5px); }
-  100% { transform: translate(0, 0); }
+/* User: crouch, spring up, land. The head lags the body, then tilts hello. */
+@keyframes mi-user-hop {
+  16% { transform: scale(1.08, .86); }
+  38% { transform: translateY(-1.5px) scale(.95, 1.07); }
+  58% { transform: scale(1.04, .95); }
+  76% { transform: scale(.99, 1.01); }
+}
+
+@keyframes mi-user-hello {
+  16% { transform: translateY(.8px); }
+  38% { transform: translateY(-2.2px); }
+  52% { transform: translateY(-.6px) rotate(-14deg); }
+  68% { transform: rotate(10deg); }
+  84% { transform: rotate(-4deg); }
+}
+
+/* Search: lean back, swing in while the lens zooms, settle. */
+@keyframes mi-search-scan {
+  18% { transform: rotate(8deg) scale(.92); }
+  45% { transform: rotate(-12deg) scale(1.05); }
+  68% { transform: rotate(5deg); }
+  86% { transform: rotate(-2deg); }
+}
+
+@keyframes mi-search-zoom {
+  18% { transform: scale(.96); }
+  45% { transform: scale(1.14); }
+  66% { transform: scale(.97); }
+  84% { transform: scale(1.02); }
 }
 
 @keyframes mi-gear {
@@ -280,11 +303,13 @@
   78% { transform: scale(.94); }
 }
 
+/* Edit: pivot on the tip and write a short stroke along one baseline. */
 @keyframes mi-edit-pencil {
-  20% { transform: translate(-1px,-3px); }
-  40% { transform: translate(1px,-1px); }
-  60% { transform: translate(3px,-3px); }
-  80% { transform: translate(3px,0px); }
+  12% { transform: translateY(-1px) rotate(-6deg); }
+  26% { transform: translateX(.5px) rotate(4deg); }
+  42% { transform: translateX(1.5px) rotate(-4deg); }
+  58% { transform: translateX(2.5px) rotate(4deg); }
+  76% { transform: translateX(1px) rotate(-1.5deg); }
 }
 
 @keyframes mi-share-source {
@@ -335,15 +360,16 @@
 }
 
 @keyframes mi-cart-basket {
-  27% { transform: rotate(-12deg); }
-  55% { transform: translate(1.5px,0px); }
-  72% { transform: translate(1px,.6px); }
+  20% { transform: translateX(-.5px) rotate(-7deg); }
+  45% { transform: translateX(1.5px) rotate(3deg); }
+  68% { transform: translateX(.5px) rotate(-1deg); }
+  85% { transform: rotate(.5deg); }
 }
 
 @keyframes mi-cart-wheels {
-  27% { transform: none; }
-  55% { transform: translate(1.5px,0px); }
-  72% { transform: translate(1px,0px); }
+  20% { transform: translateX(-.5px); }
+  45% { transform: translateX(1.5px); }
+  68% { transform: translateX(.5px); }
 }
 
 @keyframes mi-image-sun {
@@ -931,25 +957,16 @@
 }
 
 @keyframes mi-truck-body {
-  18% { transform: translate(-2px,0px); }
-  42% { transform: translate(1px,-1px) rotate(4deg); }
-  65% { transform: translate(2px,0px); }
-  80% { transform: translate(1px,0px) rotate(-3deg); }
+  15% { transform: translateX(-1px) rotate(-4deg); }
+  40% { transform: translateX(1px) rotate(1.5deg); }
+  62% { transform: translateX(-.25px) rotate(-.75deg); }
+  80% { transform: rotate(.25deg); }
 }
 
-@keyframes mi-truck-rear {
-  18% { transform: translate(-2px,0px); }
-  42% { transform: translate(1px,-1.7px); }
-  65% { transform: translate(2px,0px); }
-  80% { transform: translate(1px,0px); }
-}
-
-@keyframes mi-truck-front {
-  18% { transform: translate(-2px,0px); }
-  34% { transform: translate(0px,-1.7px); }
-  42% { transform: translate(1px,0px); }
-  65% { transform: translate(2px,0px); }
-  80% { transform: translate(1px,0px); }
+@keyframes mi-truck-wheels {
+  15% { transform: translateX(-1px); }
+  40% { transform: translateX(1px); }
+  62% { transform: translateX(-.25px); }
 }
 
 @keyframes mi-rearrange {
@@ -1077,9 +1094,10 @@
 }
 
 @keyframes mi-snapchat-logo {
-  25% { transform: translate(-1.5px,-1.5px); }
-  50% { transform: translate(1.5px,-2px); }
-  75% { transform: translate(-.5px,-.5px); }
+  15% { transform: translateY(.5px) scale(1.08, .9); }
+  38% { transform: translateY(-2.5px) scale(.94, 1.08) rotate(-6deg); }
+  60% { transform: translateY(-.5px) rotate(4deg); }
+  80% { transform: rotate(-1.5deg); }
 }
 
 @keyframes mi-soundcloud-logo {

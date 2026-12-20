@@ -1,4 +1,4 @@
-import { guide, instructions, objective, offlineInstall, packages, script } from "@/lib/guide";
+import { guide, instructions, mobilePlatforms, objective, offlineInstall, packages, script } from "@/lib/guide";
 import { CopyInstructions } from "./CopyInstructions";
 
 export const metadata = { title: "Documentation · Modern Icon" };
@@ -13,6 +13,7 @@ export default function Documentation() {
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
         <CopyInstructions template={instructions("{{ORIGIN}}")} />
+        <a href="#mobile" className="text-sm font-medium text-accent hover:underline">Mobile previews ↓</a>
         <a href="/llms-full.txt" className="text-sm font-medium hover:text-accent">View raw text ↗</a>
       </div>
       <div className="mt-14 grid items-start gap-12 border-t border-line-strong pt-10 md:grid-cols-[13rem_minmax(0,1fr)]">
@@ -30,7 +31,15 @@ export default function Documentation() {
           {sections.map(({id,title,paragraphs,code}) => (
             <section key={id} id={id} className="scroll-mt-8 space-y-4">
               <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-              {paragraphs.map(text => <p key={text} className="break-words text-muted">{text}</p>)}
+              {paragraphs.map(text => {
+                const platform = id === "mobile" && mobilePlatforms.find(item => item.setup === text);
+                return platform ? (
+                  <div key={platform.id} id={platform.id} className="scroll-mt-8">
+                    <h3 className="font-medium text-accent">{platform.label} preview</h3>
+                    <p className="break-words text-muted">{text}</p>
+                  </div>
+                ) : <p key={text} className="break-words text-muted">{text}</p>;
+              })}
               {id === "install" && (
                 <div className="divide-y divide-line-strong rounded-xl border border-line-strong bg-surface">
                   {packages.map(({ label, name, npmUrl, install }) => (

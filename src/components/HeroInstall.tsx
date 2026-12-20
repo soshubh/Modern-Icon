@@ -1,20 +1,96 @@
 "use client";
 
+import { Segmented } from "./IconControls";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import type { packages } from "@/lib/guide";
+import { useEffect, useId, useRef, useState } from "react";
+import type { mobilePlatforms, packages } from "@/lib/guide";
 
-export function HeroInstall({ options }: { options: typeof packages }) {
+function BundleSize({ pkg }: { pkg: (typeof packages)[number] }) {
+  const id = useId();
+  const container = useRef<HTMLSpanElement>(null);
+  const [mode, setMode] = useState<"closed" | "preview" | "pinned">("closed");
+  const open = mode !== "closed";
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!container.current?.contains(event.target as Node)) setMode("closed");
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") setMode("closed");
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return (
+    <span
+      ref={container}
+      className="relative -my-3"
+      onPointerEnter={event => {
+        if (event.pointerType === "mouse" && !open) setMode("preview");
+      }}
+      onPointerLeave={() => {
+        if (mode === "preview") setMode("closed");
+      }}
+    >
+      <button
+        type="button"
+        aria-describedby={id}
+        aria-expanded={open}
+        onFocus={event => {
+          if (event.currentTarget.matches(":focus-visible")) setMode("preview");
+        }}
+        onBlur={() => setMode("closed")}
+        onClick={() => setMode(mode === "pinned" ? "closed" : "pinned")}
+        className="flex h-11 cursor-pointer items-center gap-1 rounded-full px-1 hover:text-foreground focus-visible:outline-accent aria-expanded:text-accent"
+      >
+        {pkg.gzipKB} KB gzip
+        <span className="sr-only">Bundle size details</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg>
+      </button>
+      <span
+        id={id}
+        role="tooltip"
+        hidden={!open}
+        className="absolute top-full left-1/2 z-20 sm:top-auto sm:bottom-full w-64 max-w-[calc(100vw-3rem)] -translate-x-1/2 rounded-xl border border-line-strong bg-surface-2 px-4 py-3 leading-relaxed text-foreground shadow-lg"
+      >
+        {pkg.framework === "Web"
+          ? "Compressed size of the full web component, including all icons and animation styles. Import individual icons for a smaller bundle."
+          : `Compressed size of the Heart icon and its animation styles. Excludes the ${pkg.framework} runtime.`}
+      </span>
+    </span>
+  );
+}
+
+export function HeroInstall({ options, previews }: {
+  options: typeof packages;
+  previews: Omit<(typeof mobilePlatforms)[number], "setup">[];
+}) {
   const [framework, setFramework] = useState("React");
   const pkg = options.find(option => option.framework === framework) ?? options[0];
+  const preview = previews.find(item => item.id === framework);
+  const install = preview?.install ?? pkg.install;
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  function selectFramework(value: string) {
+    setFramework(value);
+    setStatus("idle");
+  }
+
   async function copy() {
     clearTimeout(timer.current);
     try {
-      await navigator.clipboard.writeText(pkg.install);
+      await navigator.clipboard.writeText(install);
       setStatus("copied");
       timer.current = setTimeout(() => setStatus("idle"), 2000);
     } catch {
@@ -24,40 +100,49 @@ export function HeroInstall({ options }: { options: typeof packages }) {
 
   return (
     <div className="w-full max-w-md space-y-3">
-      <div className="flex flex-col items-start gap-2 min-[28rem]:flex-row min-[28rem]:items-center">
-        <label className="relative flex items-center">
-          <select
-            aria-label="Install framework"
-            value={framework}
-            onChange={event => {
-              setFramework(event.target.value);
-              setStatus("idle");
-            }}
-            className="h-11 cursor-pointer appearance-none rounded-full bg-surface pl-4 pr-9 text-sm font-medium hover:bg-surface-2 focus-visible:outline-accent"
-          >
-            {options.map(option => <option key={option.name}>{option.framework}</option>)}
-          </select>
-          <svg aria-hidden="true" className="pointer-events-none absolute right-3 size-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m6 9 6 6 6-6" />
+      <div role="group" aria-label="Install framework">
+        <Segmented
+          stretch
+          value={framework}
+          options={options.map(({ framework: id }) => ({ id, label: id }))}
+          onChange={selectFramework}
+        />
+      </div>
+      <div role="group" aria-label="Mobile previews" className="space-y-2">
+        <p className="text-xs font-medium text-muted">Mobile previews</p>
+        <Segmented
+          stretch
+          value={framework}
+          options={previews.map(({ id, label }) => ({ id, label: id === "compose" ? "Compose" : label }))}
+          onChange={selectFramework}
+        />
+      </div>
+      <div className="flex w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
+        <code aria-live="polite" className="min-w-0 select-all py-2 text-xs wrap-anywhere sm:text-sm">{install}</code>
+        <button type="button" aria-label={preview ? `Copy ${preview.label} setup snippet` : "Copy install command"} onClick={copy}
+          className="ml-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-accent hover:bg-accent/10 focus-visible:outline-accent">
+          <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {status === "copied" ? <path d="m4 12 5 5L20 6" /> : <><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></>}
           </svg>
-        </label>
-        <div className="flex w-full max-w-80 items-center justify-between rounded-full border border-line-strong bg-surface pl-4">
-          <code className="select-all text-xs sm:text-sm">{pkg.install}</code>
-          <button type="button" aria-label="Copy install command" onClick={copy}
-            className="ml-1 grid size-11 cursor-pointer place-items-center rounded-full text-accent hover:bg-accent/10 focus-visible:outline-accent">
-            <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              {status === "copied" ? <path d="m4 12 5 5L20 6" /> : <><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></>}
-            </svg>
-          </button>
+        </button>
+      </div>
+      {preview ? (
+        <div className="space-y-2 text-xs leading-relaxed text-muted">
+          <div className="flex justify-between gap-2">
+            <span className="text-accent">{preview.label} · Local preview</span>
+            <Link href={`/documentation#${preview.id}`} className="text-foreground/75 hover:text-accent hover:underline">Install guide</Link>
+          </div>
+          <p>{preview.hint}</p>
         </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-        <a href={pkg.npmUrl} className="text-accent hover:underline">npm v{pkg.version} ↗</a>
-        <span>{pkg.gzipKB} KB gzip · {pkg.framework === "Web" ? "Full catalog" : "Heart + styles"}</span>
-        <Link href="/documentation#install" className="hover:text-foreground hover:underline">Install guide</Link>
-      </div>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-muted">
+          <a href={pkg.npmUrl} className="text-accent hover:underline">npm v{pkg.version} ↗</a>
+          <BundleSize key={pkg.name} pkg={pkg} />
+          <Link href="/documentation#install" className="text-foreground/75 hover:text-accent hover:underline">Install guide</Link>
+        </div>
+      )}
       <span role="status" className={status === "manual" ? "block text-xs text-muted" : "sr-only"}>
-        {status === "copied" ? "Command copied" : status === "manual" ? "Select the command to copy it manually." : ""}
+        {status === "copied" ? "Copied" : status === "manual" ? "Select the text to copy it manually." : ""}
       </span>
     </div>
   );

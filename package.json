@@ -20,7 +20,8 @@
     "release:version": "changeset version && npm install --package-lock-only --legacy-peer-deps --ignore-scripts --no-audit --no-fund && npm run assets",
     "release:publish": "npm run size && npm_config_ignore_scripts=true changeset publish",
     "size": "npm run build:icons && node scripts/bundle-size.mjs",
-    "size:update": "npm run build:icons && node scripts/bundle-size.mjs --update"
+    "size:update": "npm run build:icons && node scripts/bundle-size.mjs --update",
+    "build:native": "npm run build:icons && node scripts/build-native.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -38,6 +39,7 @@
     "eslint-config-next": "16.5.3",
     "playwright-core": "^1.66.1",
     "svelte": "^5.62.0",
+    "svgpath": "^2.6.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vue": "^3.5.48"

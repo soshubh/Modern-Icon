@@ -18,6 +18,8 @@ export type Shape = {
   swMul?: number;
   /** Transform used in outline, where the mark stands without its plate. */
   bare?: string;
+  /** Renders in one variant only; masks count as filled. */
+  only?: Variant;
 };
 
 export type Motion = {
@@ -108,6 +110,7 @@ export function bareStyle(s: Shape): Record<string, string> | undefined {
 }
 
 export function shapeAttributes(s: Shape, mode: Variant | "mask", sw: number) {
+  if (s.only && s.only !== (mode === "mask" ? "filled" : mode)) return null;
   const attrs: Record<string, string | number> = { ...s.attrs };
   if (mode === "mask") {
     if (!isKnock(s)) return null;

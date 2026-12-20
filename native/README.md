@@ -1,0 +1,115 @@
+# Modern Icon native previews
+
+These four local packages share the 133 icons in the web library. They are experimental and unpublished. Install from a checkout. The existing web npm packages still target browsers.
+
+Each icon defaults to a 24-unit outline with a 1.25-unit stroke. Set a color that contrasts with your background. Pass a tap handler to play the icon's animation and run your action. Without a handler the icon is decorative. Use a padded or larger touch target and supply a localized accessibility label.
+
+Your app owns selection. Bind `active` to a boolean, for example a saved item or the current route. An outline stays filled while active. The filled variant always stays filled. A tap alone never selects an icon. Repeated taps restart motion. Use the same callback to update app state and roll it back if a save fails.
+
+## React Native and Expo
+
+From the repository root run `npm pack ./native/react-native`. Copy the resulting archive into your app directory. In an Expo app run:
+
+```sh
+npx expo install react-native-svg
+npm install ./modern-icon-native-0.3.0-alpha.0.tgz
+```
+
+For a bare React Native app, install a compatible react-native-svg 15.x version and rebuild the app with its native dependencies. Use named imports.
+
+```tsx
+import { useState } from "react";
+import { Heart } from "modern-icon-native";
+
+export function LikeButton() {
+  const [liked, setLiked] = useState(false);
+  return (
+    <Heart size={28} color="#da3460" active={liked}
+      accessibilityLabel="Like" hitSlop={10}
+      onPress={() => setLiked(value => !value)} />
+  );
+}
+```
+
+## SwiftUI for iOS 15+ and macOS 12+
+
+In Xcode add the local Swift package at `native/swift` to the app target. Select the ModernIcon product.
+
+```swift
+import SwiftUI
+import ModernIcon
+
+struct SaveButton: View {
+    @State private var saved = false
+
+    var body: some View {
+        ModernIcon("bookmark", size: 44, color: .blue, active: saved, label: "Save") {
+            saved.toggle()
+        }
+    }
+}
+```
+
+## Android Jetpack Compose
+
+Copy `native/compose` into your project's `modern-icon-compose` directory. Add `include(":modern-icon-compose")` in the root settings.gradle.kts and `implementation(project(":modern-icon-compose"))` in the app dependencies. The host must supply Android library, Kotlin Android and Kotlin Compose plugin versions. The standalone settings use Kotlin 2.1.10 and Android Gradle Plugin 8.8.2 with SDK 35. The minimum API is 23.
+
+```kotlin
+import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import app.modernicon.ModernIcon
+
+@Composable
+fun SaveButton() {
+    var saved by remember { mutableStateOf(false) }
+    ModernIcon("bookmark", size = 48.dp, color = Color.Blue, active = saved, label = "Save") {
+        saved = !saved
+    }
+}
+```
+
+## Flutter
+
+Copy `native/flutter` to `vendor/modern_icon` in the app, add the path dependency below to pubspec.yaml and run `flutter pub get`.
+
+```yaml
+dependencies:
+  modern_icon:
+    path: vendor/modern_icon
+```
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:modern_icon/modern_icon.dart';
+
+class SaveButton extends StatefulWidget {
+  const SaveButton({super.key});
+  @override
+  State<SaveButton> createState() => _SaveButtonState();
+}
+
+class _SaveButtonState extends State<SaveButton> {
+  bool saved = false;
+  @override
+  Widget build(BuildContext context) => ModernIcon(
+    'bookmark', size: 48, active: saved, label: 'Save',
+    onTap: () => setState(() => saved = !saved),
+  );
+}
+```
+
+## How the shared renderer data works
+
+Run `npm run build:native` from the repository root with Node 24, the project dependencies and Chrome installed. The generator builds the web component, then samples its click animation in headless Chrome. It converts each shape into a vector path and records affine transforms and opacity per layer. Frame zero is rest. The next 31 frames span a click. Cut-out layers erase only the icon's own pixels. Swift consumes numeric path commands, and the other renderers use SVG path strings. Ship the generated files with the packages. Chrome is only needed for regeneration.
+
+The native previews include the entire catalog in each package. They use sampled tap motion and switch directly between outline and filled geometry. The web liquid fill transition, hover animations, controlled motion prop and per-icon tree shaking are not implemented in these previews. Web bundle figures do not apply. Profile on devices before shipping.
+
+## Verification
+
+- React Native: in `native/react-native`, run `npm install --legacy-peer-deps` then `npm test`.
+- Swift: run `swift test --package-path native/swift` with Xcode and XCTest installed.
+- Android: run `gradle -p native/compose assembleDebug` with Gradle 8.10.2 and JDK 17.
+- Flutter: run `flutter test` in `native/flutter`.
+
+Before release, check physical devices for color contrast, transparent cut-outs, rapid taps, reduced motion, accessibility labels and selection after animation. See each package's LICENSE and THIRD-PARTY-MARKS.md.

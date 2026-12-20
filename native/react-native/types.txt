@@ -1,0 +1,12 @@
+import type { ComponentType } from "react";
+import type { PressableProps } from "react-native";
+
+export interface IconProps extends Pick<PressableProps, "onPress" | "accessibilityLabel" | "disabled" | "hitSlop"> {
+  size?: number;
+  strokeWidth?: number;
+  color?: string;
+  active?: boolean;
+  variant?: "outline" | "filled";
+  reducedMotion?: boolean;
+}
+
