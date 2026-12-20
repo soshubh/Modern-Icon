@@ -35,7 +35,8 @@ export default function Documentation() {
                 const platform = id === "mobile" && mobilePlatforms.find(item => item.setup === text);
                 return platform ? (
                   <div key={platform.id} id={platform.id} className="scroll-mt-8">
-                    <h3 className="font-medium text-accent">{platform.label} preview</h3>
+                    <h3 className="font-medium text-accent">{platform.label}</h3>
+                    <code className="my-2 block break-all rounded-xl border border-line-strong bg-surface px-4 py-2 font-mono text-sm">{platform.install}</code>
                     <p className="break-words text-muted">{text}</p>
                     <a href={platform.href} className="text-sm text-accent hover:underline">{platform.link}</a>
                   </div>

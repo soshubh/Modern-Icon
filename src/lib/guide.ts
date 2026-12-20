@@ -41,22 +41,22 @@ export const mobilePlatforms = [
     href: `https://www.npmjs.com/package/${native.name}/v/${native.version}`,
     install: nativeInstall,
     hint: "Install react-native-svg first. For Expo, run npx expo install react-native-svg.",
-    setup: `React Native and Expo — In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies.`,
+    setup: `React Native and Expo: In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies.`,
   },
   {
     link: "GitHub release ↗",
     href: "https://github.com/soshubh/Modern-Icon/tree/0.3.0-alpha.0",
     id: "swiftui", label: "SwiftUI",
     install: "https://github.com/soshubh/Modern-Icon.git",
-    hint: "In Xcode, add this package URL and select the 0.3.0-alpha.0 version. Link ModernIcon to your target.",
-    setup: "iOS 15+ and macOS 12+ — In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.0 and link the ModernIcon product.",
+    hint: "In Xcode, add this package URL and select the exact version 0.3.0-alpha.0. Link ModernIcon to your target.",
+    setup: "iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.0 and link the ModernIcon product.",
   },
   {
     ...source,
     id: "compose", label: "Android Compose",
     install: `implementation(project(":modern-icon-compose"))`,
     hint: "Add native/compose as a local module first. Paste this into your app’s Gradle dependencies.",
-    setup: 'Android 23+ — Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project.',
+    setup: 'Android 23+: Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project.',
   },
   {
     link: "pub.dev ↗",
@@ -64,7 +64,7 @@ export const mobilePlatforms = [
     id: "flutter", label: "Flutter",
     install: "flutter pub add modern_icon:0.3.0-alpha.0",
     hint: "Run this command in your Flutter app directory.",
-    setup: "Flutter — Run flutter pub add modern_icon:0.3.0-alpha.0 in your app directory.",
+    setup: "Flutter: Run flutter pub add modern_icon:0.3.0-alpha.0 in your app directory.",
   },
 ];
 
@@ -72,7 +72,7 @@ export const mobileGuide = {
   id: "mobile",
   title: "Mobile apps (preview)",
   paragraphs: [
-    "React Native, SwiftUI and Flutter have alpha releases. Android Compose currently requires the local source module. Download the source for local Compose setup.",
+    "React Native and Expo use the npm alpha, SwiftUI uses the GitHub version tag through Swift Package Manager, and Flutter uses the pub.dev alpha. Android Compose currently uses the local source module while Maven Central publication is pending.",
     ...mobilePlatforms.map(platform => platform.setup),
     "Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.",
   ],

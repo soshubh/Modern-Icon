@@ -19,9 +19,18 @@ For offline or local installs, save the matching archive from [Documentation](ht
 
 Bind `active` to the same value as `aria-pressed` on a toggle or to the current route for navigation. A click plays the animation. Only your app changes the selection. In React, omitting `active` allows a brief fill on click.
 
-## Native previews
+## Mobile platforms
 
-[Try the React Native / Expo npm alpha and local SwiftUI, Jetpack Compose and Flutter previews](native/README.md). These experimental packages are separate from the published web packages.
+The mobile renderers share the icon catalog and support tap motion and app-controlled selection. These are alpha integrations.
+
+| Platform | Installation | Distribution |
+| --- | --- | --- |
+| React Native / Expo | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
+| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.0`; link `ModernIcon` | [Swift package](https://github.com/soshubh/Modern-Icon/tree/0.3.0-alpha.0) |
+| Android Jetpack Compose | Add `native/compose` as a local Gradle module | [Local setup](native/README.md#android-jetpack-compose); Maven Central release pending |
+| Flutter | `flutter pub add modern_icon:0.3.0-alpha.0` | [pub.dev](https://pub.dev/packages/modern_icon) |
+
+For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://modern-icon.vercel.app/documentation#mobile).
 
 ## Development
 

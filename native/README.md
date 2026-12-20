@@ -1,6 +1,6 @@
 # Modern Icon native previews
 
-These previews share the 133 icons in the web library. React Native is available on npm as an alpha. For SwiftUI, Compose and Flutter, [download the source](https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip) and unzip it. The existing web npm packages still target browsers.
+These alpha renderers share the 133 icons in the web library. React Native is available on npm, SwiftUI through Swift Package Manager, and Flutter on pub.dev. Android Compose currently uses a local module. For local setup, [download the source](https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip) and unzip it. The existing web npm packages target browsers.
 
 Each icon defaults to a 24-unit outline with a 1.25-unit stroke. Set a color that contrasts with your background. Pass a tap handler to play the icon's animation and run your action. Without a handler the icon is decorative. Use a padded or larger touch target and supply a localized accessibility label.
 
@@ -33,7 +33,7 @@ export function LikeButton() {
 
 ## SwiftUI for iOS 15+ and macOS 12+
 
-In Xcode add the local Swift package at `native/swift` to the app target. Select the ModernIcon product.
+In Xcode, add `https://github.com/soshubh/Modern-Icon.git` as a package dependency using exact version `0.3.0-alpha.0`. Link the `ModernIcon` product to your app target. For local development, the package at `native/swift` can also be added directly.
 
 ```swift
 import SwiftUI
@@ -71,7 +71,7 @@ fun SaveButton() {
 
 ## Flutter
 
-Copy `native/flutter` to `vendor/modern_icon` in the app, add the path dependency below to pubspec.yaml and run `flutter pub get`.
+Run `flutter pub add modern_icon:0.3.0-alpha.0` in your Flutter app. The package is available on [pub.dev](https://pub.dev/packages/modern_icon). For local development, copy `native/flutter` to `vendor/modern_icon` and use the path dependency below instead.
 
 ```yaml
 dependencies:

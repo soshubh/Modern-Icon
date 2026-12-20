@@ -109,7 +109,7 @@ export function HeroInstall({ options, previews }: {
         />
       </div>
       <div role="group" aria-label="Mobile platforms" className="space-y-2">
-        <p className="text-xs font-medium text-muted">Mobile platforms</p>
+        <p className="text-xs font-medium text-muted">Mobile platforms · alpha</p>
         <Segmented
           stretch
           value={framework}

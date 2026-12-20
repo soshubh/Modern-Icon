@@ -133,7 +133,7 @@ export function machinePage(origin: string): Section[] {
       nodes: [
         { kind: "title", text: "FAQs" },
         { kind: "item", title: "What is Modern Icon?", text: `A library of ${ICONS.length} animated icons. Each one has outline and filled styles, its own hover, press and click motion, and an active state for selected icons.` },
-        { kind: "item", title: "Which package should I use?", text: "modern-icon-react for React and Next.js, modern-icon-vue for Vue and Nuxt, modern-icon-svelte for Svelte and SvelteKit, and modern-icon for other web apps. React Native and Expo use modern-icon-native@alpha. SwiftUI, Compose and Flutter use local source packages." },
+        { kind: "item", title: "Which package should I use?", text: "modern-icon-react for React and Next.js, modern-icon-vue for Vue and Nuxt, modern-icon-svelte for Svelte and SvelteKit, and modern-icon for other web apps. React Native and Expo use modern-icon-native@alpha. SwiftUI uses the GitHub Swift package at 0.3.0-alpha.0. Flutter uses modern_icon from pub.dev. Android Compose currently uses the local source module." },
         { kind: "item", title: "Can I use it without a framework?", text: `Yes. Load ${url(script)} once and write <modern-icon name="heart"></modern-icon>. It listens to its nearest button or link.` },
         { kind: "item", title: "How do I animate a whole button?", text: "In React, spread the handlers from useIconState on the button and pass its state to the icon." },
         { kind: "item", title: "Does it respect reduced motion?", text: "Yes. With prefers-reduced-motion, icons stay still and fills switch instantly." },
