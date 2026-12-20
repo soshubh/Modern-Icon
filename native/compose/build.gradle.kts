@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 group = "io.github.soshubh"
-version = "0.3.0-alpha.0"
+version = "0.3.0-alpha.1"
 
 android {
     namespace = "app.modernicon"

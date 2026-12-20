@@ -1,4 +1,4 @@
-export const flutterInstall = "flutter pub add modern_icon:0.3.0-alpha.1";
+export const flutterInstall = "flutter pub add modern_icon:0.3.0-alpha.2";
 
 export const mobileGuides = {
   "react-native": {
@@ -48,7 +48,7 @@ fun SaveButton() {
   flutter: {
     title: "Flutter",
     description: "Animated icons for Flutter apps.",
-    steps: ["Check that pub.dev lists 0.3.0-alpha.1 before installing. For an earlier preview, use the local path setup in native/flutter/README.md."],
+    steps: ["Check that pub.dev lists 0.3.0-alpha.2 before installing. For an earlier preview, use the local path setup in native/flutter/README.md."],
     commands: [flutterInstall],
     link: "https://pub.dev/packages/modern_icon",
     linkLabel: "View on pub.dev ↗",

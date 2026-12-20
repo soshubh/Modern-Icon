@@ -1,5 +1,11 @@
 # modern-icon-vue
 
+## 0.4.0
+
+### Minor Changes
+
+- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
+
 ## 0.3.0
 
 ### Minor Changes
