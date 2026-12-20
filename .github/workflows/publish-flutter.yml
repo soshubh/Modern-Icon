@@ -1,0 +1,14 @@
+name: Publish Flutter package to pub.dev
+
+on:
+  push:
+    tags:
+      - "modern_icon-v*"
+
+jobs:
+  publish:
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: native/flutter
