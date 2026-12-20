@@ -1,6 +1,6 @@
 # Modern Icon native previews
 
-These four local packages share the 133 icons in the web library. They are experimental and unpublished. Install from a checkout. The existing web npm packages still target browsers.
+These previews share the 133 icons in the web library. React Native is available on npm as an alpha. For SwiftUI, Compose and Flutter, [download the source](https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip) and unzip it. The existing web npm packages still target browsers.
 
 Each icon defaults to a 24-unit outline with a 1.25-unit stroke. Set a color that contrasts with your background. Pass a tap handler to play the icon's animation and run your action. Without a handler the icon is decorative. Use a padded or larger touch target and supply a localized accessibility label.
 
@@ -8,14 +8,14 @@ Your app owns selection. Bind `active` to a boolean, for example a saved item or
 
 ## React Native and Expo
 
-From the repository root run `npm pack ./native/react-native`. Copy the resulting archive into your app directory. In an Expo app run:
+In an Expo app run
 
 ```sh
 npx expo install react-native-svg
-npm install ./modern-icon-native-0.3.0-alpha.0.tgz
+npm install modern-icon-native@alpha
 ```
 
-For a bare React Native app, install a compatible react-native-svg 15.x version and rebuild the app with its native dependencies. Use named imports.
+For a bare React Native app, install a compatible react-native-svg 15.x version, run `npm install modern-icon-native@alpha` and rebuild the app with its native dependencies. Use named imports.
 
 ```tsx
 import { useState } from "react";

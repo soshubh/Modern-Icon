@@ -37,6 +37,7 @@ export default function Documentation() {
                   <div key={platform.id} id={platform.id} className="scroll-mt-8">
                     <h3 className="font-medium text-accent">{platform.label} preview</h3>
                     <p className="break-words text-muted">{text}</p>
+                    <a href={platform.href} className="text-sm text-accent hover:underline">{platform.link}</a>
                   </div>
                 ) : <p key={text} className="break-words text-muted">{text}</p>;
               })}

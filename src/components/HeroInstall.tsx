@@ -117,8 +117,8 @@ export function HeroInstall({ options, previews }: {
           onChange={selectFramework}
         />
       </div>
-      <div className="flex w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
-        <code aria-live="polite" className="min-w-0 select-all py-2 text-xs wrap-anywhere sm:text-sm">{install}</code>
+      <div className="@container flex w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
+        <code aria-live="polite" className={`min-w-0 select-all wrap-anywhere text-xs ${preview ? "flex min-h-14 items-center @min-[24rem]:min-h-11" : "sm:text-sm"}`}>{install}</code>
         <button type="button" aria-label={preview ? `Copy ${preview.label} setup snippet` : "Copy install command"} onClick={copy}
           className="ml-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-accent hover:bg-accent/10 focus-visible:outline-accent">
           <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -127,9 +127,9 @@ export function HeroInstall({ options, previews }: {
         </button>
       </div>
       {preview ? (
-        <div className="space-y-2 text-xs leading-relaxed text-muted">
+        <div className="min-h-24 space-y-2 text-xs leading-relaxed text-muted min-[420px]:min-h-18">
           <div className="flex justify-between gap-2">
-            <span className="text-accent">{preview.label} · Local preview</span>
+            <a href={preview.href} className="text-accent hover:underline">{preview.link}</a>
             <Link href={`/documentation#${preview.id}`} className="text-foreground/75 hover:text-accent hover:underline">Install guide</Link>
           </div>
           <p>{preview.hint}</p>

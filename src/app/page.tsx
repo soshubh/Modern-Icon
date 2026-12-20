@@ -22,7 +22,7 @@ export default function Home() {
         </div>
         <HeroInstall
           options={packages.toSorted((a, b) => Number(a.framework === "Web") - Number(b.framework === "Web"))}
-          previews={mobilePlatforms.map(({ id, label, install, hint }) => ({ id, label, install, hint }))}
+          previews={mobilePlatforms.map(({ id, label, install, hint, link, href }) => ({ id, label, install, hint, link, href }))}
         />
       </div>
       <IconLibrary />

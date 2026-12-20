@@ -28,29 +28,40 @@ export const objective = "Integrate Modern Icon into the requested part of my pr
 
 export const selectionRule = "In 0.2.1, state controls motion and your app controls selection. On outline icons, active=true keeps the icon filled and active=false keeps it outlined through hover, press, click and idle. The filled variant stays filled either way.";
 
+const nativeInstall = `npm install ${native.name}@alpha`;
+const source = {
+  link: "Download source ↓",
+  href: "https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip",
+};
+
 export const mobilePlatforms = [
   {
     id: "react-native", label: "React Native",
-    install: `npm install ./${native.name}-${native.version}.tgz`,
-    hint: "Pack the preview and copy the archive into your app first. Install react-native-svg before running this command.",
-    setup: `React Native and Expo — Run npm pack ./native/react-native in the repository root. Copy the archive into your app. In Expo, run npx expo install react-native-svg. In bare React Native, install react-native-svg 15.x and rebuild the app. Run npm install ./${native.name}-${native.version}.tgz in the app and import icons from ${native.name}.`,
+    link: `npm v${native.version} ↗`,
+    href: `https://www.npmjs.com/package/${native.name}/v/${native.version}`,
+    install: nativeInstall,
+    hint: "Install react-native-svg first. For Expo, run npx expo install react-native-svg.",
+    setup: `React Native and Expo — In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies.`,
   },
   {
+    ...source,
     id: "swiftui", label: "SwiftUI",
-    install: `native/swift`,
-    hint: "In Xcode, add this local package from the Modern Icon checkout and link ModernIcon to your app.",
+    install: "native/swift",
+    hint: "Unzip the source. In Xcode, add this local package and link ModernIcon to your target.",
     setup: "iOS 15+ and macOS 12+ — In Xcode, add native/swift as a local Swift package and link the ModernIcon product to your SwiftUI app target.",
   },
   {
+    ...source,
     id: "compose", label: "Android Compose",
     install: `implementation(project(":modern-icon-compose"))`,
-    hint: "Include the local module in settings.gradle.kts first. Paste this into your Android app’s Gradle dependencies.",
+    hint: "Add native/compose as a local module first. Paste this into your app’s Gradle dependencies.",
     setup: 'Android 23+ — Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project.',
   },
   {
+    ...source,
     id: "flutter", label: "Flutter",
     install: `modern_icon: {path: vendor/modern_icon}`,
-    hint: "Copy native/flutter to vendor/modern_icon. Add this under dependencies in pubspec.yaml and run flutter pub get.",
+    hint: "Copy native/flutter to vendor/modern_icon. Add this under dependencies in pubspec.yaml.",
     setup: "Flutter — Copy native/flutter to vendor/modern_icon. Add modern_icon as a path dependency pointing to vendor/modern_icon in pubspec.yaml, then run flutter pub get.",
   },
 ];
@@ -59,7 +70,7 @@ export const mobileGuide = {
   id: "mobile",
   title: "Mobile apps (preview)",
   paragraphs: [
-    "These four experimental packages are unpublished. Use a Modern Icon checkout that includes native/ and follow native/README.md for examples. If the folder is missing, ask for the preview files before proceeding.",
+    "React Native and Expo use the npm alpha. For SwiftUI, Jetpack Compose and Flutter, download and unzip the source, then follow the local setup for your platform.",
     ...mobilePlatforms.map(platform => platform.setup),
     "Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.",
   ],
@@ -243,6 +254,7 @@ export function instructions(origin: string, concise = false) {
     ...body.map(section => [
       "## " + section.title, ...section.paragraphs,
       ...(section.code ? ["```\n" + section.code + "\n```"] : []),
+      ...(section.id === "mobile" ? [`[Download source](${source.href})`] : []),
       ...(section.id === "install" ? [
         offlineInstall,
         packages.map(({ name, archive }) => `- [${name}](${origin}${archive})`).join("\n"),

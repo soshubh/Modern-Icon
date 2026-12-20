@@ -21,7 +21,7 @@ Bind `active` to the same value as `aria-pressed` on a toggle or to the current 
 
 ## Native previews
 
-[Try the local React Native / Expo, SwiftUI, Jetpack Compose and Flutter packages](native/README.md). These experimental packages are separate from the published web packages.
+[Try the React Native / Expo npm alpha and local SwiftUI, Jetpack Compose and Flutter previews](native/README.md). These experimental packages are separate from the published web packages.
 
 ## Development
 
