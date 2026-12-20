@@ -29,3 +29,8 @@ filled. Pass reducedMotion = true to suppress tap motion.
 Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
 
 [Changelog](CHANGELOG.md)
+
+<!-- latest-release -->
+## Changes in 0.3.0-alpha.1
+
+- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.

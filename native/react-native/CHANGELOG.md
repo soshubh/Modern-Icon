@@ -1,3 +1,7 @@
+## 0.3.0-alpha.4
+
+- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
+
 ## 0.3.0-alpha.3
 
 - Document disabled controls and app-managed request feedback. The renderer API is unchanged.

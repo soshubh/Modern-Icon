@@ -21,3 +21,8 @@ struct SaveButton: View {
 Use ProgressView while saving and disable the control with .disabled(isSaving). Update active after confirmation and show a retry action on failure. ModernIcon has no status parameter.
 
 [Changelog](CHANGELOG.md)
+
+<!-- latest-release -->
+## Changes in 0.3.0-alpha.1
+
+- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.

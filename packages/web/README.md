@@ -57,3 +57,10 @@ Your app starts the request and supplies the result. Set `status` to `loading` w
 Use `disabled` to dim the icon and suppress interaction feedback. Disable the parent button while pending to prevent duplicate submissions. Announce the outcome in a live region and offer a retry on failure.
 
 [Request example](https://icon.whimsaas.online/documentation#states) · [Changelog](https://icon.whimsaas.online/changelog#web)
+
+<!-- latest-release -->
+## Changes in 0.4.0
+
+### Minor Changes
+
+- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.

@@ -47,3 +47,8 @@ Set `size`, `strokeWidth` and `color` to match your interface. The component fol
 Use disabled with onPress to block repeated taps. While saving, show ActivityIndicator in the parent. Update active on confirmation and announce errors with a retry action. This renderer has no status prop.
 
 [Changelog](https://icon.whimsaas.online/changelog#react-native)
+
+<!-- latest-release -->
+## Changes in 0.3.0-alpha.4
+
+- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
