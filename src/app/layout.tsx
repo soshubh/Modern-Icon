@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, pageMetadata } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,9 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Modern Icon · Icons that react",
-  description:
-    "An icon library with outline and filled variants, built-in hover, press and click animations, and an active state that fills selected icons. Download as SVG or PNG.",
+  ...pageMetadata({ title: `${SITE_NAME} · ${SITE_TAGLINE}`, path: "/" }),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  keywords: ["icons", "animated icons", "SVG icons", "React icons", "Vue icons", "Svelte icons", "icon library", "web components"],
+  authors: [{ name: "Shubh Singh", url: "https://github.com/soshubh" }],
+  creator: "Shubh Singh",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

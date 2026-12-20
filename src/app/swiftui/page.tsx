@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { InstallSnippet } from "@/components/InstallSnippet";
 import { PlatformGuideLayout, guideSectionClass, guideHeadingClass, guideCodeClass } from "@/components/PlatformGuideLayout";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "SwiftUI · Modern Icon",
   description: "Install Modern Icon for SwiftUI with Swift Package Manager and add animated icons to your app.",
-};
+  path: "/swiftui",
+});
 
 const sections = [
   { id: "install", title: "Install in Xcode" },

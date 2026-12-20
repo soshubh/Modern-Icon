@@ -3,8 +3,13 @@ import { InstallSnippet } from "@/components/InstallSnippet";
 import { DocumentationIconCatalog } from "@/components/DocumentationIconCatalog";
 import { ICONS } from "@/lib/icons";
 import { SectionNavigation } from "@/components/SectionNavigation";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = { title: "Documentation · Modern Icon" };
+export const metadata = pageMetadata({
+  title: "Documentation · Modern Icon",
+  description: "Install Modern Icon in React, Next.js, Vue, Svelte or plain HTML, and learn the props for variants, motion and the active state.",
+  path: "/documentation",
+});
 
 export default function Documentation() {
   const sections = guide();

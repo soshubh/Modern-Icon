@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { IconDef, Variant } from "@/lib/icons";
 import { buildPrompt, buildReact, buildSvg, buildTsx, downloadBlob, downloadSvg, pngBlob } from "@/lib/export";
+import { siteOrigin } from "@/lib/site";
 
 type Mode = "copy" | "download";
 type Format = "svg" | "prompt" | "tsx" | "react" | "png";
@@ -91,7 +92,7 @@ export function ExportControls({ icon, variant, color, strokeWidth }: {
       } else {
         const text = {
           svg: () => buildSvg(icon, options),
-          prompt: () => buildPrompt(icon, options, location.origin),
+          prompt: () => buildPrompt(icon, options, siteOrigin(location.origin)),
           tsx: () => buildTsx(icon, options),
           react: () => buildReact(icon, options),
         }[format]();

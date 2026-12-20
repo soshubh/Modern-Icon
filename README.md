@@ -11,7 +11,7 @@ Install the package for your framework.
 | `npm install modern-icon-vue` | Vue 3 and Nuxt | [packages/vue](packages/vue/README.md) |
 | `npm install modern-icon-svelte` | Svelte 5 and SvelteKit | [packages/svelte](packages/svelte/README.md) |
 
-For offline or local installs, save the matching archive from [Documentation](https://modern-icon.vercel.app/documentation#install) in `vendor/` and run `npm install ./vendor/<filename>` with its actual filename.
+For offline or local installs, save the matching archive from [Documentation](https://icon.whimsaas.online/documentation#install) in `vendor/` and run `npm install ./vendor/<filename>` with its actual filename.
 
 ## Motion and selection in 0.2.1
 
@@ -26,11 +26,11 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 | Platform | Installation | Distribution |
 | --- | --- | --- |
 | React Native / Expo | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
-| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.0`; link `ModernIcon` | [SwiftUI guide](https://modern-icon.vercel.app/swiftui) |
+| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.0`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
 | Android Jetpack Compose | Add `native/compose` as a local Gradle module | [Local setup](native/README.md#android-jetpack-compose); Maven Central release pending |
 | Flutter | `flutter pub add modern_icon:0.3.0-alpha.0` | [pub.dev](https://pub.dev/packages/modern_icon) |
 
-For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://modern-icon.vercel.app/documentation#mobile).
+For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).
 
 ## Development
 

@@ -40,7 +40,7 @@ class _LikeButtonState extends State<LikeButton> {
 }
 ```
 
-Use a lowercase icon slug from the [gallery](https://modern-icon.vercel.app/).
+Use a lowercase icon slug from the [gallery](https://icon.whimsaas.online/).
 A tap plays motion. Your app controls selection through `active`. Use
 `ModernIconVariant.filled` for a permanent fill. Motion respects the
 system setting exposed by MediaQuery. Test on your target devices.

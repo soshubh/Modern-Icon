@@ -3,11 +3,19 @@ import { notFound } from "next/navigation";
 import { InstallSnippet } from "@/components/InstallSnippet";
 import { PlatformGuideLayout, guideSectionClass, guideHeadingClass, guideCodeClass } from "@/components/PlatformGuideLayout";
 import { mobileGuides } from "@/lib/mobile-guides";
+import { pageMetadata } from "@/lib/site";
 
 type Platform = keyof typeof mobileGuides;
 
 export function generateStaticParams() {
   return Object.keys(mobileGuides).map(platform => ({ platform }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ platform: string }> }) {
+  const { platform } = await params;
+  if (!Object.hasOwn(mobileGuides, platform)) return {};
+  const guide = mobileGuides[platform as Platform];
+  return pageMetadata({ title: `${guide.title} · Modern Icon`, description: guide.description, path: `/mobile/${platform}` });
 }
 
 const sections = [

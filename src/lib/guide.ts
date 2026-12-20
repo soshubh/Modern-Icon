@@ -69,7 +69,8 @@ export const mobilePlatforms = [
 ];
 
 export function mobileGuidePath(id: (typeof mobilePlatforms)[number]["id"]) {
-  return id === "swiftui" ? "/swiftui" : `/mobile/${id}`;
+  if (id === "swiftui") return "/swiftui";
+  return id === "compose" ? "/mobile/android-compose" : `/mobile/${id}`;
 }
 
 export const mobileGuide = {

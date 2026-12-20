@@ -3,7 +3,7 @@ description: Animated SVG icons for Flutter with outline and filled variants, ta
 version: 0.3.0-alpha.0
 repository: https://github.com/soshubh/Modern-Icon/tree/main/native/flutter
 issue_tracker: https://github.com/soshubh/Modern-Icon/issues
-homepage: https://modern-icon.vercel.app/
+homepage: https://icon.whimsaas.online/
 environment:
   sdk: '>=3.6.0 <4.0.0'
   flutter: '>=3.27.0'

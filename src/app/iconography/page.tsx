@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ICONS } from "@/lib/icons";
+import { pageMetadata } from "@/lib/site";
 import { DesignStandards } from "./DesignStandards";
 import { Construction } from "./Construction";
 import { DesignProcess } from "./DesignProcess";
 import { Introduction } from "./Introduction";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Iconography · Modern Icon",
   description: "Explore the geometry, strokes, fills and animations behind each Modern Icon on an interactive SVG grid.",
-};
+  path: "/iconography",
+});
 
 export default function IconographyPage() {
   return (
