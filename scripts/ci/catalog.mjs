@@ -31,6 +31,10 @@ export function verifyCatalogs() {
   console.log("Verified all four native catalogs and React Native exports:", slugs.length);
 }
 
+export function websiteDate(now = new Date()) {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(now);
+}
+
 export function prepareCatalog() {
   verifyCatalogs();
   if (!added.length) return;
@@ -40,7 +44,7 @@ export function prepareCatalog() {
   writeFileSync(".native-releases/generated-catalog.json", JSON.stringify(Object.fromEntries(native.map(id => [id, note]))), { flag: "wx" });
   writeFileSync("released-icons.json", JSON.stringify(slugs, null, 2) + "\n");
   const path = "CHANGELOG.md";
-  const date = new Date().toISOString().slice(0, 10);
+  const date = websiteDate();
   const log = read(path);
   const header = "## " + date;
   const entry = header + "\n\n- " + note;
