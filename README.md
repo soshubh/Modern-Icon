@@ -44,7 +44,7 @@ Run `npm ci --legacy-peer-deps` and `npm run dev`. The legacy peer setting accom
 
 ## Web and AI integrations
 
-The /ai page, /llms.txt and /llms-full.txt share one catalog and package list. The coding assistant needs access to the target project to detect the framework. The gallery performs no repository inspection or model calls.
+The /ai.txt endpoint provides the full project reference, including architecture, platform examples, development and verification guidance, and the shared icon catalog. The coding assistant needs access to the target project to detect the framework. The gallery performs no repository inspection or model calls.
 
 Development startup and production builds regenerate the browser module and installable archives under public/. Run `npm run assets` to refresh downloads after editing icons during a running dev session.
 

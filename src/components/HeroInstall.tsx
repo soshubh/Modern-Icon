@@ -1,6 +1,5 @@
 "use client";
 
-import { Segmented } from "./IconControls";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { mobilePlatforms, packages } from "@/lib/guide";
@@ -72,7 +71,7 @@ function BundleSize({ pkg }: { pkg: (typeof packages)[number] }) {
 
 export function HeroInstall({ options, previews }: {
   options: typeof packages;
-  previews: Omit<(typeof mobilePlatforms)[number], "setup">[];
+  previews: (Omit<(typeof mobilePlatforms)[number], "setup"> & { guideHref: string })[];
 }) {
   const [framework, setFramework] = useState("React");
   const pkg = options.find(option => option.framework === framework) ?? options[0];
@@ -100,22 +99,19 @@ export function HeroInstall({ options, previews }: {
 
   return (
     <div className="w-full max-w-md space-y-3">
-      <div role="group" aria-label="Install framework">
-        <Segmented
-          stretch
+      <div className="relative">
+        <select
+          aria-label="Choose installation platform"
           value={framework}
-          options={options.map(({ framework: id }) => ({ id, label: id }))}
-          onChange={selectFramework}
-        />
-      </div>
-      <div role="group" aria-label="Mobile platforms" className="space-y-2">
-        <p className="text-xs font-medium text-muted">Mobile platforms · alpha</p>
-        <Segmented
-          stretch
-          value={framework}
-          options={previews.map(({ id, label }) => ({ id, label: id === "compose" ? "Compose" : label }))}
-          onChange={selectFramework}
-        />
+          onChange={event => selectFramework(event.target.value)}
+          className="w-full cursor-pointer appearance-none rounded-3xl border border-line-strong bg-surface py-3 pr-12 pl-4 text-sm font-medium text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          {options.map(({ framework: id }) => <option key={id} value={id}>{id}</option>)}
+          {previews.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </div>
       <div className="@container flex w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
         <code aria-live="polite" className={`min-w-0 select-all wrap-anywhere text-xs ${preview ? "flex min-h-14 items-center @min-[24rem]:min-h-11" : "sm:text-sm"}`}>{install}</code>
@@ -127,18 +123,17 @@ export function HeroInstall({ options, previews }: {
         </button>
       </div>
       {preview ? (
-        <div className="min-h-24 space-y-2 text-xs leading-relaxed text-muted min-[420px]:min-h-18">
+        <div className="text-xs leading-relaxed text-muted">
           <div className="flex justify-between gap-2">
-            <a href={preview.href} className="text-accent hover:underline">{preview.link}</a>
-            <Link href={`/documentation#${preview.id}`} className="text-foreground/75 hover:text-accent hover:underline">Install guide</Link>
+            <a href={preview.href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">{preview.link}</a>
+            {preview.href !== preview.guideHref && <Link href={preview.guideHref} target="_blank" rel="noopener noreferrer" className="text-foreground/75 hover:text-accent hover:underline">Install guide ↗</Link>}
           </div>
-          <p>{preview.hint}</p>
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-muted">
-          <a href={pkg.npmUrl} className="text-accent hover:underline">npm v{pkg.version} ↗</a>
+          <a href={pkg.npmUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">npm v{pkg.version} ↗</a>
           <BundleSize key={pkg.name} pkg={pkg} />
-          <Link href="/documentation#install" className="text-foreground/75 hover:text-accent hover:underline">Install guide</Link>
+          <Link href="/documentation#install" target="_blank" rel="noopener noreferrer" className="text-foreground/75 hover:text-accent hover:underline">Install guide ↗</Link>
         </div>
       )}
       <span role="status" className={status === "manual" ? "block text-xs text-muted" : "sr-only"}>

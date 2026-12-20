@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/iconography", label: "Iconography" },
-  { href: "/documentation", label: "Documentation" },
   { href: "/#library", label: "Icons" },
+  { href: "/documentation", label: "Doc" },
+  { href: "/iconography", label: "Iconography" },
 ];
 
 export function SiteNav() {

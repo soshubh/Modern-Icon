@@ -1,0 +1,74 @@
+import { mobileGuides } from "./mobile-guides";
+
+const projectOverview = `## Project architecture
+
+Modern Icon is an animated icon library and a Next.js documentation and preview site. The same icon definitions drive web components, SVG exports and native renderers.
+
+- src/lib/icons.ts contains the icon catalog, names, keywords, geometry and motion definitions. src/lib/icon-model.ts defines the shared types.
+- src/components/ contains the gallery, interaction controls and motion.css. src/lib/interaction.ts contains interaction logic.
+- src/app/ contains the Next.js pages, layouts and text endpoints. src/lib/guide.ts supplies the shared documentation and integration reference.
+- library/ is the React package. packages/vue/, packages/svelte/ and packages/web/ contain the other web packages.
+- scripts/build-icons.mjs generates web exports, SVGs and the browser component. scripts/build-adapters.mjs builds framework adapters.
+- scripts/build-native.mjs samples web motion in Chrome and generates native icon data. native/ contains React Native, Swift, Compose and Flutter implementations.
+- scripts/assets.mjs prepares downloadable assets. Generated outputs should be refreshed through the relevant build scripts.
+
+## Working on this repository
+
+Use Node 24 and install dependencies with npm ci --legacy-peer-deps. Run npm run dev for the site. Read AGENTS.md and the installed Next.js guides before changing Next.js code.
+
+To add an icon, define a unique PascalCase name and lowercase slug in src/lib/icons.ts. Follow neighboring geometry, tags, fill and motion conventions. Update generated outputs with npm run assets. Use npm run build:native when changing native renderer data. Native regeneration requires Chrome and the project dependencies.
+
+Run npm run lint, npm run test:icons and npm run test:packages for web changes. With the site running, npm run test:web checks the gallery in Chrome. Run npm run size to check bundle budgets. Review intentional size changes before running npm run size:update.
+
+For native changes, run the platform tests described below. The native workflow in .github/workflows/native.yml checks each platform. Changesets manages the four web package versions as a fixed group. Use npm run changeset and npm run release:status to prepare a release. Publishing requires explicit authorization.
+
+## Native renderer behavior
+
+Native renderers use a 24-unit drawing grid, a default 1.25-unit stroke, outline and filled variants, and sampled tap animation. The app owns active selection. Repeated taps replay motion. Native implementations switch between outline and filled geometry and respect reduced motion. Web hover and liquid-fill transitions do not apply to these native renderers. Native packages include the full catalog.
+
+## Native integration examples
+`;
+
+export function projectReference(): string {
+  const native = Object.entries(mobileGuides).map(([, guide]) => [
+    `### ${guide.title}`,
+    guide.description,
+    ...guide.steps.map((step, index) => guide.commands[index] ? `${step}\n\n\`\`\`\n${guide.commands[index]}\n\`\`\`` : step),
+    `Resource: ${guide.link}`,
+    `\`\`\`\n${guide.example}\n\`\`\``,
+  ].join("\n\n")).join("\n\n");
+
+  return [
+    projectOverview,
+    native,
+    `### SwiftUI
+
+Add https://github.com/soshubh/Modern-Icon.git in Xcode using exact version 0.3.0-alpha.0 and link ModernIcon. Supports iOS 15+ and macOS 12+.
+
+\`\`\`swift
+import SwiftUI
+import ModernIcon
+
+struct SaveButton: View {
+    @State private var saved = false
+    var body: some View {
+        ModernIcon("bookmark", size: 44, color: .blue, active: saved, label: "Save") {
+            saved.toggle()
+        }
+    }
+}
+\`\`\`
+
+## Native verification
+
+- React Native: run npm test in native/react-native after installing its dependencies.
+- Swift: run swift test from the repository root with Xcode installed.
+- Android: run gradle -p native/compose assembleDebug with JDK 17 and Android SDK 35.
+- Flutter: run flutter test in native/flutter.
+- Verify accessibility labels, reduced motion, rapid taps and selection on devices.
+
+## Licensing
+
+Code and original artwork are MIT licensed. Brand marks belong to their respective owners. Consult LICENSE and THIRD-PARTY-MARKS.md before distribution.`,
+  ].join("\n\n");
+}

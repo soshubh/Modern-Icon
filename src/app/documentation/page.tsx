@@ -1,5 +1,8 @@
-import { guide, instructions, mobilePlatforms, objective, offlineInstall, packages, script } from "@/lib/guide";
-import { CopyInstructions } from "./CopyInstructions";
+import { guide, mobileGuidePath, mobilePlatforms, objective, offlineInstall, packages, script } from "@/lib/guide";
+import { InstallSnippet } from "@/components/InstallSnippet";
+import { DocumentationIconCatalog } from "@/components/DocumentationIconCatalog";
+import { ICONS } from "@/lib/icons";
+import { SectionNavigation } from "@/components/SectionNavigation";
 
 export const metadata = { title: "Documentation · Modern Icon" };
 
@@ -9,23 +12,18 @@ export default function Documentation() {
     <main className="pb-24 pt-16 md:pt-24">
       <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">Build with Modern Icon</h1>
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-        Paste these instructions into your coding assistant. It can inspect your project, choose the right integration and test the icons.
+        Install Modern Icon, choose your platform and explore icon usage, motion and accessibility.
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
-        <CopyInstructions template={instructions("{{ORIGIN}}")} />
-        <a href="#mobile" className="text-sm font-medium text-accent hover:underline">Mobile previews ↓</a>
-        <a href="/llms-full.txt" className="text-sm font-medium hover:text-accent">View raw text ↗</a>
+        <a href="#mobile" className="text-sm font-medium text-accent hover:underline">Mobile apps ↓</a>
       </div>
       <div className="mt-14 grid items-start gap-12 border-t border-line-strong pt-10 md:grid-cols-[13rem_minmax(0,1fr)]">
-        <nav aria-label="On this page" className="sticky top-8 hidden space-y-3 text-sm md:block">
-          <h2 className="mb-4 font-semibold">On this page</h2>
-          {sections.map(({id,title}) => <a key={id} href={`#${id}`} className="block text-muted hover:text-accent">{title}</a>)}
+        <SectionNavigation sections={sections}>
           <div className="mt-6 space-y-3 border-t border-line-strong pt-5">
-            <a className="block hover:text-accent" href="/llms.txt">llms.txt ↗</a>
             <a className="block hover:text-accent" href="#install">Packages ↓</a>
             <a className="block hover:text-accent" href={script} download>Browser module ↓</a>
           </div>
-        </nav>
+        </SectionNavigation>
         <article className="min-w-0 space-y-10 leading-7">
           <p className="border-l-2 border-accent pl-5">{objective}</p>
           {sections.map(({id,title,paragraphs,code}) => (
@@ -34,11 +32,14 @@ export default function Documentation() {
               {paragraphs.map(text => {
                 const platform = id === "mobile" && mobilePlatforms.find(item => item.setup === text);
                 return platform ? (
-                  <div key={platform.id} id={platform.id} className="scroll-mt-8">
+                  <div key={platform.id} id={platform.id} className="scroll-mt-8 space-y-2">
                     <h3 className="font-medium text-accent">{platform.label}</h3>
-                    <code className="my-2 block break-all rounded-xl border border-line-strong bg-surface px-4 py-2 font-mono text-sm">{platform.install}</code>
+                    <InstallSnippet value={platform.install} />
                     <p className="break-words text-muted">{text}</p>
-                    <a href={platform.href} className="text-sm text-accent hover:underline">{platform.link}</a>
+                    <div className="flex flex-wrap gap-4 text-sm text-accent">
+                      <a href={mobileGuidePath(platform.id)} target="_blank" rel="noopener noreferrer" className="hover:underline">Install guide ↗</a>
+                      {platform.href !== mobileGuidePath(platform.id) && <a href={platform.href} className="hover:underline">{platform.link}</a>}
+                    </div>
                   </div>
                 ) : <p key={text} className="break-words text-muted">{text}</p>;
               })}
@@ -66,7 +67,8 @@ export default function Documentation() {
                   ))}
                 </details>
               )}
-              {id !== "install" && code && (
+              {id === "catalog" && <DocumentationIconCatalog icons={ICONS.map(({ name, slug, tags }) => ({ name, slug, tags }))} />}
+              {id !== "install" && id !== "catalog" && code && (
                 <pre className="overflow-x-auto rounded-xl border border-line-strong bg-surface p-5 font-mono text-sm leading-6"><code>{code}</code></pre>
               )}
               {id === "html" && <a href={script} download className="text-sm text-accent">Download browser module ↓</a>}

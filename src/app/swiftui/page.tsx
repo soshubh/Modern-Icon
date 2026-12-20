@@ -1,41 +1,37 @@
 import Link from "next/link";
+import { InstallSnippet } from "@/components/InstallSnippet";
+import { PlatformGuideLayout, guideSectionClass, guideHeadingClass, guideCodeClass } from "@/components/PlatformGuideLayout";
 
 export const metadata = {
   title: "SwiftUI · Modern Icon",
   description: "Install Modern Icon for SwiftUI with Swift Package Manager and add animated icons to your app.",
 };
 
+const sections = [
+  { id: "install", title: "Install in Xcode" },
+  { id: "usage", title: "Add an icon" },
+  { id: "appearance", title: "Appearance options" },
+  { id: "selection", title: "Selection and motion" },
+  { id: "accessibility", title: "Accessibility" },
+  { id: "troubleshooting", title: "Troubleshooting" },
+];
+
 export default function SwiftUIGuide() {
   return (
-    <main className="max-w-2xl space-y-10 pb-24 pt-16 md:pt-24">
-      <header className="space-y-4">
-        <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">
-          ← Installation documentation
-        </Link>
-        <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">Modern Icon for SwiftUI</h1>
-        <p className="text-lg leading-relaxed text-muted">
-          Animated icons for iOS 15+ and macOS 12+. Add the alpha package with Swift Package Manager.
-        </p>
-      </header>
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Install in Xcode</h2>
-        <p className="leading-relaxed text-muted">
-          Choose File → Add Package Dependencies in Xcode and enter this package URL.
-        </p>
-        <code className="block break-all rounded-xl border border-line-strong bg-surface px-4 py-3 font-mono text-sm">
-          https://github.com/soshubh/Modern-Icon.git
-        </code>
-        <p className="leading-relaxed text-muted">
-          Select exact version 0.3.0-alpha.0, then add the ModernIcon product to your app target.
-          Xcode uses the repository’s Package.swift manifest to resolve the package.
-        </p>
+    <PlatformGuideLayout title="Modern Icon for SwiftUI"
+      description="Animated icons for iOS 15+ and macOS 12+. Install with Swift Package Manager and use selection to control the icon appearance."
+      sections={sections}>
+      <section id="install" className={guideSectionClass}>
+        <h2 className={guideHeadingClass}>Install in Xcode</h2>
+        <p className="text-muted">Choose File → Add Package Dependencies in Xcode and enter the package URL.</p>
+        <InstallSnippet value="https://github.com/soshubh/Modern-Icon.git" label="Copy Swift package URL" />
+        <p className="text-muted">Select exact version 0.3.0-alpha.0 and add the ModernIcon product to your app target. The repository contains the Package.swift manifest.</p>
+        <a href="https://github.com/soshubh/Modern-Icon" className="text-sm text-accent hover:underline">View Swift package repository ↗</a>
       </section>
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Add an icon</h2>
-        <p className="leading-relaxed text-muted">
-          Bind active to your app’s selection. The action plays the tap animation and updates the saved state.
-        </p>
-        <pre className="overflow-x-auto rounded-xl border border-line-strong bg-surface p-5 font-mono text-sm leading-6"><code>{`import SwiftUI
+      <section id="usage" className={guideSectionClass}>
+        <h2 className={guideHeadingClass}>Add an icon</h2>
+        <p className="text-muted">Import ModernIcon and pass an icon name. Providing an action makes the icon a button.</p>
+        <pre className={guideCodeClass}><code>{`import SwiftUI
 import ModernIcon
 
 struct SaveButton: View {
@@ -47,10 +43,27 @@ struct SaveButton: View {
         }
     }
 }`}</code></pre>
+        <Link href="/#library" className="text-sm text-accent hover:underline">Browse available icons →</Link>
       </section>
-      <Link href="/documentation#swiftui" className="text-sm text-accent hover:underline">
-        View all installation guides →
-      </Link>
-    </main>
+      <section id="appearance" className={guideSectionClass}>
+        <h2 className={guideHeadingClass}>Appearance options</h2>
+        <p className="text-muted">Set size in points, strokeWidth for outlined paths, and color using SwiftUI Color. The default variant is outline. Use filled for a permanently filled icon.</p>
+        <pre className={guideCodeClass}><code>{`ModernIcon("heart", size: 32, strokeWidth: 1.5,
+           color: .red, variant: .filled)`}</code></pre>
+      </section>
+      <section id="selection" className={guideSectionClass}>
+        <h2 className={guideHeadingClass}>Selection and motion</h2>
+        <p className="text-muted">Bind active to your app’s selection state. An active icon uses its filled appearance. Tapping an icon with an action plays its animation, and the filled variant stays filled in either state.</p>
+      </section>
+      <section id="accessibility" className={guideSectionClass}>
+        <h2 className={guideHeadingClass}>Accessibility</h2>
+        <p className="text-muted">Give interactive icons a meaningful label, such as “Save”. The button exposes its selected state to accessibility services. Decorative icons are hidden from accessibility, and the component respects the system Reduce Motion setting.</p>
+      </section>
+      <section id="troubleshooting" className={guideSectionClass}>
+        <h2 className={guideHeadingClass}>Troubleshooting</h2>
+        <p className="text-muted">If the import fails, check that ModernIcon is linked to the app target and that Xcode resolved the selected package version. If an icon is missing, check its name in the icon library. Swift package resolution requires access to the repository.</p>
+        <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">View all installation guides →</Link>
+      </section>
+    </PlatformGuideLayout>
   );
 }

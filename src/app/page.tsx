@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { CopyAiText } from "@/components/CopyAiText";
 import { HeroInstall } from "@/components/HeroInstall";
-import { mobilePlatforms, packages } from "@/lib/guide";
+import { mobileGuidePath, mobilePlatforms, packages } from "@/lib/guide";
 import { IconLibrary } from "@/components/IconLibrary";
 import { ICONS } from "@/lib/icons";
 
@@ -22,7 +23,7 @@ export default function Home() {
         </div>
         <HeroInstall
           options={packages.toSorted((a, b) => Number(a.framework === "Web") - Number(b.framework === "Web"))}
-          previews={mobilePlatforms.map(({ id, label, install, hint, link, href }) => ({ id, label, install, hint, link, href }))}
+          previews={mobilePlatforms.map(({ id, label, install, hint, link, href }) => ({ id, label, install, hint, link, href, guideHref: mobileGuidePath(id) }))}
         />
       </div>
       <IconLibrary />
@@ -33,9 +34,10 @@ export default function Home() {
         <span aria-current="page" className="flex items-center gap-2 rounded-full bg-accent/10 px-3 py-2 text-accent">
           <span aria-hidden="true">◉</span> Human
         </span>
-        <Link href="/ai" className="flex items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-accent">
+        <a href="/ai.txt" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-accent">
           <span aria-hidden="true">◯</span> Machine
-        </Link>
+        </a>
+        <CopyAiText />
       </nav>
     </main>
   );

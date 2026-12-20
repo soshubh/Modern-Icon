@@ -44,7 +44,7 @@ export const mobilePlatforms = [
     setup: `React Native and Expo: In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies.`,
   },
   {
-    link: "SwiftUI guide →",
+    link: "SwiftUI guide ↗",
     href: "/swiftui",
     id: "swiftui", label: "SwiftUI",
     install: "https://github.com/soshubh/Modern-Icon.git",
@@ -68,6 +68,10 @@ export const mobilePlatforms = [
   },
 ];
 
+export function mobileGuidePath(id: (typeof mobilePlatforms)[number]["id"]) {
+  return id === "swiftui" ? "/swiftui" : `/mobile/${id}`;
+}
+
 export const mobileGuide = {
   id: "mobile",
   title: "Mobile apps (preview)",
@@ -77,6 +81,11 @@ export const mobileGuide = {
     "Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.",
   ],
 };
+
+export const catalogNames = [
+  "Component        Icon name        Keywords",
+  ...ICONS.map(({ name, slug, tags }) => name.padEnd(16) + slug.padEnd(17) + tags.join(", ")),
+].join("\n");
 
 export function guide(origin = ""): Array<{ id: string; title: string; paragraphs: string[]; code?: string }> {
   return [
@@ -235,8 +244,8 @@ function toggleLike() {
     {
       id: "catalog",
       title: `Available icons (${ICONS.length})`,
-      paragraphs: ["Each row pairs a React, Vue or Svelte export with the corresponding HTML name."],
-      code: ICONS.map(({name, slug}) => name.padEnd(16) + slug).join("\n"),
+      paragraphs: ["Each row pairs the web component export with the icon name. Use the export in React, Vue and Svelte. Use the lowercase icon name in HTML, React Native, SwiftUI, Android Compose and Flutter."],
+      code: catalogNames,
     },
     {
       id: "verify",
@@ -248,12 +257,10 @@ function toggleLike() {
   ];
 }
 
-export function instructions(origin: string, concise = false) {
-  const sections = guide(origin);
-  const body = concise ? sections.filter(section => ["detect", "install", "mobile", "selection"].includes(section.id)) : sections;
+export function instructions(origin: string) {
   return [
     "# Modern Icon", objective,
-    ...body.map(section => [
+    ...guide(origin).map(section => [
       "## " + section.title, ...section.paragraphs,
       ...(section.code ? ["```\n" + section.code + "\n```"] : []),
       ...(section.id === "mobile" ? [`[Download source](${source.href})`] : []),
@@ -262,6 +269,5 @@ export function instructions(origin: string, concise = false) {
         packages.map(({ name, archive }) => `- [${name}](${origin}${archive})`).join("\n"),
       ] : []),
     ].join("\n\n")),
-    ...(concise ? [`Read the complete API, framework examples and icon list at ${origin}/llms-full.txt before editing. Standalone module: ${origin}${script}`] : []),
   ].join("\n\n") + "\n";
 }
