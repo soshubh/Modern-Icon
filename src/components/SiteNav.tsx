@@ -7,9 +7,9 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/#library", label: "Icons" },
   { href: "/documentation", label: "Doc" },
-  { href: "/changelog", label: "Changelog" },
   { href: "/iconography", label: "Iconography" },
   { href: "/create", label: "Create" },
+  { href: "/changelog", label: "Changelog" },
 ];
 
 export function SiteNav() {

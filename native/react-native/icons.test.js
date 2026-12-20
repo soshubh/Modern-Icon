@@ -4,7 +4,8 @@ import { Path, G } from "react-native-svg";
 import * as icons from "./index";
 
 test("selection survives a tap and every icon renders", async () => {
-  expect(Object.keys(icons)).toHaveLength(133);
+  const catalog = require("./icons.json");
+  expect(Object.keys(icons).map(name => name.toLowerCase()).sort()).toEqual(Object.keys(catalog).sort());
   const onPress = jest.fn();
   let tree;
   await act(async () => {

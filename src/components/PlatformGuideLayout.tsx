@@ -2,16 +2,19 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SectionNavigation, type SectionLink } from "./SectionNavigation";
 
-export function PlatformGuideLayout({ title, description, sections, children }: {
+export function PlatformGuideLayout({ title, description, sections, showBackLink = true, children }: {
   title: string;
   description: string;
   sections: readonly SectionLink[];
+  showBackLink?: boolean;
   children: ReactNode;
 }) {
   return (
     <main className="pb-24 pt-16 md:pt-24">
       <header className="space-y-4">
-        <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">← Installation documentation</Link>
+        {showBackLink && (
+          <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">← Installation documentation</Link>
+        )}
         <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">{title}</h1>
         <p className="max-w-xl text-lg leading-relaxed text-muted">{description}</p>
       </header>

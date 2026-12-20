@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
-import { web, read } from "./plan.mjs";
+import { web, read } from "./packages.mjs";
 
 const published = [];
 for (const id of process.env.TARGETS.split(",")) {

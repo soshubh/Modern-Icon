@@ -12,6 +12,7 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
+      generate: ${{ steps.plan.outputs.generate }}
       packages: ${{ steps.plan.outputs.packages }}
       site: ${{ steps.plan.outputs.site }}
       react-native: ${{ steps.plan.outputs.react-native }}
@@ -33,6 +34,21 @@ jobs:
         run: |
           node --test scripts/ci/plan.test.mjs
           node scripts/ci/plan.mjs
+      - if: steps.plan.outputs.generate == 'true'
+        run: |
+          npm ci --legacy-peer-deps --ignore-scripts
+          npm run build:native
+          node scripts/ci/catalog.mjs
+      - if: steps.plan.outputs.generate == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-catalog
+          overwrite: true
+          if-no-files-found: error
+          path: |
+            native/**/icons.json
+            native/react-native/index.js
+            native/react-native/index.d.ts
 
   packages:
     needs: plan
@@ -68,6 +84,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - if: needs.plan.outputs.generate == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: native-catalog
+          path: native
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -79,6 +100,11 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - if: needs.plan.outputs.generate == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: native-catalog
+          path: native
       - run: swift test
       - run: xcodebuild -scheme ModernIcon -destination 'generic/platform=iOS Simulator' build
   compose:
@@ -87,6 +113,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - if: needs.plan.outputs.generate == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: native-catalog
+          path: native
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -107,6 +138,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - if: needs.plan.outputs.generate == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: native-catalog
+          path: native
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

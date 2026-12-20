@@ -1,6 +1,6 @@
 # Modern Icon for React Native and Expo
 
-Experimental alpha with 133 animated icons. The package includes the full catalog. Test on your target devices before shipping.
+Experimental alpha with animated icons. The package includes the full catalog. Test on your target devices before shipping.
 
 ## Expo
 

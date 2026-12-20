@@ -1,3 +1,11 @@
+import { notesDataviz } from "./notes-dataviz";
+import { notesEnterprise } from "./notes-enterprise";
+import { notesForms } from "./notes-forms";
+import { notesFiles } from "./notes-files";
+import { notesCommunication } from "./notes-communication";
+import { notesFinance } from "./notes-finance";
+import { notesStatus } from "./notes-status";
+
 type IconNotes = {
   scale: string;
   stroke: string;
@@ -562,6 +570,13 @@ export const notes: Record<string, IconNotes> = {
   telegram: socialMark("The plane points to the upper right. A narrow notch separates its wings.", "The plane takes off toward the upper right."),
   pinterest: socialMark("The pin extends below the loop to keep its point visible.", "The pin lifts and sticks back into place."),
   messenger: socialMark("A zigzag crosses the center of the speech bubble.", "The lightning bolt flashes across the bubble."),
+  ...notesDataviz,
+  ...notesEnterprise,
+  ...notesForms,
+  ...notesFiles,
+  ...notesCommunication,
+  ...notesFinance,
+  ...notesStatus,
 };
 
 function socialMark(scale: string, motion: string): IconNotes {

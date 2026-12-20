@@ -1,6 +1,6 @@
 # Modern Icon native previews
 
-These alpha renderers share the 133 icons in the web library. React Native is available on npm, SwiftUI through Swift Package Manager, and Flutter on pub.dev. Android Compose currently uses a local module. For local setup, [download the source](https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip) and unzip it. The existing web npm packages target browsers.
+These alpha renderers share the icons in the web library. React Native is available on npm, SwiftUI through Swift Package Manager, and Flutter on pub.dev. Android Compose currently uses a local module. For local setup, [download the source](https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip) and unzip it. The existing web npm packages target browsers.
 
 Each icon defaults to a 24-unit outline with a 1.25-unit stroke. Set a color that contrasts with your background. Pass a tap handler to play the icon's animation and run your action. Without a handler the icon is decorative. Use a padded or larger touch target and supply a localized accessibility label.
 

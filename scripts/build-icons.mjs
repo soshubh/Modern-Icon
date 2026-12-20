@@ -11,9 +11,10 @@ execFileSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "librar
 
 const { ICONS, DEFAULT_STROKE } = await import("../library/dist/lib/icons.js");
 const { buildSvg } = await import("../library/dist/lib/export.js");
-for (const file of ["icons", "export"]) {
-  for (const ext of ["js", "d.ts"]) rmSync(`${dist}/lib/${file}.${ext}`);
+for (const file of ["icons", "export", "icon-kit"]) {
+  for (const ext of ["js", "d.ts"]) rmSync(`${dist}/lib/${file}.${ext}`, { force: true });
 }
+rmSync(`${dist}/lib/icon-sets`, { recursive: true, force: true });
 copyFileSync("src/components/motion.css", `${dist}/styles.css`);
 const variants = ["outline", "filled"];
 for (const dir of ["icons", ...variants.map(v => "svg/" + v)]) {

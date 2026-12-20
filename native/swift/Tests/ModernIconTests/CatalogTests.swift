@@ -3,7 +3,8 @@ import XCTest
 
 final class CatalogTests: XCTestCase {
     @MainActor func testDrawingData() {
-        XCTAssertEqual(Glyph.catalog.count, 133)
+        XCTAssertNotNil(Glyph.catalog["heart"])
+        XCTAssertNotNil(Glyph.catalog["bookmark"])
         for (name, icon) in Glyph.catalog {
             _ = ModernIcon(name, active: true) {}
             for layer in icon.outline + icon.filled {

@@ -64,24 +64,26 @@ The private gallery and four independently versioned web packages share one chec
 A push to main or a pull request selects affected checks. Shared icon changes run all platform checks.
 Website deployment stays with the existing hosting integration.
 
-1. Use `npm run changeset` for web packages. Select all four for a shared icon or animation. For native changes add a [native release note](.native-releases/README.md). Include user-visible changes and update API examples with the code.
+New icon slugs are detected against `released-icons.json`. Commit the source and motion styles together. CI renders the native catalogs for testing and prepares a version PR with updated exports, release notes, README entries and a new snapshot. Review that PR before merging. Keep the snapshot unchanged when adding icons. For local checks run `npm run build:native` and `node scripts/ci/catalog.mjs`. Review any bundle budget increase before running `npm run size:update`.
+
+1. For changes beyond new icons, use `npm run changeset` for web packages. Select all four for a shared icon or animation. For native changes add a [native release note](.native-releases/README.md). Include user-visible changes and update API examples with the code.
 2. Push the notes with the change. After checks, GitHub opens or refreshes the version PR. Enable GitHub Actions to create pull requests in repository settings. Keep the automation/package-versions branch reserved for this workflow.
 3. Review the versions, README updates and changelogs. Merging the version PR authorizes npm publication of changed stable web versions after checks. The same rule applies to direct version bumps on main. Configure npm publishing for release.yml or provide NPM_TOKEN with package write access.
 4. Follow [native releases](native/RELEASING.md) for native publishing. The Actions summary lists source versions, check results and web publication outcomes. Manual workflow runs check all platforms without releasing. Re-run the original failed push to retry a publication. Already published versions are skipped.
 
-## Bundle measurements for 0.3.0
+## Bundle measurements for the 203-icon catalog
 
-The React Heart component with motion styles totals **7.2 KB gzip**, excluding React. The full JavaScript web component with all 133 icons and animations totals **36.2 KB gzip**.
+The React Heart component with motion styles totals **10.6 KB gzip**, excluding React. The full JavaScript web component with all 203 icons and animations totals **48.7 KB gzip**.
 
 These measurements use decimal KB and exclude framework runtimes. JavaScript and CSS are compressed separately and their gzip sizes are added together.
 
 | Import pattern | Minified | Gzip |
 | --- | ---: | ---: |
-| JavaScript full catalog (`import "modern-icon"`) | 109.5 KB | 36.2 KB |
-| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 38.3 KB | 8.6 KB |
-| React Heart + styles | 30.1 KB | 7.2 KB |
-| Vue Heart | 38.5 KB | 8.7 KB |
-| Svelte Heart | 38.8 KB | 8.9 KB |
+| JavaScript full catalog (`import "modern-icon"`) | 159.5 KB | 48.7 KB |
+| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 65.9 KB | 13.3 KB |
+| React Heart + styles | 50.5 KB | 10.6 KB |
+| Vue Heart | 66.0 KB | 13.4 KB |
+| Svelte Heart | 66.3 KB | 13.5 KB |
 
 The JavaScript package supports per-icon imports. Vue and Svelte include the shared renderer once and only the imported icon definitions. Run `npm run size` to check for regressions. A passing result means gzip size is within 10% growth of the committed baseline.
 

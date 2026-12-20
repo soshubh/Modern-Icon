@@ -1,74 +1,15 @@
-import type { IconDef, Role, Shape } from "./icon-model.ts";
+import type { IconDef, Shape } from "./icon-model.ts";
 export * from "./icon-model.ts";
-
-const OUT = "cubic-bezier(.22,1,.36,1)";
-const SPRING = "cubic-bezier(.34,1.56,.64,1)";
-
-const path = (d: string, role: Role = "fill"): Shape => ({ tag: "path", attrs: { d }, role });
-const circle = (cx: number, cy: number, r: number, role: Role = "fill"): Shape => ({
-  tag: "circle",
-  attrs: { cx, cy, r },
-  role,
-});
-const cornerRadii = { small: 1.75, medium: 3, large: 5 } as const;
-const rect = (
-  x: number, y: number, width: number, height: number,
-  radius: keyof typeof cornerRadii, role: Role = "fill",
-): Shape => ({
-  tag: "rect",
-  attrs: { x, y, width, height, rx: cornerRadii[radius] },
-  role,
-});
-const line = (x1: number, y1: number, x2: number, y2: number, role: Role = "stroke"): Shape => ({
-  tag: "line",
-  attrs: { x1, y1, x2, y2 },
-  role,
-});
-
-const round = (n: number) => Math.round(n * 100) / 100;
-
-function polar(deg: number, r: number) {
-  const a = ((deg - 90) * Math.PI) / 180;
-  return `${round(12 + Math.cos(a) * r)} ${round(12 + Math.sin(a) * r)}`;
-}
-
-function radial(count: number, r1: number, r2: number): Shape[] {
-  return Array.from({ length: count }, (_, i) => {
-    const deg = (i / count) * 360;
-    const [x1, y1] = polar(deg, r1).split(" ").map(Number);
-    const [x2, y2] = polar(deg, r2).split(" ").map(Number);
-    return line(x1, y1, x2, y2);
-  });
-}
-
-// Eight trapezoid teeth joined by arcs; the round stroke join softens every corner.
-function gear(inner: number, outer: number) {
-  let d = "";
-  for (let i = 0; i < 8; i++) {
-    const t = i * 45;
-    d += i === 0 ? `M${polar(t - 16, inner)}` : `A${inner} ${inner} 0 0 1 ${polar(t - 16, inner)}`;
-    d += `L${polar(t - 9, outer)}L${polar(t + 9, outer)}L${polar(t + 16, inner)}`;
-  }
-  return `${d}A${inner} ${inner} 0 0 1 ${polar(-16, inner)}Z`;
-}
-
-const disc = () => circle(12, 12, 8.5);
-const tile = () => rect(3.5, 3.5, 17, 17, "large");
-const cut = (d: string) => path(d, "knock");
-const groove = (d: string) => path(d, "knockLine");
-const wheel = (x: number) => circle(x, 18.25, 1.75);
-
-function moving(id: string, shapes: Shape[], hover: string, animation: string,
-  origin = "12px 12px"): IconDef["parts"][number] {
-  return { id, shapes, origin, hover, click: `mi-${animation} 720ms ease-in-out` };
-}
-
-function symbol(name: string, tags: string[], parts: IconDef["parts"], fill?: IconDef["fill"]): IconDef {
-  return { slug: name.toLowerCase(), name, tags, root: { press: "scale(.88)" }, parts, fill };
-}
-
-const bloom = { type: "bloom", cx: 12, cy: 12, r: 12 } as const;
-const sweep = { type: "sweep" } as const;
+import {
+  OUT, SPRING, path, circle, rect, line, radial, gear, disc, tile, cut, groove, wheel, moving, symbol, bloom, sweep, grow, plate, ink, dot, platedSymbol,
+} from "./icon-kit.ts";
+import { icons as datavizIcons } from "./icon-sets/dataviz.ts";
+import { icons as enterpriseIcons } from "./icon-sets/enterprise.ts";
+import { icons as formsIcons } from "./icon-sets/forms.ts";
+import { icons as filesIcons } from "./icon-sets/files.ts";
+import { icons as communicationIcons } from "./icon-sets/communication.ts";
+import { icons as financeIcons } from "./icon-sets/finance.ts";
+import { icons as statusIcons } from "./icon-sets/status.ts";
 
 const actions: IconDef[] = [
   symbol("Plus", ["add", "create", "new"], [
@@ -160,8 +101,6 @@ const actions: IconDef[] = [
 // Brand marks are drawn on a 24-unit canvas and scaled into the centre of the tile.
 const LOGO = "translate(6 6) scale(.5)";
 const BARE = "translate(4.5 4.5) scale(.625)";
-const grow = (k: number) => `translate(12 12) scale(${k}) translate(-12 -12)`;
-const plate = (): Shape => ({ ...tile(), role: "plate" });
 const logo = (d: string): Shape => ({ ...cut(d), attrs: { d, transform: LOGO }, bare: BARE });
 const logoBlock = (x: number, y: number, width: number, height: number, rx: number): Shape => ({
   tag: "rect", attrs: { x, y, width, height, rx, transform: LOGO }, role: "knock", bare: BARE,
@@ -352,25 +291,9 @@ const social: IconDef[] = [
   ], bloom),
 ];
 
-const ink = (d: string) => path(d, "stroke");
-const dot = (x: number, y: number) => circle(x, y, 1, "knock");
 const screen = () => rect(3.5, 4.5, 17, 12, "medium");
 const speaker = () => path("M4 10a1 1 0 0 1 1-1h2l4.4-3.52A1 1 0 0 1 13 6.3v11.4a1 1 0 0 1-1.6.78L7 15H5a1 1 0 0 1-1-1Z");
 
-// Open strokes have no interior. Keep their outline and animate the same paths
-// as cut-outs in the existing rounded plate when selected or filled.
-function platedSymbol(name: string, tags: string[], parts: IconDef["parts"]): IconDef {
-  const marks = parts.map(part => ({
-    ...part,
-    shapes: part.shapes.map((shape): Shape => ({
-      ...shape,
-      role: "knockLine",
-      attrs: { ...shape.attrs, transform: grow(0.7) },
-      bare: "scale(1)",
-    })),
-  }));
-  return symbol(name, tags, [{ id: "plate", shapes: [plate()] }, ...marks], bloom);
-}
 
 const navigation: IconDef[] = [
   platedSymbol("ArrowLeft", ["back", "previous", "arrow left"], [
@@ -977,4 +900,11 @@ export const ICONS: IconDef[] = [
   ...media,
   ...technology,
   ...commerce,
+  ...datavizIcons,
+  ...enterpriseIcons,
+  ...formsIcons,
+  ...filesIcons,
+  ...communicationIcons,
+  ...financeIcons,
+  ...statusIcons,
 ];

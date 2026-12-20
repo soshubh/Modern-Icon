@@ -1,7 +1,13 @@
 import { readdirSync, writeFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { read, versions, native, web } from "./plan.mjs";
+import { read, versions, native, web } from "./packages.mjs";
 
+import { added, prepareCatalog } from "./catalog.mjs";
+
+if (added.length) {
+  execFileSync("npm", ["run", "build:native"], { stdio: "inherit" });
+  prepareCatalog();
+}
 const before = versions();
 const files = readdirSync(".native-releases").filter(f => f.endsWith(".json")).sort();
 const notes = new Map();

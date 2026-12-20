@@ -8,7 +8,7 @@ export const metadata = pageMetadata({ title: "Changelog · Modern Icon", descri
 export default function Changelog() {
   const sections = changelog();
   return (
-    <PlatformGuideLayout title="Changelog" description={description} sections={sections.map(({ id, title }) => ({ id, title }))}>
+    <PlatformGuideLayout showBackLink={false} title="Changelog" description={description} sections={sections.map(({ id, title }) => ({ id, title }))}>
       {sections.map(({ id, title, entries, url }) => (
         <section key={id} id={id} className={guideSectionClass}>
           <h2 className={guideHeadingClass}>{title}</h2>

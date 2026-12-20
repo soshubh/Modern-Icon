@@ -1,6 +1,6 @@
 # Modern Icon for Flutter
 
-133 animated icons for Flutter apps. This alpha includes the full catalog.
+Animated icons for Flutter apps. This alpha includes the full catalog.
 
 ## Install
 

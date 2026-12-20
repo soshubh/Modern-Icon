@@ -1,18 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, readdirSync } from "node:fs";
 
-export const web = { react: "library", web: "packages/web", vue: "packages/vue", svelte: "packages/svelte" };
-export const native = ["react-native", "flutter", "swift", "compose"];
-export const read = path => readFileSync(path, "utf8");
-export function versions() {
-  return {
-    ...Object.fromEntries(Object.entries(web).map(([id, dir]) => [id, JSON.parse(read(dir + "/package.json")).version])),
-    "react-native": JSON.parse(read("native/react-native/package.json")).version,
-    flutter: read("native/flutter/pubspec.yaml").match(/^version: (\S+)/m)[1],
-    compose: read("native/compose/build.gradle.kts").match(/^version = "([^"]+)"/m)[1],
-    swift: read("native/swift/CHANGELOG.md").match(/^## (\d+\.\d+\.\d+-alpha\.\d+)/m)[1],
-  };
-}
+import { native, read, versions, web } from "./packages.mjs";
+import { added, verifyCatalogs } from "./catalog.mjs";
 
 const ciUpdated = paths => paths.some(path => path.startsWith("scripts/ci/") || path === ".github/workflows/release.yml");
 
@@ -47,6 +37,14 @@ if (import.meta.main) {
   const pending = readdirSync(".changeset").some(f => f.endsWith(".md") && f !== "README.md") ||
     readdirSync(".native-releases").some(f => f.endsWith(".json"));
   plan.prepare = pending && (plan.prepare || all || ciUpdated(paths));
+  const catalogChange = paths.some(path => /^src\/lib\/(icon-sets\/|icons\.ts|icon-kit\.ts)/.test(path));
+  plan.generate = added.length > 0 && (catalogChange || ciUpdated(paths) || plan.prepare || all);
+  if (plan.generate) {
+    for (const id of [...native, "site", "packages", "prepare"]) plan[id] = true;
+    console.log("New icons:", added.join(", "));
+  } else if (paths.includes("released-icons.json") || paths.some(path => /^native\/.*icons\.json$/.test(path))) {
+    verifyCatalogs();
+  }
   const publish = [];
   for (const [id, dir] of Object.entries(web)) {
     const manifest = dir + "/package.json";
