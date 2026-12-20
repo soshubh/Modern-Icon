@@ -269,7 +269,7 @@ try {
   await activeStep.waitFor();
   assert.deepEqual(errors, []);
   await page.goto("/");
-  await page.getByRole("button", { name: "Copy AI text" }).click();
+  await page.getByRole("button", { name: "Copy for AI" }).click();
   const aiClipboard = await page.evaluate(() => navigator.clipboard.readText());
   const aiResponse = await page.request.get("/ai.txt");
   assert.equal(aiClipboard, await aiResponse.text());
