@@ -37,6 +37,7 @@ export default function Home() {
         <a href="/ai.txt" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-accent">
           <span aria-hidden="true">◯</span> Machine
         </a>
+        <span aria-hidden="true" className="mx-1 h-5 w-px bg-line-strong" />
         <CopyAiText />
       </nav>
     </main>

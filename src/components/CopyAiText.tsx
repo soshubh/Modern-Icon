@@ -41,7 +41,7 @@ export function CopyAiText() {
 
   return (
     <button type="button" onClick={copy} disabled={!content}
-      className="flex min-h-9 items-center gap-2 rounded-full border border-line-strong px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-2 focus-visible:outline-accent disabled:opacity-50">
+      className="flex min-h-9 items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-2 focus-visible:outline-accent disabled:opacity-50">
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {status === "copied" ? <path d="m4 12 5 5L20 6" /> : <><rect x="8" y="8" width="13" height="13" rx="3" /><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" /></>}
       </svg>
