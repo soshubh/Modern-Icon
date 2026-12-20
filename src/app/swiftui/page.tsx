@@ -1,3 +1,4 @@
+import { nativeFeedback } from "@/lib/native-feedback";
 import Link from "next/link";
 import { InstallSnippet } from "@/components/InstallSnippet";
 import { PlatformGuideLayout, guideSectionClass, guideHeadingClass, guideCodeClass } from "@/components/PlatformGuideLayout";
@@ -56,6 +57,7 @@ struct SaveButton: View {
       <section id="selection" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Selection and motion</h2>
         <p className="text-muted">Bind active to your app’s selection state. An active icon uses its filled appearance. Tapping an icon with an action plays its animation, and the filled variant stays filled in either state.</p>
+        <p className="text-muted">{nativeFeedback.swiftui}</p>
       </section>
       <section id="accessibility" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Accessibility</h2>

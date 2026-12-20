@@ -6,8 +6,30 @@ on:
       - "modern_icon-v*"
 
 jobs:
-  publish:
+  verify:
+    runs-on: ubuntu-latest
     permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - working-directory: native/flutter
+        run: |
+          version=$(awk '/^version:/ {print $2}' pubspec.yaml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "modern_icon-v$version"
+          grep -Fx "## $version" CHANGELOG.md
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter pub publish --dry-run
+
+  publish:
+    needs: verify
+    permissions:
+      contents: read
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
     with:

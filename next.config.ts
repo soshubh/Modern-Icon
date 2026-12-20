@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  outputFileTracingIncludes: {
+    "/ai.txt": ["CHANGELOG.md", "library/CHANGELOG.md", "packages/*/CHANGELOG.md", "native/*/CHANGELOG.md"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

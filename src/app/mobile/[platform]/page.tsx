@@ -1,3 +1,4 @@
+import { nativeFeedback } from "@/lib/native-feedback";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InstallSnippet } from "@/components/InstallSnippet";
@@ -50,6 +51,7 @@ export default async function MobileGuide({ params }: { params: Promise<{ platfo
       <section id="selection" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Selection and accessibility</h2>
         <p className="text-muted">Pass the current selection through active and update it in the tap handler. Give interactive icons a clear accessibility label. Check the selected appearance and reduced-motion behavior on the target device.</p>
+        <p className="text-muted">{nativeFeedback[platform as Platform]}</p>
       </section>
       <section id="resources" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Resources</h2>

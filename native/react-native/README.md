@@ -41,3 +41,9 @@ Set `size`, `strokeWidth` and `color` to match your interface. The component fol
 ## License
 
 [MIT](LICENSE) © 2026 Shubh Singh. See [third-party marks](THIRD-PARTY-MARKS.md) for trademark information.
+
+## Request feedback
+
+Use disabled with onPress to block repeated taps. While saving, show ActivityIndicator in the parent. Update active on confirmation and announce errors with a retry action. This renderer has no status prop.
+
+[Changelog](https://icon.whimsaas.online/changelog#react-native)

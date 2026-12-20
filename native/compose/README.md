@@ -23,3 +23,9 @@ The app controls active selection separately. The filled variant stays
 filled. Pass reducedMotion = true to suppress tap motion.
 
 [MIT license](LICENSE) · [Brand marks](THIRD-PARTY-MARKS.md)
+
+## Request feedback
+
+Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
+
+[Changelog](CHANGELOG.md)

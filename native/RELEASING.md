@@ -1,7 +1,11 @@
 # Native releases
 
-All three packages use version 0.3.0-alpha.0 for their first preview.
-Review the native workflow results on GitHub before publishing.
+Add a [native JSON note](../.native-releases/README.md) with the implementation. The version PR increments the alpha number once per affected platform and updates its README and changelog. Merge the PR and check the release workflow summary before tagging the tested commit. Keep installation instructions for Swift pinned to the last confirmed tag until the new tag exists.
+
+## React Native and Flutter on GitHub
+
+Push only the tag for the package you intend to release. Use the merged version from native/react-native/package.json for `modern-icon-native-v<version>` or native/flutter/pubspec.yaml for `modern_icon-v<version>`. Each tag workflow verifies the alpha version and changelog, then tests before publishing. Check the separate tag run and registry for confirmation. Keep npm trusted publishing set to publish-react-native.yml and pub.dev set to modern_icon-v{{version}}.
+
 
 ## SwiftUI
 
@@ -16,7 +20,7 @@ git push origin 0.3.0-alpha.0
 Consumers can add https://github.com/soshubh/Modern-Icon.git in Xcode.
 Select the ModernIcon product.
 
-## Flutter
+## Flutter manual fallback
 
 From the repository root, with Flutter installed
 
@@ -30,7 +34,7 @@ flutter pub publish
 ```
 
 Review the archive and complete the Google authentication prompt.
-After publication, install with `flutter pub add modern_icon:0.3.0-alpha.0`.
+After publication, use the version listed on pub.dev.
 
 ## Android Compose
 
@@ -46,7 +50,7 @@ the public key to a keyserver supported by Central following
 https://central.sonatype.org/publish/requirements/gpg/ .
 
 Build in a fresh checkout or download the compose-staging artifact from
-the successful Native previews GitHub Actions run. Extract the artifact
+the successful compose job in GitHub Actions. Extract the artifact
 into native/compose/build/staging/ so the io/ directory sits inside it.
 
 ```sh
@@ -61,3 +65,11 @@ and review validation before publishing. The script refuses to overwrite
 an existing ZIP. Keep private keys and passphrases off GitHub.
 
 Consumers can use `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.0")`.
+
+## Release notes
+
+The version PR adds a second-level heading and bullets to each affected CHANGELOG.md. Use a date for
+source-only updates. Record website changes in the root CHANGELOG.md.
+Changesets maintains the four web package histories. The website reads these
+files at build time for /changelog. Update the package README and shared
+guides when the public API changes.

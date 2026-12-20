@@ -1,37 +1,192 @@
-name: Release web packages
-
+name: Modern Icon checks and releases
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
-
-concurrency:
-  group: web-package-release
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  release:
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.plan.outputs.packages }}
+      site: ${{ steps.plan.outputs.site }}
+      react-native: ${{ steps.plan.outputs.react-native }}
+      flutter: ${{ steps.plan.outputs.flutter }}
+      compose: ${{ steps.plan.outputs.compose }}
+      swift: ${{ steps.plan.outputs.swift }}
+      versions: ${{ steps.plan.outputs.versions }}
+      prepare: ${{ steps.plan.outputs.prepare }}
+      publish: ${{ steps.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: |
+          node --test scripts/ci/plan.test.mjs
+          node scripts/ci/plan.mjs
 
+  packages:
+    needs: plan
+    if: needs.plan.outputs.packages == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run size
+      - run: npm run test:icons
+      - run: npm run test:packages
+
+  site:
+    needs: plan
+    if: needs.plan.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+
+  react-native:
+    needs: plan
+    if: needs.plan.outputs.react-native == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts --legacy-peer-deps && npm test
+        working-directory: native/react-native
+  swift:
+    needs: plan
+    if: needs.plan.outputs.swift == 'true'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: xcodebuild -scheme ModernIcon -destination 'generic/platform=iOS Simulator' build
+  compose:
+    needs: plan
+    if: needs.plan.outputs.compose == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle -p native/compose assembleRelease publishReleasePublicationToStagingRepository
+      - run: python3 scripts/central-bundle.py native/compose/build/staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compose-staging
+          path: native/compose/build/staging/
+          if-no-files-found: error
+  flutter:
+    needs: plan
+    if: needs.plan.outputs.flutter == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter pub publish --dry-run
+        working-directory: native/flutter
+
+  prepare:
+    needs: [plan, packages, site, flutter, react-native, swift, compose]
+    if: >-
+      !cancelled() && !failure() && github.event_name == 'push' &&
+      needs.plan.outputs.prepare == 'true'
+    runs-on: ubuntu-latest
+    concurrency: modern-icon-version-pr
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      url: ${{ steps.pr.outputs.pull-request-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --legacy-peer-deps --ignore-scripts
+      - run: node scripts/ci/prepare.mjs
+      - run: npm run build
+      - uses: peter-evans/create-pull-request@v7
+        id: pr
+        with:
+          branch: automation/package-versions
+          title: Prepare Modern Icon releases
+          commit-message: Update package versions and release notes
+          body: Review the manifests, changelogs and README updates. Merging publishes changed stable web versions after checks. Native packages require separate release tags or signing.
+
+  publish:
+    needs: [plan, packages, site, flutter, react-native, swift, compose]
+    if: >-
+      !cancelled() && !failure() && github.event_name == 'push' &&
+      needs.plan.outputs.publish != '' && needs.packages.result == 'success' &&
+      needs.site.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      published: ${{ steps.npm.outputs.published }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-
-      - run: npm ci --legacy-peer-deps
-
-      - name: Create version PR or publish packages
-        uses: changesets/action@v2
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          publish-script: npm run release:publish
+      - run: npm ci --legacy-peer-deps --ignore-scripts
+      - run: npm run build:icons
+      - id: npm
+        run: node scripts/ci/publish.mjs
         env:
+          TARGETS: ${{ needs.plan.outputs.publish }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  summary:
+    needs: [plan, packages, site, flutter, react-native, swift, compose, prepare, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/ci/summary.mjs
+        env:
+          JOBS: ${{ toJSON(needs) }}

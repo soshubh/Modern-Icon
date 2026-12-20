@@ -1,0 +1,4 @@
+## 0.3.0-alpha.0
+
+- Added a local Jetpack Compose module for Android API 23+ with tap animations, active selection and reduced motion.
+- Aligned Java and Kotlin targets to JVM 17 and fixed Kotlin catalog compilation.

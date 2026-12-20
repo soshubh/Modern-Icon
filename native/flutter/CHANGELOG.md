@@ -1,6 +1,7 @@
 ## 0.3.0-alpha.1
 
 - Add optional loading, success and error feedback with accessible status updates.
+- Draw the loading ring without the deprecated Material import and respect reduced motion.
 - Block taps while loading or disabled and support custom result colors.
 
 ## 0.3.0-alpha.0

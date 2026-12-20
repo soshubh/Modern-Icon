@@ -1,3 +1,5 @@
+export const flutterInstall = "flutter pub add modern_icon:0.3.0-alpha.1";
+
 export const mobileGuides = {
   "react-native": {
     title: "React Native and Expo",
@@ -46,25 +48,45 @@ fun SaveButton() {
   flutter: {
     title: "Flutter",
     description: "Animated icons for Flutter apps.",
-    steps: ["Run this command in your Flutter app directory to add the alpha package."],
-    commands: ["flutter pub add modern_icon:0.3.0-alpha.0"],
+    steps: ["Check that pub.dev lists 0.3.0-alpha.1 before installing. For an earlier preview, use the local path setup in native/flutter/README.md."],
+    commands: [flutterInstall],
     link: "https://pub.dev/packages/modern_icon",
     linkLabel: "View on pub.dev ↗",
     example: `import 'package:flutter/widgets.dart';
 import 'package:modern_icon/modern_icon.dart';
 
 class SaveButton extends StatefulWidget {
-  const SaveButton({super.key});
+  const SaveButton({super.key, required this.persist});
+  final Future<void> Function(bool) persist;
   @override
   State<SaveButton> createState() => _SaveButtonState();
 }
 
 class _SaveButtonState extends State<SaveButton> {
   bool saved = false;
+  ModernIconStatus? status;
+
+  Future<void> save() async {
+    if (status == ModernIconStatus.loading) return;
+    final next = !saved;
+    setState(() => status = ModernIconStatus.loading);
+    try {
+      await widget.persist(next);
+    } catch (_) {
+      if (mounted) setState(() => status = ModernIconStatus.error);
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      saved = next;
+      status = ModernIconStatus.success;
+    });
+  }
+
   @override
   Widget build(BuildContext context) => ModernIcon(
     'bookmark', size: 48, active: saved, label: 'Save',
-    onTap: () => setState(() => saved = !saved),
+    status: status, onTap: save,
   );
 }`,
   },

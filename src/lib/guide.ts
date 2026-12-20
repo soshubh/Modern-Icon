@@ -1,3 +1,6 @@
+import { flutterInstall } from "./mobile-guides";
+import { nativeFeedback } from "./native-feedback";
+import sizes from "../../bundle-sizes.json";
 import { DEFAULT_STROKE, ICONS } from "./icons";
 import native from "../../native/react-native/package.json";
 import react from "../../library/package.json";
@@ -7,10 +10,10 @@ import web from "../../packages/web/package.json";
 
 // Release measurements from npm run size (decimal KB, framework runtimes external).
 export const packages = [
-  { label: "JavaScript / Web components", pkg: web, framework: "Web", gzipKB: 34.9 },
-  { label: "React 18–19 / Next.js", pkg: react, framework: "React", gzipKB: 6.7 },
-  { label: "Vue 3 / Nuxt", pkg: vue, framework: "Vue", gzipKB: 7.9 },
-  { label: "Svelte 5 / SvelteKit", pkg: svelte, framework: "Svelte", gzipKB: 8.1 },
+  { label: "JavaScript / Web components", pkg: web, framework: "Web", gzipKB: Math.round(sizes["modern-icon"].gzip / 100) / 10 },
+  { label: "React 18–19 / Next.js", pkg: react, framework: "React", gzipKB: Math.round(sizes["modern-icon-react"].gzip / 100) / 10 },
+  { label: "Vue 3 / Nuxt", pkg: vue, framework: "Vue", gzipKB: Math.round(sizes["modern-icon-vue"].gzip / 100) / 10 },
+  { label: "Svelte 5 / SvelteKit", pkg: svelte, framework: "Svelte", gzipKB: Math.round(sizes["modern-icon-svelte"].gzip / 100) / 10 },
 ].map(({ label, pkg, framework, gzipKB }) => ({
   framework,
   gzipKB,
@@ -26,7 +29,7 @@ export const script = "/modern-icon.js";
 export const licenseNotice = "All four web packages are MIT licensed. The license covers the code and original artwork. Brand marks belong to their respective owners and are included for identification only.";
 export const objective = "Integrate Modern Icon into the requested part of my project. Inspect the code first, make the changes, then run the project’s checks.";
 
-export const selectionRule = "In 0.2.1, state controls motion and your app controls selection. On outline icons, active=true keeps the icon filled and active=false keeps it outlined through hover, press, click and idle. The filled variant stays filled either way.";
+export const selectionRule = "On the web, state controls motion and your app controls selection. On outline icons, active=true keeps the icon filled and active=false keeps it outlined through hover, press, click and idle. The filled variant stays filled either way.";
 
 const nativeInstall = `npm install ${native.name}@alpha`;
 const source = {
@@ -37,11 +40,11 @@ const source = {
 export const mobilePlatforms = [
   {
     id: "react-native", label: "React Native",
-    link: `npm v${native.version} ↗`,
-    href: `https://www.npmjs.com/package/${native.name}/v/${native.version}`,
+    link: "npm ↗",
+    href: `https://www.npmjs.com/package/${native.name}`,
     install: nativeInstall,
     hint: "Install react-native-svg first. For Expo, run npx expo install react-native-svg.",
-    setup: `React Native and Expo: In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies.`,
+    setup: `React Native and Expo: In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies. ${nativeFeedback["react-native"]}`,
   },
   {
     link: "SwiftUI guide ↗",
@@ -49,22 +52,22 @@ export const mobilePlatforms = [
     id: "swiftui", label: "SwiftUI",
     install: "https://github.com/soshubh/Modern-Icon.git",
     hint: "In Xcode, add this package URL and select the exact version 0.3.0-alpha.0. Link ModernIcon to your target.",
-    setup: "iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.0 and link the ModernIcon product.",
+    setup: "iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.0 and link the ModernIcon product. " + nativeFeedback.swiftui,
   },
   {
     ...source,
     id: "compose", label: "Android Compose",
     install: `implementation(project(":modern-icon-compose"))`,
     hint: "Add native/compose as a local module first. Paste this into your app’s Gradle dependencies.",
-    setup: 'Android 23+: Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project.',
+    setup: 'Android 23+: Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project. ' + nativeFeedback['android-compose'],
   },
   {
     link: "pub.dev ↗",
     href: "https://pub.dev/packages/modern_icon",
     id: "flutter", label: "Flutter",
-    install: "flutter pub add modern_icon:0.3.0-alpha.0",
+    install: flutterInstall,
     hint: "Run this command in your Flutter app directory.",
-    setup: "Flutter: Run flutter pub add modern_icon:0.3.0-alpha.0 in your app directory.",
+    setup: `Flutter: Check availability on pub.dev before running ${flutterInstall}. ${nativeFeedback.flutter}`,
   },
 ];
 
@@ -121,7 +124,7 @@ export function guide(origin = ""): Array<{ id: string; title: string; paragraph
     },
     {
       id: "states",
-      title: "Interaction and result states",
+      title: "Web interaction and result states",
       paragraphs: [
         "The default appearance is the resting state. Hover and press are temporary pointer or keyboard feedback. A click runs the icon’s motion sequence; it is not a persistent result state. On touch screens, the sequence skips hover. Active is persistent selection controlled by your app.",
         "Loading, success and error are optional status presentations. The icon does not start a request or infer a result. Set status to loading while your app waits, then set it to success or error after the operation completes. Clear status when the result message should disappear. Disabled is also controlled by your app and prevents interaction.",

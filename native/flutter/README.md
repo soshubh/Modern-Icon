@@ -4,7 +4,7 @@
 
 ## Install
 
-After the alpha is published, run `flutter pub add modern_icon:0.3.0-alpha.1`.
+Once this version appears on pub.dev, run `flutter pub add modern_icon:0.3.0-alpha.1`.
 To try the source locally, copy this directory to `vendor/modern_icon` and add the following to pubspec.yaml, then run `flutter pub get`.
 
 ```yaml

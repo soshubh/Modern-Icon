@@ -23,6 +23,14 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
+      - name: Verify alpha release tag
+        working-directory: native/react-native
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "modern-icon-native-v$version"
+          grep -Fx "## $version" CHANGELOG.md
+
       - name: Install React Native package dependencies
         run: npm install --legacy-peer-deps
         working-directory: native/react-native
@@ -32,5 +40,7 @@ jobs:
         working-directory: native/react-native
 
       - name: Publish alpha to npm
-        run: npm publish --access public --tag alpha
+        run: |
+          npm publish --access public --tag alpha --ignore-scripts
+          echo "Published $GITHUB_REF_NAME to npm (alpha) after tests passed." >> "$GITHUB_STEP_SUMMARY"
         working-directory: native/react-native

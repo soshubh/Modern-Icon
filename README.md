@@ -13,7 +13,11 @@ Install the package for your framework.
 
 For offline or local installs, save the matching archive from [Documentation](https://icon.whimsaas.online/documentation#install) in `vendor/` and run `npm install ./vendor/<filename>` with its actual filename.
 
-## Motion and selection in 0.2.1
+[Changelog](https://icon.whimsaas.online/changelog) · [Interaction guide](https://icon.whimsaas.online/documentation#states)
+
+## Motion and selection
+
+Web 0.3.0 adds optional `status` values for `loading`, `success` and `error`, plus `disabled`. Flutter source 0.3.0-alpha.1 supports these through ModernIconStatus and disabled. Confirm availability on pub.dev before upgrading.
 
 `state` controls motion. Your app controls selection. On outline icons, `active=true` keeps the icon filled and `active=false` keeps it outlined throughout hover, press, click and idle. The filled variant stays filled either way.
 
@@ -28,7 +32,7 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 | React Native / Expo | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
 | SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.0`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
 | Android Jetpack Compose | Add `native/compose` as a local Gradle module | [Local setup](native/README.md#android-jetpack-compose); Maven Central release pending |
-| Flutter | `flutter pub add modern_icon:0.3.0-alpha.0` | [pub.dev](https://pub.dev/packages/modern_icon) |
+| Flutter | `flutter pub add modern_icon:0.3.0-alpha.1` | [pub.dev](https://pub.dev/packages/modern_icon) |
 
 For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).
 
@@ -56,28 +60,28 @@ Each package may grow by up to 10% above its recorded gzip baseline, rounded up 
 
 ## Release with Changesets
 
-The gallery is a private workspace root. The four packages form a fixed group in `.changeset/config.json`. They take the highest requested version bump together.
+The private gallery and four independently versioned web packages share one checks workflow.
+A push to main or a pull request selects affected checks. Shared icon changes run all platform checks.
+Website deployment stays with the existing hosting integration.
 
-1. Run `npm run changeset` and select the packages whose changelogs should describe your change. Select all four for a shared icon or animation. Choose the bump and write a user-facing summary. Commit the generated Markdown file with the change.
-2. Run `npm run release:status` to preview the plan. Use `npm run release:version` when ready to consume pending changesets, update versions, changelogs and the lockfile, and rebuild downloads. Review and commit the generated changes.
-3. All four packages use MIT. Review the included third-party marks notice and confirm package ownership before public distribution. Run `npm run lint`, `npm run test:icons`, `npm run test:packages` and `npm run size`. Preview an archive with `npm publish ./packages/vue --dry-run` or substitute another package directory from the table.
-4. Only for an authorized public release, authenticate with `npm login` and run `npm run release:publish` from a clean checkout. It rebuilds and checks sizes before publishing unpublished workspace versions and creating local Git tags. npm lifecycle scripts are disabled for that publish step because parallel prepack hooks would otherwise rebuild the same files. Review tags before pushing.
+1. Use `npm run changeset` for web packages. Select all four for a shared icon or animation. For native changes add a [native release note](.native-releases/README.md). Include user-visible changes and update API examples with the code.
+2. Push the notes with the change. After checks, GitHub opens or refreshes the version PR. Enable GitHub Actions to create pull requests in repository settings. Keep the automation/package-versions branch reserved for this workflow.
+3. Review the versions, README updates and changelogs. Merging the version PR authorizes npm publication of changed stable web versions after checks. The same rule applies to direct version bumps on main. Configure npm publishing for release.yml or provide NPM_TOKEN with package write access.
+4. Follow [native releases](native/RELEASING.md) for native publishing. The Actions summary lists source versions, check results and web publication outcomes. Manual workflow runs check all platforms without releasing. Re-run the original failed push to retry a publication. Already published versions are skipped.
 
-The size workflow never publishes packages.
+## Bundle measurements for 0.3.0
 
-## Bundle measurements for 0.2.1
-
-The React Heart component with motion styles totals **6.7 KB gzip**, excluding React. The full JavaScript web component with all 133 icons and animations totals **34.9 KB gzip**.
+The React Heart component with motion styles totals **7.2 KB gzip**, excluding React. The full JavaScript web component with all 133 icons and animations totals **36.2 KB gzip**.
 
 These measurements use decimal KB and exclude framework runtimes. JavaScript and CSS are compressed separately and their gzip sizes are added together.
 
 | Import pattern | Minified | Gzip |
 | --- | ---: | ---: |
-| JavaScript full catalog (`import "modern-icon"`) | 106.2 KB | 34.9 KB |
-| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 35.9 KB | 7.8 KB |
-| React Heart + styles | 28.6 KB | 6.7 KB |
-| Vue Heart | 36.1 KB | 7.9 KB |
-| Svelte Heart | 36.4 KB | 8.1 KB |
+| JavaScript full catalog (`import "modern-icon"`) | 109.5 KB | 36.2 KB |
+| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 38.3 KB | 8.6 KB |
+| React Heart + styles | 30.1 KB | 7.2 KB |
+| Vue Heart | 38.5 KB | 8.7 KB |
+| Svelte Heart | 38.8 KB | 8.9 KB |
 
 The JavaScript package supports per-icon imports. Vue and Svelte include the shared renderer once and only the imported icon definitions. Run `npm run size` to check for regressions. A passing result means gzip size is within 10% growth of the committed baseline.
 

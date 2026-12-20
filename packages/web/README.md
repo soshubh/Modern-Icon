@@ -17,7 +17,7 @@ import "modern-icon/icons/bell";
 
 `state` controls motion. Your app controls selection. On outline icons, `active=true` keeps the icon filled and `active=false` keeps it outlined throughout hover, press, click and idle. The filled variant stays filled either way.
 
-With 0.2.1 or later, omit `state` for automatic motion. The example works with any icon. The first click selects it and the second clears it.
+Omit `state` for automatic motion. The example works with any icon. The first click selects it and the second clears it.
 
 ```html
 <button id="like" type="button" aria-pressed="false">
@@ -43,3 +43,17 @@ For plain HTML without a bundler, serve dist/web.js and load it with a module sc
 ## License
 
 [MIT](LICENSE) © 2026 Shubh Singh. [Brand marks](THIRD-PARTY-MARKS.md) belong to their respective owners and are included for identification only.
+
+## Interaction and request feedback (0.3.0)
+
+Leave `state` unset for automatic motion. The icon rests at idle, responds to hover on pointers and press on contact, then plays click motion on activation. Touch skips hover. Keep selection in `active` independently of the animation.
+
+```html
+<modern-icon name="bookmark" status="loading"></modern-icon>
+```
+
+Your app starts the request and supplies the result. Set `status` to `loading` while waiting for a response. A spinner replaces the icon. Use `success` after confirmation or `error` on failure. Remove the `status` attribute to restore the normal appearance. Customize the result colors with `--mi-success` and `--mi-error`.
+
+Use `disabled` to dim the icon and suppress interaction feedback. Disable the parent button while pending to prevent duplicate submissions. Announce the outcome in a live region and offer a retry on failure.
+
+[Request example](https://icon.whimsaas.online/documentation#states) · [Changelog](https://icon.whimsaas.online/changelog#web)
