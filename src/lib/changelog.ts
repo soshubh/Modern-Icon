@@ -12,23 +12,13 @@ function history(folder: string) {
     });
 }
 
-function webHistory() {
-  const groups = new Map<string, { names: string[]; entries: ReturnType<typeof history> }>();
-  for (const [name, folder] of [["React", "library"], ["Vue", "packages/vue"], ["Svelte", "packages/svelte"], ["JavaScript", "packages/web"]]) {
-    const entries = history(folder);
-    const key = JSON.stringify(entries);
-    const group = groups.get(key) ?? { names: [], entries };
-    group.names.push(name);
-    groups.set(key, group);
-  }
-  return Array.from(groups.values()).flatMap(({ names, entries }) =>
-    entries.map(entry => ({ ...entry, version: names.join(" · ") + " — " + entry.version })));
-}
-
 export function changelog() {
   return [
     { id: "website", title: "Website", entries: history(".") },
-    { id: "web", title: "Web packages", entries: webHistory() },
+    { id: "react", title: "React", entries: history("library"), url: "https://www.npmjs.com/package/modern-icon-react?activeTab=versions" },
+    { id: "vue", title: "Vue", entries: history("packages/vue"), url: "https://www.npmjs.com/package/modern-icon-vue?activeTab=versions" },
+    { id: "svelte", title: "Svelte", entries: history("packages/svelte"), url: "https://www.npmjs.com/package/modern-icon-svelte?activeTab=versions" },
+    { id: "javascript", title: "JavaScript", entries: history("packages/web"), url: "https://www.npmjs.com/package/modern-icon?activeTab=versions" },
     { id: "flutter", title: "Flutter", entries: history("native/flutter"), url: "https://pub.dev/packages/modern_icon/versions" },
     { id: "react-native", title: "React Native", entries: history("native/react-native"), url: "https://www.npmjs.com/package/modern-icon-native?activeTab=versions" },
     { id: "swiftui", title: "SwiftUI", entries: history("native/swift") },
