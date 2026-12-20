@@ -1,6 +1,6 @@
 {
   "name": "modern-icon",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Animated outline and filled SVG icons for JavaScript.",
   "license": "MIT",
   "type": "module",

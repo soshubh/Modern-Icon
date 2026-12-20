@@ -24,7 +24,7 @@
     "build:native": "npm run build:icons && node scripts/build-native.mjs"
   },
   "dependencies": {
-    "modern-icon-react": "^0.2.1",
+    "modern-icon-react": "^0.3.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

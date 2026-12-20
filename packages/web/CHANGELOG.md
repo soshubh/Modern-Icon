@@ -1,5 +1,11 @@
 # modern-icon
 
+## 0.3.0
+
+### Minor Changes
+
+- Add opt-in loading, success, error, and disabled icon states
+
 ## 0.2.1
 
 ### Patch Changes

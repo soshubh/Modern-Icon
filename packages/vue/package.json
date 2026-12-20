@@ -1,6 +1,6 @@
 {
   "name": "modern-icon-vue",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Animated outline and filled SVG icons for Vue 3.",
   "license": "MIT",
   "type": "module",
