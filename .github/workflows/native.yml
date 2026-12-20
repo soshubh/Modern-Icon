@@ -1,9 +1,14 @@
 name: Native previews
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['native/**', 'Package.swift', 'scripts/central-bundle.py', '.github/workflows/native.yml']
   pull_request:
     paths:
       - 'native/**'
+      - 'Package.swift'
+      - 'scripts/central-bundle.py'
       - 'scripts/build-native.mjs'
       - '.github/workflows/native.yml'
 permissions:
@@ -22,9 +27,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - run: swift test --package-path native/swift
+      - run: swift test
       - run: xcodebuild -scheme ModernIcon -destination 'generic/platform=iOS Simulator' build
-        working-directory: native/swift
   android:
     runs-on: ubuntu-latest
     steps:
@@ -36,7 +40,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - run: gradle -p native/compose assembleDebug
+      - run: gradle -p native/compose assembleRelease publishReleasePublicationToStagingRepository
+      - run: python3 scripts/central-bundle.py native/compose/build/staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compose-staging
+          path: native/compose/build/staging/
+          if-no-files-found: error
   flutter:
     runs-on: ubuntu-latest
     steps:
@@ -44,5 +54,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - run: flutter test
+      - run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter pub publish --dry-run
         working-directory: native/flutter

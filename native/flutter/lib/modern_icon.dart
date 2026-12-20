@@ -27,8 +27,8 @@ class ModernIcon extends StatefulWidget {
 
 class _ModernIconState extends State<ModernIcon> with SingleTickerProviderStateMixin {
   static final Future<_Json> catalog = rootBundle
-      .loadString('packages/modern_icon/assets/icons.json')
-      .then((data) => jsonDecode(data) as _Json);
+      .load('packages/modern_icon/assets/icons.json')
+      .then((data) => jsonDecode(utf8.decode(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes))) as _Json);
   late final AnimationController controller = AnimationController(vsync: this);
 
   @override
@@ -65,7 +65,7 @@ class _ModernIconState extends State<ModernIcon> with SingleTickerProviderStateM
                 }
                 widget.onTap!();
               },
-              child: drawing,
+              child: SizedBox.expand(child: drawing),
             ),
           );
         },
@@ -102,7 +102,7 @@ class _IconPainter extends CustomPainter {
       final cut = layer['cut'] as bool;
       final ink = cut ? const Color(0xff000000) : color;
       final paint = Paint()
-        ..color = ink.withAlpha((ink.alpha * f[6]).round())
+        ..color = ink.withAlpha((ink.a * 255 * f[6]).round().clamp(0, 255))
         ..blendMode = cut ? BlendMode.dstOut : BlendMode.srcOver
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round;

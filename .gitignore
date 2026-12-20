@@ -44,3 +44,9 @@ next-env.d.ts
 *.tgz
 /public/modern-icon.js
 /packages/*/dist/
+
+# Root Swift package
+/.build/
+/.swiftpm/
+
+/*-central.zip
