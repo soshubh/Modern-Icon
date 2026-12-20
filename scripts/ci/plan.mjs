@@ -46,8 +46,17 @@ if (import.meta.main) {
     verifyCatalogs();
   }
   const retry = process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && String(event.inputs?.publish_missing) === "true";
-  if (retry && (process.env.GITHUB_REF !== "refs/heads/main" || pending || added.length)) {
+  const releaseNative = process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && event.inputs?.publish_native === "true";
+  if ((retry || releaseNative) && (process.env.GITHUB_REF !== "refs/heads/main" || pending || added.length)) {
     throw Error("Retry only from main after merging pending release notes and icon updates.");
+  }
+  if (releaseNative) {
+    verifyCatalogs();
+    for (const id of native) {
+      if (!current[id].includes("-alpha.") || !read("native/" + id + "/CHANGELOG.md").startsWith("## " + current[id] + "\n")) {
+        throw Error("Expected an alpha version matching the latest changelog for " + id);
+      }
+    }
   }
   const publish = [];
   for (const [id, dir] of Object.entries(web)) {

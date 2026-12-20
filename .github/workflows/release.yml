@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      publish_native:
+        description: Release native alphas (Flutter, React Native, SwiftUI and signed Compose)
+        type: boolean
+        default: false
       publish_missing:
         description: Publish missing web versions to npm
         type: boolean
@@ -187,7 +191,7 @@ jobs:
           branch: automation/package-versions
           title: Prepare Modern Icon releases
           commit-message: Update package versions and release notes
-          body: Review the manifests, changelogs and README updates. Merging publishes changed stable web versions after checks. Native packages require separate release tags or signing.
+          body: Review the manifests, changelogs and README updates. Merging publishes changed stable web versions after checks. After merging, run this workflow on main with Release native alphas to publish native packages.
 
   publish:
     needs: [plan, packages, site, flutter, react-native, swift, compose]
@@ -201,7 +205,7 @@ jobs:
       contents: read
       id-token: write
     outputs:
-      published: ${{ steps.npm.outputs.published }}
+      results: ${{ steps.npm.outputs.results }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -218,8 +222,91 @@ jobs:
           TARGETS: ${{ needs.plan.outputs.publish }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+  release-flutter:
+    needs: [plan, flutter]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_native && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: release-flutter
+    permissions:
+      contents: read
+    outputs:
+      state: ${{ steps.release.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: release
+        env:
+          GH_TOKEN: ${{ secrets.NATIVE_TAG_TOKEN }}
+          TAG: modern_icon-v${{ fromJSON(needs.plan.outputs.versions)['flutter'] }}
+        run: bash scripts/ci/native-tag.sh
+
+  release-react-native:
+    needs: [plan, react-native]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_native && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: release-react-native
+    permissions:
+      contents: read
+    outputs:
+      state: ${{ steps.release.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: release
+        env:
+          GH_TOKEN: ${{ secrets.NATIVE_TAG_TOKEN }}
+          TAG: modern-icon-native-v${{ fromJSON(needs.plan.outputs.versions)['react-native'] }}
+        run: bash scripts/ci/native-tag.sh
+
+  release-swift:
+    needs: [plan, swift]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_native && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: release-swift
+    permissions:
+      contents: write
+    outputs:
+      state: ${{ steps.release.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ fromJSON(needs.plan.outputs.versions)['swift'] }}
+        run: bash scripts/ci/native-tag.sh
+
+  release-compose:
+    needs: [plan, compose]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_native && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: release-compose
+    permissions:
+      contents: read
+    outputs:
+      state: ${{ steps.release.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: compose-staging
+          path: staging
+      - id: release
+        env:
+          VERSION: ${{ fromJSON(needs.plan.outputs.versions).compose }}
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: bash scripts/ci/compose-release.sh
+
   summary:
-    needs: [plan, packages, site, flutter, react-native, swift, compose, prepare, publish]
+    needs: [plan, packages, site, flutter, react-native, swift, compose, prepare, publish, release-flutter, release-react-native, release-swift, release-compose]
     if: always()
     runs-on: ubuntu-latest
     steps:

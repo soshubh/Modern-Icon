@@ -2,7 +2,17 @@
 
 Add a [native JSON note](../.native-releases/README.md) with the implementation. The version PR increments the alpha number once per affected platform and updates its README and changelog. Merge the PR and check the release workflow summary before tagging the tested commit. Keep installation instructions for Swift pinned to the last confirmed tag until the new tag exists.
 
-## React Native and Flutter on GitHub
+## Release all native alphas
+
+After the version PR merges, run **Modern Icon checks and releases** on main with **Release native alphas** selected. Select **Publish missing web versions to npm** in the same run to include web. Each native release depends on its own checks. Existing tags are preserved. If a tagged publish failed, retry that separate workflow after fixing credentials.
+
+Configure GitHub Actions secrets before running.
+
+- `NATIVE_TAG_TOKEN` — fine-grained GitHub token restricted to this repository with Contents read/write for Flutter and React Native. The default workflow token would suppress downstream push triggers. Swift uses the built-in token.
+- `CENTRAL_USERNAME` and `CENTRAL_PASSWORD` — Central Portal user token pair for the verified io.github.soshubh namespace.
+- `SIGNING_KEY` — ASCII-armored private GPG key with a published public key. Put its passphrase in `SIGNING_PASSWORD`. The job signs the checked staging artifact and submits it for automatic publication. Check the Central Portal for pending deployments before retrying.
+
+## React Native and Flutter manual tags
 
 Push only the tag for the package you intend to release. Use the merged version from native/react-native/package.json for `modern-icon-native-v<version>` or native/flutter/pubspec.yaml for `modern_icon-v<version>`. Each tag workflow verifies the alpha version and changelog, then tests before publishing. Check the separate tag run and registry for confirmation. Keep npm trusted publishing set to publish-react-native.yml and pub.dev set to modern_icon-v{{version}}.
 
@@ -13,8 +23,8 @@ Swift Package Manager uses the root Package.swift. After pushing the
 release commit, create and push the version tag:
 
 ```sh
-git tag 0.3.0-alpha.0
-git push origin 0.3.0-alpha.0
+git tag 0.3.0-alpha.1
+git push origin 0.3.0-alpha.1
 ```
 
 Consumers can add https://github.com/soshubh/Modern-Icon.git in Xcode.

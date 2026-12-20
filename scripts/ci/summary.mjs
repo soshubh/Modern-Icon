@@ -5,10 +5,12 @@ const versions = JSON.parse(plan.versions || "{}");
 const lines = ["## Modern Icon", "", "| Platform | Source version | Checks | Publication |", "|---|---|---|---|"];
 for (const [id, label] of Object.entries({ react: "React", vue: "Vue", svelte: "Svelte", web: "JavaScript", flutter: "Flutter", "react-native": "React Native", swift: "SwiftUI", compose: "Android Compose" })) {
   const native = Object.hasOwn(jobs, id);
-  let state = native ? (id === "compose" ? "Manual signing" : "Separate tag") : "No release";
-  if (plan.publish?.split(",").includes(id)) {
-    state = jobs.publish.outputs.published?.split(",").includes(id) ? "Published" :
-      jobs.publish.result === "success" ? "Already on npm" : "Publish job " + jobs.publish.result;
+  const release = jobs["release-" + id];
+  let state = "No release";
+  if (native) {
+    state = release.outputs.state || "Release " + release.result;
+  } else if (plan.publish?.split(",").includes(id)) {
+    state = JSON.parse(jobs.publish.outputs.results || "{}")[id] || "Publish job " + jobs.publish.result;
   }
   lines.push(`| ${label} | ${versions[id] ?? "—"} | ${jobs[native ? id : "packages"].result} | ${state} |`);
 }

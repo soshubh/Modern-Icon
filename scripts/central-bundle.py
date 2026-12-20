@@ -1,6 +1,7 @@
 """Validate the staged Android artifacts and optionally sign a ZIP for manual upload."""
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -40,8 +41,10 @@ if args.sign:
         signatures = []
         for file in files:
             signature = Path(tmp) / (file.name + ".asc")
-            subprocess.run(["gpg", "--local-user", args.sign, "--armor", "--detach-sign",
-                            "--output", signature, file], check=True)
+            password = os.environ.get("SIGNING_PASSWORD")
+            flags = ["--batch", "--pinentry-mode", "loopback", "--passphrase-fd", "0"] if password else []
+            subprocess.run(["gpg", *flags, "--local-user", args.sign, "--armor", "--detach-sign",
+                            "--output", signature, file], check=True, input=password, text=True)
             signatures.append(signature)
         with ZipFile(output, "x", ZIP_DEFLATED) as bundle:
             for file in files + signatures:
