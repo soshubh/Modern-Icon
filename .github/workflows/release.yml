@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       publish_missing:
-        description: Publish missing web versions to npm
+        description: Publish missing web and MCP versions to npm
         type: boolean
         default: false
 
@@ -192,7 +192,7 @@ jobs:
           branch: automation/package-versions
           title: Prepare Modern Icon releases
           commit-message: Update package versions and release notes
-          body: Review the manifests, changelogs and README updates. Merging publishes changed stable web versions after checks. After merging, run this workflow on main with Release native alphas to publish native packages.
+          body: Review the manifests, changelogs and README updates. Merging publishes changed stable web and MCP versions after checks. After merging, run this workflow on main with Release native alphas to publish native packages.
 
   publish:
     needs: [plan, packages, site, flutter, react-native, swift, compose]
@@ -217,6 +217,8 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci --legacy-peer-deps --ignore-scripts
       - run: npm run build:icons
+      - if: contains(format(',{0},', needs.plan.outputs.publish), ',mcp,')
+        run: npm run build:mcp
       - id: npm
         run: node scripts/ci/publish.mjs
         env:

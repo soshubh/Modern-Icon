@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readdirSync } from "node:fs";
 
-import { native, read, versions, web } from "./packages.mjs";
+import { native, read, versions, stablePackages } from "./packages.mjs";
 import { added, verifyCatalogs } from "./catalog.mjs";
 
 const ciUpdated = paths => paths.some(path => path.startsWith("scripts/ci/") || path === ".github/workflows/release.yml");
@@ -58,29 +58,30 @@ if (import.meta.main) {
       }
     }
   }
-  const publish = [];
-  for (const [id, dir] of Object.entries(web)) {
-    const manifest = dir + "/package.json";
-    if (retry) {
-      const { name, version } = JSON.parse(read(manifest));
-      const expected = id === "web" ? "modern-icon" : "modern-icon-" + id;
-      if (name !== expected || !/^\d+\.\d+\.\d+$/.test(version) ||
-          !read(dir + "/CHANGELOG.md").split("\n").includes("## " + version)) {
-        throw Error("Expected a stable version and matching changelog for " + id);
-      }
-      publish.push(id);
-      continue;
-    }
-    if (!paths.includes(manifest)) continue;
-    const old = JSON.parse(git("show", base + ":" + manifest));
-    if (old.version === current[id]) continue;
-    if (old.name !== JSON.parse(read(manifest)).name || !/^\d+\.\d+\.\d+$/.test(current[id]) ||
-        !paths.includes(dir + "/CHANGELOG.md") || !read(dir + "/CHANGELOG.md").split("\n").includes("## " + current[id])) {
-      throw Error("Expected a stable version and matching changelog for " + id);
-    }
-    publish.push(id);
-  }
+  const publish = publishTargets(paths, retry, manifest => JSON.parse(git("show", base + ":" + manifest)));
   const output = { ...plan, publish: publish.join(","), versions: JSON.stringify(current) };
   console.log(output);
   appendFileSync(process.env.GITHUB_OUTPUT, Object.entries(output).map(([k,v]) => k + "=" + v + "\n").join(""));
+}
+
+export function publishTargets(paths, retry, previous, load = read) {
+  const targets = [];
+  for (const [id, dir] of Object.entries(stablePackages)) {
+    const manifest = dir + "/package.json";
+    if (!retry && !paths.includes(manifest)) continue;
+    const { name, version } = JSON.parse(load(manifest));
+    const expected = id === "web" ? "modern-icon" : "modern-icon-" + id;
+    const log = dir + "/CHANGELOG.md";
+    if (!retry) {
+      const old = previous(manifest);
+      if (old.version === version) continue;
+      if (old.name !== name || !paths.includes(log)) throw Error("Expected unchanged name and updated changelog for " + id);
+    }
+    if (name !== expected || !/^\d+\.\d+\.\d+$/.test(version) ||
+        !load(log).split("\n").includes("## " + version)) {
+      throw Error("Expected a stable version and matching changelog for " + id);
+    }
+    targets.push(id);
+  }
+  return targets;
 }

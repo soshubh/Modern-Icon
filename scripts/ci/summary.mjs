@@ -3,7 +3,7 @@ const jobs = JSON.parse(process.env.JOBS);
 const plan = jobs.plan.outputs;
 const versions = JSON.parse(plan.versions || "{}");
 const lines = ["## Modern Icon", "", "| Platform | Source version | Checks | Publication |", "|---|---|---|---|"];
-for (const [id, label] of Object.entries({ react: "React", vue: "Vue", svelte: "Svelte", web: "JavaScript", flutter: "Flutter", "react-native": "React Native", swift: "SwiftUI", compose: "Android Compose" })) {
+for (const [id, label] of Object.entries({ react: "React", vue: "Vue", svelte: "Svelte", web: "JavaScript", mcp: "MCP server", flutter: "Flutter", "react-native": "React Native", swift: "SwiftUI", compose: "Android Compose" })) {
   const native = Object.hasOwn(jobs, id);
   const release = jobs["release-" + id];
   let state = "No release";

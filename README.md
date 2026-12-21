@@ -76,16 +76,18 @@ Each package may grow by up to 10% above its recorded gzip baseline, rounded up 
 
 ## Release with Changesets
 
-The private gallery and four independently versioned web packages share one checks workflow.
+The private gallery, MCP server and four independently versioned web packages share one checks workflow.
 A push to main or a pull request selects affected checks. Shared icon changes run all platform checks.
 Website deployment stays with the existing hosting integration.
 
 New icon slugs are detected against `released-icons.json`. Commit the source and motion styles together. CI renders the native catalogs for testing and prepares a version PR with updated exports, release notes, README entries and a new snapshot. Review that PR before merging. Keep the snapshot unchanged when adding icons. For local checks run `npm run build:native` and `node scripts/ci/catalog.mjs`. Review any bundle budget increase before running `npm run size:update`.
 
+New icons automatically include `modern-icon-mcp` in the catalog version PR. For MCP-only changes run `npm run changeset`, select only `modern-icon-mcp`, choose the version bump and describe the change. Commit the generated note with the code.
+
 1. For changes beyond new icons, use `npm run changeset` for web packages. Select all four for a shared icon or animation. For native changes add a [native release note](.native-releases/README.md). Include user-visible changes and update API examples with the code.
 2. Push the notes with the change. After checks, GitHub opens or refreshes the version PR. Enable GitHub Actions to create pull requests in repository settings. Keep the automation/package-versions branch reserved for this workflow.
-3. Review the versions, README updates and changelogs. Merging the version PR authorizes npm publication of changed stable web versions after checks. The same rule applies to direct version bumps on main. Configure npm publishing for release.yml or provide NPM_TOKEN with package write access.
-4. Follow [native releases](native/RELEASING.md) for native publishing. The Actions summary lists source versions, check results and web publication outcomes. Manual runs default to checks only. To retry from the corrected commit, start a new run of Modern Icon checks and releases on main and select **Publish missing web versions to npm**. This checks all platforms and retries the current stable web versions. Already published versions are skipped.
+3. Review the versions, README updates and changelogs. Merging the version PR authorizes npm publication of changed stable web and MCP versions after checks. The same rule applies to direct version bumps on main. Configure the npm trusted publisher for `release.yml` in `soshubh/Modern-Icon`. MCP uses GitHub OIDC without an npm token.
+4. Follow [native releases](native/RELEASING.md) for native publishing. The Actions summary lists source versions, check results and npm publication outcomes. Manual runs default to checks only. To retry from the corrected commit, start a new run of Modern Icon checks and releases on main and select **Publish missing web and MCP versions to npm**. This checks all platforms and retries the current stable web and MCP versions. Already published versions are skipped.
 
 ## Bundle measurements for the 203-icon catalog
 

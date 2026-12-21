@@ -1,12 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
-import { web, read } from "./packages.mjs";
+import { stablePackages, read } from "./packages.mjs";
 
 const results = {};
 for (const id of process.env.TARGETS.split(",")) {
-  if (!Object.hasOwn(web, id)) throw Error("Unknown target");
+  if (!Object.hasOwn(stablePackages, id)) throw Error("Unknown target");
   try {
-    results[id] = await publish(web[id]);
+    results[id] = await publish(stablePackages[id]);
   } catch (error) {
     console.error("Publish failed for", id, error.message);
     results[id] = "Failed";
@@ -24,6 +24,8 @@ async function publish(dir) {
   const latest = registry["dist-tags"].latest;
   const delta = version.split(".").map((n,i) => Number(n) - Number(latest.split(".")[i])).find(n => n !== 0);
   if (!(delta > 0)) throw Error("Refusing to move latest backwards for " + name);
-  execFileSync("npm", ["publish", "./" + dir, "--access", "public", "--ignore-scripts"], { stdio: "inherit" });
+  // MCP uses the trusted publisher configured for release.yml.
+  const env = dir === stablePackages.mcp ? { ...process.env, NODE_AUTH_TOKEN: "" } : process.env;
+  execFileSync("npm", ["publish", "./" + dir, "--access", "public", "--ignore-scripts"], { stdio: "inherit", env });
   return "Published";
 }

@@ -1,6 +1,6 @@
 import { readdirSync, writeFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { read, versions, native, web } from "./packages.mjs";
+import { read, versions, native, stablePackages } from "./packages.mjs";
 
 import { added, prepareCatalog } from "./catalog.mjs";
 
@@ -46,7 +46,7 @@ for (const file of files) unlinkSync(".native-releases/" + file);
 // Include the same reviewed notes in the registry README and the site.
 for (const [id, version] of Object.entries(versions())) {
   if (before[id] === version) continue;
-  const dir = web[id] ?? "native/" + id;
+  const dir = stablePackages[id] ?? "native/" + id;
   const entry = read(dir + "/CHANGELOG.md").split(/^## /m)[1].trim();
   if (!entry.startsWith(version + "\n")) throw Error("Missing notes for " + id);
   const path = dir + "/README.md";
