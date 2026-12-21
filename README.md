@@ -42,15 +42,25 @@ For Expo, first run `npx expo install react-native-svg`. Bare React Native apps 
 
 ## Modern Icon MCP
 
-Give an AI assistant local access to the icon catalog, SVG generator and examples for all eight platforms. With Node.js 24 or newer and npm, connect the [published server](https://www.npmjs.com/package/modern-icon-mcp) to Codex.
+Use [Modern Icon MCP](https://www.npmjs.com/package/modern-icon-mcp) to search icons, export SVGs and get code examples for all eight platforms. Your assistant runs the published package on your computer. You can skip cloning the repository and building from source.
+
+### Connect Codex
+
+With Node.js 24 or newer and npm installed, run this once in your terminal.
 
 ```sh
 codex mcp add modern-icon -- npx -y modern-icon-mcp
 ```
 
-Start a new session and ask Modern Icon to find a bookmark icon for React.
+Run `codex mcp list` and check that `modern-icon` is enabled. Start a new session and try this prompt.
 
-[Connect your assistant](https://icon.whimsaas.online/mcp) · [Server README](packages/mcp/README.md)
+> Use Modern Icon to find a bookmark icon and show me how to use it in React.
+
+### Connect other MCP clients
+
+For a local stdio connection, set the command to `npx` and the arguments to `["-y", "modern-icon-mcp"]`. Restart the client after saving.
+
+[Copy the VS Code or JSON configuration](https://icon.whimsaas.online/mcp#connect) · [Explore the tools](https://icon.whimsaas.online/mcp#tools) · [Server README](packages/mcp/README.md)
 
 ## Release history
 
