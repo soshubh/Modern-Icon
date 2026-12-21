@@ -1,31 +1,28 @@
 # Modern Icon roadmap
 
-Based on the external product review (Dec 2026), checked against what the code already does.
-Goal: become the easiest way to add meaningful micro-interactions to everyday product interfaces, not another huge icon directory.
+[Modern Icon](README.md) · [Release history](https://icon.whimsaas.online/changelog)
 
-## Already done (the site should say so)
+Modern Icon helps teams add motion and feedback to everyday controls. The open items below are proposals.
 
-The review listed these as missing or unverified. They exist today:
+## Available today
 
-| Review concern | Status |
+| Feature | Support |
 | --- | --- |
 | Persistent selected state | `active` prop keeps icons filled (liquid fill) |
 | Vue / other frameworks | React, Vue, Svelte, `<modern-icon>` web component; alpha React Native, SwiftUI, Compose, Flutter |
 | TypeScript, SSR, Next.js | Types shipped; this site runs on Next.js 16 |
 | Reduced motion | Icons stay still and fills switch instantly |
 | Export | Copy SVG / TSX / React / prompt; download SVG / TSX / PNG with color, stroke width and resolution |
-| Licensing | MIT, plus `THIRD-PARTY-MARKS.md` for brand logos |
+| Licensing | [MIT](LICENSE) and [brand notices](THIRD-PARTY-MARKS.md) |
 
-Takeaway: part of the low "feature depth" score is discoverability, not missing features.
-
-## Phase 1: Show what exists (small, high impact)
+## Phase 1 — Make features easier to find
 
 - [ ] Proof strip on the home page: frameworks, TypeScript, reduced motion, MIT, size per icon
 - [ ] Measure real bundle size per icon and for the full package at build time; show it instead of only the Heart figure
 - [ ] Move the icon gallery higher so the first screen demonstrates the product
 - [ ] Larger preview in the icon panel, with export as a clear first-class section
 
-## Phase 2: Motion controls (core differentiator)
+## Phase 2 — Motion controls
 
 - [ ] Speed presets: Fast / Normal / Slow (`speed` prop, one CSS variable scaling every duration)
 - [ ] Motion intensity presets: Subtle / Normal / Expressive (scales movement and rotation)
@@ -34,7 +31,7 @@ Takeaway: part of the low "feature depth" score is discoverability, not missing 
 - [ ] Light / dark background toggle in the icon panel
 - [ ] Exported code includes the chosen speed and intensity
 
-## Phase 3: Feedback states (needs design per icon)
+## Phase 3 — Feedback states
 
 - [x] Shared Loading (spinner), Success (green) and Error (red) for every icon via `status`
 - [x] State picker in the icon panel; copied React code includes the state
@@ -44,13 +41,13 @@ Takeaway: part of the low "feature depth" score is discoverability, not missing 
   - Send: sending, then sent
   - Save: saving, then saved
 
-## Phase 4: Grow the set carefully
+## Phase 4 — Catalog growth
 
-- [ ] Expand from 133 to about 250 icons, prioritized by real UI use: forms and input, files, status and feedback, data and dashboards, finance and payments
+- [ ] Grow the catalog from 203 toward 250 icons, prioritized by real UI use: forms and input, files, status and feedback, data and dashboards, finance and payments
 - [ ] Every new icon: unique click animation, passes the grid, margin and style tests
 - [ ] Collections: save icons locally, plus built-in sets (Navigation, Commerce, Feedback) exportable together
 
-## Phase 5: Ecosystem (only after adoption signals)
+## Phase 5 — Ecosystem and adoption
 
 - [ ] Track npm downloads per package to validate adoption first
 - [ ] Figma plugin: browse, preview motion, hand off code

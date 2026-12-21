@@ -1,6 +1,10 @@
 # Modern Icon
 
-The gallery and eight platforms share the same icon catalog.
+Modern Icon provides animated outline and filled icons for four web and four native platforms.
+
+[Gallery](https://icon.whimsaas.online/) · [Documentation](https://icon.whimsaas.online/documentation) · [Changelog](https://icon.whimsaas.online/changelog) · [Roadmap](ROADMAP.md) · [AI reference](https://icon.whimsaas.online/ai.txt)
+
+## Web packages
 
 Install the package for your framework.
 
@@ -13,7 +17,7 @@ Install the package for your framework.
 
 For offline or local installs, save the matching archive from [Documentation](https://icon.whimsaas.online/documentation#install) in `vendor/` and run `npm install ./vendor/<filename>` with its actual filename.
 
-[Changelog](https://icon.whimsaas.online/changelog) · [Interaction guide](https://icon.whimsaas.online/documentation#states)
+[Interaction guide](https://icon.whimsaas.online/documentation#states)
 
 ## Motion and selection
 
@@ -29,12 +33,16 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 
 | Platform | Installation | Distribution |
 | --- | --- | --- |
-| React Native / Expo | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
-| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.1`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
-| Android Jetpack Compose | `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")` | [Maven Central](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) |
-| Flutter | `flutter pub add modern_icon:0.3.0-alpha.2` | [pub.dev](https://pub.dev/packages/modern_icon) |
+| [React Native / Expo](native/react-native/README.md) | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
+| [SwiftUI](native/swift/README.md) | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.1`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
+| [Android Jetpack Compose](native/compose/README.md) | `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")` | [Maven Central](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) |
+| [Flutter](native/flutter/README.md) | `flutter pub add modern_icon:0.3.0-alpha.2` | [pub.dev](https://pub.dev/packages/modern_icon) |
 
 For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).
+
+## Release history
+
+The [combined changelog](https://icon.whimsaas.online/changelog) groups shared updates under Universal. See the [website changelog](CHANGELOG.md) for gallery changes or the [0.2.1 migration notes](RELEASE_NOTES.md) for older selection and motion behavior.
 
 ## Development
 

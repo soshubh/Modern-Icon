@@ -1,5 +1,7 @@
 # Modern Icon website
 
+[Main README](README.md) · [Combined changelog for all eight platforms](https://icon.whimsaas.online/changelog) · [Roadmap](ROADMAP.md)
+
 ## 2026-12-21
 
 - Grouped shared updates under Universal and added setup tips after copying a native install command.
