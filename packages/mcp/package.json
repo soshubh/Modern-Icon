@@ -1,7 +1,15 @@
 {
   "name": "modern-icon-mcp",
   "version": "0.1.0",
-  "private": true,
+  "files": ["dist/server.mjs"],
+  "publishConfig": { "access": "public" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soshubh/Modern-Icon.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://icon.whimsaas.online/mcp",
+  "keywords": ["mcp", "modern-icon", "animated-icons", "model-context-protocol", "svg"],
   "description": "Local MCP server for Modern Icon discovery, SVG export and integration examples",
   "license": "MIT",
   "type": "module",
@@ -9,9 +17,10 @@
     "node": ">=24"
   },
   "bin": {
-    "modern-icon-mcp": "./dist/server.mjs"
+    "modern-icon-mcp": "dist/server.mjs"
   },
   "scripts": {
+    "prepack": "npm run build",
     "build": "esbuild server.ts --bundle --platform=node --format=esm --target=node24 --external:@modelcontextprotocol/sdk/* --external:zod --outfile=dist/server.mjs",
     "test": "npm run build && node --test server.test.mjs"
   },

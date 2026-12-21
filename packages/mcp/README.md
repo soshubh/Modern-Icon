@@ -2,7 +2,17 @@
 
 A local, read-only Model Context Protocol server. The client starts a Node process over stdio. The server uses the same catalog, MiniSearch index and SVG generator as the gallery. It needs no account, network connection or API key at runtime.
 
-## Setup
+## Connect from npm
+
+Use Node.js 24 or newer. In Codex CLI, run
+
+```sh
+codex mcp add modern-icon -- npx -y modern-icon-mcp
+```
+
+For other stdio clients, use `npx` as the command and `["-y", "modern-icon-mcp"]` as the arguments. Restart the client and ask it to find a bookmark icon for React.
+
+## Build from source
 
 From the repository root with Node.js 24 and npm, run the following commands.
 
@@ -34,4 +44,4 @@ Restart the client and ask it to find a bookmark icon for React. See the [setup 
 
 Supported platforms include `react`, `vue`, `svelte`, `javascript`, `react-native`, `swiftui`, `android-compose` and `flutter`. SVG output is static. Use the platform packages for animation.
 
-Run `npm run test:mcp` from the root to rebuild and check all tools. Restart connected clients after rebuilding. This private workspace is distributed with the repository.
+Run `npm run test:mcp` from the root to rebuild and check all tools. Restart connected clients after rebuilding.
