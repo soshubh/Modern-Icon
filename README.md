@@ -4,6 +4,16 @@ Modern Icon provides animated outline and filled icons for four web and four nat
 
 [Gallery](https://icon.whimsaas.online/) · [Documentation](https://icon.whimsaas.online/documentation) · [Changelog](https://icon.whimsaas.online/changelog) · [AI reference](https://icon.whimsaas.online/ai.txt)
 
+## Icon design guides
+
+[Browse all guides](https://icon.whimsaas.online/guides), learn [how to design a consistent icon set](https://icon.whimsaas.online/iconography) or [create an interactive SVG icon](https://icon.whimsaas.online/create).
+
+## Compare icon libraries
+
+[Compare Modern Icon with 11 alternatives](https://icon.whimsaas.online/compare). Try live examples and compare motion, web and mobile packages, Figma workflows and AI-assisted development.
+
+[Lucide](https://icon.whimsaas.online/compare/modern-icon-vs-lucide) · [Heroicons](https://icon.whimsaas.online/compare/modern-icon-vs-heroicons) · [Phosphor Icons](https://icon.whimsaas.online/compare/modern-icon-vs-phosphor) · [Tabler Icons](https://icon.whimsaas.online/compare/modern-icon-vs-tabler-icons) · [Font Awesome](https://icon.whimsaas.online/compare/modern-icon-vs-font-awesome) · [Material Symbols](https://icon.whimsaas.online/compare/modern-icon-vs-material-symbols) · [Bootstrap Icons](https://icon.whimsaas.online/compare/modern-icon-vs-bootstrap-icons) · [Remix Icon](https://icon.whimsaas.online/compare/modern-icon-vs-remix-icon) · [Feather](https://icon.whimsaas.online/compare/modern-icon-vs-feather) · [Radix Icons](https://icon.whimsaas.online/compare/modern-icon-vs-radix-icons) · [Iconify](https://icon.whimsaas.online/compare/modern-icon-vs-iconify)
+
 ## Web packages
 
 Install the package for your framework.

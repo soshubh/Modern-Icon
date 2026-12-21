@@ -14,11 +14,14 @@
 
 ### 2026-12-21
 
+- Added 11 side-by-side comparisons with live icon examples, official sources and eight rows covering motion, web and mobile packages, Figma, AI tools and library-specific features.
+- Added compact guide cards to the homepage and made secondary links easier to read on guides, icon pages and comparisons.
+- Added comparison pages to the sitemap and llms.txt, with unique page descriptions and links from the homepage, documentation and guides.
 - Added a Figma plugin guide with a walkthrough and instructions for inserting vectors and copying code.
 - Added an MCP setup guide with a copyable prompt, an npm command and setup options for individual assistants.
 - Added typo-tolerant search with keyword and phrase matching.
 - Grouped shared updates under Universal and added setup tips after copying a native install command.
-- Moved Changelog to the end of the navigation, after Create, and removed the back link to installation docs.
+- Grouped Iconography and Create an icon under Design and kept Docs as a separate navigation link.
 - Added the changelog and platform guidance for loading, success and error feedback.
 - Added interaction previews, improved logo navigation and fixed the mobile Copy for AI bar.
 
