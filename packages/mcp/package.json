@@ -1,0 +1,22 @@
+{
+  "name": "modern-icon-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local MCP server for Modern Icon discovery, SVG export and integration examples",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "modern-icon-mcp": "./dist/server.mjs"
+  },
+  "scripts": {
+    "build": "esbuild server.ts --bundle --platform=node --format=esm --target=node24 --external:@modelcontextprotocol/sdk/* --external:zod --outfile=dist/server.mjs",
+    "test": "npm run build && node --test server.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}

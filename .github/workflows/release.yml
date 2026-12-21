@@ -85,6 +85,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --legacy-peer-deps
+      - run: npm run test:mcp
       - run: npm run build
 
   react-native:

@@ -3,6 +3,8 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
+    "build:mcp": "npm run build --workspace modern-icon-mcp",
+    "test:mcp": "npm test --workspace modern-icon-mcp",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -24,6 +26,7 @@
     "build:native": "npm run build:icons && node scripts/build-native.mjs"
   },
   "dependencies": {
+    "minisearch": "^7.2.0",
     "modern-icon-react": "^0.4.0",
     "next": "16.5.3",
     "react": "19.3.1",

@@ -21,6 +21,7 @@ export default function Documentation() {
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
         <a href="#mobile" className="text-sm font-medium text-accent hover:underline">Mobile apps ↓</a>
+        <a href="/mcp" className="text-sm font-medium text-accent hover:underline">MCP server →</a>
         <a href="/changelog" className="text-sm font-medium text-accent hover:underline">Changelog →</a>
       </div>
       <div className="mt-14 grid items-start gap-12 border-t border-line-strong pt-10 md:grid-cols-[13rem_minmax(0,1fr)]">
@@ -49,6 +50,9 @@ export default function Documentation() {
                   </div>
                 ) : <p key={text} className="break-words text-muted">{text}</p>;
               })}
+              {id === "mcp" && (
+                <a href="/mcp" className="text-sm font-medium text-accent hover:underline">Connect your assistant →</a>
+              )}
               {id === "install" && (
                 <div className="divide-y divide-line-strong rounded-xl border border-line-strong bg-surface">
                   {packages.map(({ label, name, npmUrl, install }) => (

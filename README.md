@@ -40,6 +40,12 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 
 For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).
 
+## Modern Icon MCP
+
+Give an AI assistant local access to the icon catalog, SVG generator and examples for all eight platforms. With Node.js 24, run `npm ci --legacy-peer-deps` and `npm run build:mcp` from this repository. Run `npm run test:mcp` to verify the connection.
+
+[Connect your assistant](https://icon.whimsaas.online/mcp) · [Server README](packages/mcp/README.md)
+
 ## Release history
 
 The [GitHub changelog](CHANGELOG.md) and [website changelog](https://icon.whimsaas.online/changelog) share the same history. Updates common to all eight platforms appear once under Universal. See the [0.2.1 migration notes](RELEASE_NOTES.md) for older selection and motion behavior.

@@ -54,6 +54,14 @@ For offline or local installs only, save the matching archive in vendor/. Run np
 - [modern-icon-vue](https://icon.whimsaas.online/modern-icon-vue-0.4.0.tgz)
 - [modern-icon-svelte](https://icon.whimsaas.online/modern-icon-svelte-0.4.0.tgz)
 
+## MCP server
+
+Connect a local AI assistant to the Modern Icon catalog with Model Context Protocol. Run npm run build:mcp from the Modern Icon repository root after installing dependencies. Configure your client to launch node with the absolute path to packages/mcp/dist/server.mjs over stdio.
+
+Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.
+
+Setup instructions: https://icon.whimsaas.online/mcp
+
 ## Mobile apps (alpha)
 
 React Native and Expo use the npm alpha, SwiftUI uses the GitHub version tag through Swift Package Manager, and Flutter uses the pub.dev alpha. Android Compose uses Maven Central.
@@ -653,6 +661,6 @@ Code and original artwork are MIT licensed. Brand marks belong to their respecti
 
 Latest source changes (check registry availability):
 Universal React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.3.0-alpha.4 · SwiftUI, Android Compose 0.3.0-alpha.1 — Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
-Website 2026-12-21 — Grouped shared updates under Universal and added setup tips after copying a native install command. Moved Changelog to the end of the navigation, after Create, and removed the back link to installation docs. Added the changelog and platform guidance for loading, success and error feedback. Added interaction previews, improved logo navigation and fixed the mobile Copy for AI bar.
+Website 2026-12-21 — Added a local MCP server and setup guide for icon search, SVG export and integration examples across eight platforms. Added typo-tolerant search with keyword and phrase matching. Grouped shared updates under Universal and added setup tips after copying a native install command. Moved Changelog to the end of the navigation, after Create, and removed the back link to installation docs. Added the changelog and platform guidance for loading, success and error feedback. Added interaction previews, improved logo navigation and fixed the mobile Copy for AI bar.
 Platform changelog: https://icon.whimsaas.online/changelog
 <!-- END:modern-icon-reference -->

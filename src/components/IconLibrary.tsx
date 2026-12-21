@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { searchIcons } from "@/lib/icon-search";
+import { useMemo, useRef, useState } from "react";
 import { DEFAULT_STROKE, ICONS, type IconDef, type IconState, type Variant } from "@/lib/icons";
 import { AnimatedIcon } from "./AnimatedIcon";
 import { useIconState } from "./useIconState";
@@ -37,11 +38,7 @@ export function IconLibrary() {
   const tick = useLoop(visible && preview === "click", REPLAY_MS);
   const replayKey = preview === "click" ? String(tick) : "live";
   const forced = preview === "live" ? undefined : preview;
-  const q = query.trim().toLowerCase();
-  const results = q
-    ? ICONS.filter(icon => icon.slug.includes(q) || icon.tags.some(tag => tag.includes(q)))
-        .sort((a, b) => Number(b.slug === q) - Number(a.slug === q))
-    : ICONS;
+  const results = useMemo(() => searchIcons(query), [query]);
 
   const selectedIcon = results.find(icon => icon.slug === selected) ?? results[0];
   const stagger = Math.min(45, STAGGER_WINDOW_MS / Math.max(1, results.length - 1));

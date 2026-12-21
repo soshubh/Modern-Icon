@@ -50,6 +50,19 @@ try {
     !document.querySelector('#library button[title]:not([data-completed])'),
     null, { timeout: 5000 });
   await page.getByRole("button", { name: "Live", exact: true }).click();
+  const totalIcons = await catalog.count();
+  for (const [query, expected] of [
+    ["haert", "Heart"], ["bookmrk", "Bookmark"], ["LOVE", "Heart"],
+    ["save for later", "Bookmark"], ["go back", "ArrowLeft"],
+    ["credit-card", "CreditCard"], ["credti card", "CreditCard"],
+  ]) {
+    await search.fill(query);
+    assert.equal(await catalog.first().innerText(), expected, query);
+  }
+  await search.fill("payment");
+  assert.deepEqual(await catalog.allTextContents(), ["Wallet", "CreditCard"]);
+  await page.getByRole("button", { name: "Clear search" }).click();
+  assert.equal(await catalog.count(), totalIcons);
   await search.fill("social");
   assert.deepEqual(await catalog.allTextContents(), [
     "Instagram", "YouTube", "WhatsApp", "Facebook", "LinkedIn",
