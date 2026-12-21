@@ -4,13 +4,17 @@ A local, read-only Model Context Protocol server. The client starts a Node proce
 
 ## Connect from npm
 
-Use Node.js 24 or newer. In Codex CLI, run
+Use an AI assistant that supports local MCP servers over stdio. With Node.js 24 or newer and npm installed, open the assistant’s MCP settings and add a server named `modern-icon`. Use this launch command.
 
 ```sh
-codex mcp add modern-icon -- npx -y modern-icon-mcp
+npx -y modern-icon-mcp
 ```
 
-For other stdio clients, use `npx` as the command and `["-y", "modern-icon-mcp"]` as the arguments. Restart the client and ask it to find a bookmark icon for React.
+If the settings use separate fields, enter `npx` as the command and add `-y` and `modern-icon-mcp` as two arguments in that order. For JSON settings, see the [configuration examples](https://icon.whimsaas.online/mcp#connect).
+
+Save and reconnect. Check that `search_icons` appears in the tool list, then try this prompt.
+
+> Use Modern Icon to find an icon for saving an article and show me how to use it in React.
 
 ## Build from source
 
@@ -22,13 +26,7 @@ npm run build:mcp
 node -p "require('node:path').resolve('packages/mcp/dist/server.mjs')"
 ```
 
-Set the client command to `node` and pass the printed absolute path as the only argument. For Codex CLI on macOS or Linux, run this from the same directory.
-
-```sh
-codex mcp add modern-icon -- node "$PWD/packages/mcp/dist/server.mjs"
-```
-
-Restart the client and ask it to find a bookmark icon for React. See the [setup guide](https://icon.whimsaas.online/mcp) for JSON configuration.
+Set the client command to `node` and pass the printed absolute path as the only argument. Restart the client after rebuilding.
 
 ## Interactive code for the whole catalog
 

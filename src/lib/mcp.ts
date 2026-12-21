@@ -1,5 +1,5 @@
 export const mcpLaunch = { command: "npx", args: ["-y", "modern-icon-mcp"] };
-export const codexSetup = ["codex mcp add modern-icon --", mcpLaunch.command, ...mcpLaunch.args].join(" ");
+export const mcpCommand = [mcpLaunch.command, ...mcpLaunch.args].join(" ");
 
 export const mcpTools = {
   search_icons: "Find icons by name, keyword or phrase, with typo tolerance.",

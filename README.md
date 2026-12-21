@@ -44,25 +44,23 @@ For Expo, first run `npx expo install react-native-svg`. Bare React Native apps 
 
 Use [Modern Icon MCP](https://www.npmjs.com/package/modern-icon-mcp) to search icons, export SVGs and get code examples for all eight platforms. Your assistant runs the published package on your computer. You can skip cloning the repository and building from source.
 
-### Connect Codex
+### Connect your AI assistant
 
-With Node.js 24 or newer and npm installed, run this once in your terminal.
+Use an AI assistant that supports local MCP servers over stdio. With Node.js 24 or newer and npm installed, open the assistant’s MCP settings and add a server named `modern-icon`. Use this launch command.
 
 ```sh
-codex mcp add modern-icon -- npx -y modern-icon-mcp
+npx -y modern-icon-mcp
 ```
 
-Run `codex mcp list` and check that `modern-icon` is enabled. Start a new session and try this prompt.
+If the settings use separate fields, enter `npx` as the command and add `-y` and `modern-icon-mcp` as two arguments in that order. For JSON settings, see the [configuration examples](https://icon.whimsaas.online/mcp#connect).
+
+Save and reconnect. Check that `search_icons` appears in the tool list, then try this prompt.
 
 > Use Modern Icon to make a Bookmark toggle in React. Keep the original animations and show when the bookmark is selected.
 
 MCP 0.2.0+ generates interactive code for every icon on all eight platforms. Use `get_interactive_code` for any name or slug, or `get_catalog_code` for the full catalog. Pass `nextOffset` as `offset` until it returns `null`. On earlier versions, ask for `get_code` and the states guide. Use `get_svg` for static artwork.
 
-### Connect other MCP clients
-
-For a local stdio connection, set the command to `npx` and the arguments to `["-y", "modern-icon-mcp"]`. Restart the client after saving.
-
-[Copy the VS Code or JSON configuration](https://icon.whimsaas.online/mcp#connect) · [Explore the tools](https://icon.whimsaas.online/mcp#tools) · [Server README](packages/mcp/README.md)
+[Explore the tools](https://icon.whimsaas.online/mcp#tools) · [Server README](packages/mcp/README.md)
 
 ## Release history
 

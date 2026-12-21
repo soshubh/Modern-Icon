@@ -56,11 +56,11 @@ For offline or local installs only, save the matching archive in vendor/. Run np
 
 ## MCP server
 
-Use Node.js 24 or newer and npm. To connect Modern Icon through Model Context Protocol (MCP), run this command once in your terminal and start a new Codex session.
+Modern Icon works with AI assistants that support local MCP servers over stdio. With Node.js 24 or newer and npm installed, add a server named modern-icon in the assistant’s MCP settings. Use this launch command.
 
-codex mcp add modern-icon -- npx -y modern-icon-mcp
+npx -y modern-icon-mcp
 
-For other stdio clients, set the command to npx and the arguments to ["-y","modern-icon-mcp"]. The client runs the published package locally. No repository clone, build or Modern Icon API key is required.
+For separate fields, enter npx as the command and ["-y","modern-icon-mcp"] as the arguments. Save and reconnect, then check that search_icons is available. Running the command in a terminal alone starts the server and waits for input without registering it with an assistant.
 
 Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.
 

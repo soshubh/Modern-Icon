@@ -1,4 +1,4 @@
-import { codexSetup, mcpLaunch } from "./mcp";
+import { mcpCommand, mcpLaunch } from "./mcp";
 import { composeInstall, composeUrl, flutterInstall, mobileGuides, swiftPackage, swiftRelease, swiftVersion } from "./mobile-guides";
 import { nativeFeedback } from "./native-feedback";
 import sizes from "../../bundle-sizes.json";
@@ -114,8 +114,8 @@ export function guide(origin = ""): Array<{ id: string; title: string; paragraph
       id: "mcp",
       title: "MCP server",
       paragraphs: [
-        `Use Node.js 24 or newer and npm. To connect Modern Icon through Model Context Protocol (MCP), run this command once in your terminal and start a new Codex session.\n\n${codexSetup}`,
-        `For other stdio clients, set the command to ${mcpLaunch.command} and the arguments to ${JSON.stringify(mcpLaunch.args)}. The client runs the published package locally. No repository clone, build or Modern Icon API key is required.`,
+        `Modern Icon works with AI assistants that support local MCP servers over stdio. With Node.js 24 or newer and npm installed, add a server named modern-icon in the assistant’s MCP settings. Use this launch command.\n\n${mcpCommand}`,
+        `For separate fields, enter ${mcpLaunch.command} as the command and ${JSON.stringify(mcpLaunch.args)} as the arguments. Save and reconnect, then check that search_icons is available. Running the command in a terminal alone starts the server and waits for input without registering it with an assistant.`,
         "Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.",
         "MCP 0.2.0+ supports every icon on all eight platforms. Use get_interactive_code with any icon name or slug and a platform. For the full catalog call get_catalog_code with the platform, passing nextOffset as offset until it returns null. Keep the package motion and bind active to the selection or current route. Use get_animation for web keyframes and get_animated_svg for a script-free outline preview. On older servers, use get_code and get_documentation with topic states.",
         ...(origin ? [`Setup instructions: ${origin}/mcp`] : []),
