@@ -1,5 +1,11 @@
 # modern-icon-mcp
 
+## 0.2.0
+
+### Minor Changes
+
+- 3e7bfcf: Generate interactive code for any icon or the full catalog in pages across all eight platforms. Include original web motion data and script-free SVG previews. Keep static SVG exports unchanged.
+
 ## 0.1.0
 
 - Introduced a local MCP server for icon search, SVG export and integration examples across eight platforms.

@@ -55,3 +55,10 @@ Supported platforms include `react`, `vue`, `svelte`, `javascript`, `react-nativ
 `get_animation` returns the original web motion and keyframes. `get_animated_svg` plays an outline preview on load and supports hover and press when inlined. It respects reduced motion. Use the package for persistent selection and liquid fills. `get_svg` remains static.
 
 Run `npm run test:mcp` from the root to rebuild and check all tools. Restart connected clients after rebuilding.
+
+<!-- latest-release -->
+## Changes in 0.2.0
+
+### Minor Changes
+
+- 3e7bfcf: Generate interactive code for any icon or the full catalog in pages across all eight platforms. Include original web motion data and script-free SVG previews. Keep static SVG exports unchanged.
