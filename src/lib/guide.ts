@@ -1,3 +1,4 @@
+import { codexSetup, mcpLaunch } from "./mcp";
 import { composeInstall, composeUrl, flutterInstall, mobileGuides, swiftPackage, swiftRelease, swiftVersion } from "./mobile-guides";
 import { nativeFeedback } from "./native-feedback";
 import sizes from "../../bundle-sizes.json";
@@ -113,7 +114,8 @@ export function guide(origin = ""): Array<{ id: string; title: string; paragraph
       id: "mcp",
       title: "MCP server",
       paragraphs: [
-        "Connect a local AI assistant to the Modern Icon catalog with Model Context Protocol. Run npm run build:mcp from the Modern Icon repository root after installing dependencies. Configure your client to launch node with the absolute path to packages/mcp/dist/server.mjs over stdio.",
+        `Use Node.js 24 or newer and npm. To connect Modern Icon through Model Context Protocol (MCP), run this command once in your terminal and start a new Codex session.\n\n${codexSetup}`,
+        `For other stdio clients, set the command to ${mcpLaunch.command} and the arguments to ${JSON.stringify(mcpLaunch.args)}. The client runs the published package locally. No repository clone, build or Modern Icon API key is required.`,
         "Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.",
         ...(origin ? [`Setup instructions: ${origin}/mcp`] : []),
       ],
