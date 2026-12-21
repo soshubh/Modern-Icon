@@ -31,10 +31,6 @@ export function verifyCatalogs() {
   console.log("Verified all four native catalogs and React Native exports:", slugs.length);
 }
 
-export function websiteDate(now = new Date()) {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(now);
-}
-
 export function prepareCatalog() {
   verifyCatalogs();
   if (!added.length) return;
@@ -43,11 +39,6 @@ export function prepareCatalog() {
   writeFileSync(".changeset/generated-catalog.md", ["---", ...targets, "---", "", note, ""].join("\n"), { flag: "wx" });
   writeFileSync(".native-releases/generated-catalog.json", JSON.stringify(Object.fromEntries(native.map(id => [id, note]))), { flag: "wx" });
   writeFileSync("released-icons.json", JSON.stringify(slugs, null, 2) + "\n");
-  const path = "CHANGELOG.md";
-  const date = websiteDate();
-  const log = read(path);
-  const header = "## " + date;
-  const entry = header + "\n\n- " + note;
-  writeFileSync(path, log.includes(header) ? log.replace(header, entry) : log.replace(/^## /m, entry + "\n\n## "));
+  // The shared package note appears once under Universal in both changelogs.
 }
 if (import.meta.main) verifyCatalogs();

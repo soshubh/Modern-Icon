@@ -53,7 +53,7 @@ export function changelog(): ChangelogSection[] {
 
   return [
     ...(universal.length ? [{ id: "universal", title: "Universal", entries: universal }] : []),
-    { id: "website", title: "Website", entries: history(".") },
+    { id: "website", title: "Website", entries: history("src") },
     ...platforms,
   ];
 }

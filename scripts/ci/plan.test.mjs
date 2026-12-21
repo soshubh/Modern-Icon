@@ -22,7 +22,7 @@ test("mixed changes include every affected platform", () => {
 });
 
 import { native } from "./packages.mjs";
-import { additions, websiteDate } from "./catalog.mjs";
+import { additions } from "./catalog.mjs";
 
 test("only new slugs trigger an icon release", () => {
   assert.deepEqual(additions(["bell"], ["bell", "star"]), ["star"]);
@@ -31,7 +31,6 @@ test("only new slugs trigger an icon release", () => {
   assert.throws(() => additions([], ["star", "star"]), /Duplicate/);
 });
 
-test("website releases use the India calendar date across UTC midnight", () => {
-  assert.equal(websiteDate(new Date("2026-12-20T18:29:59Z")), "2026-12-20");
-  assert.equal(websiteDate(new Date("2026-12-20T18:30:00Z")), "2026-12-21");
+test("website release notes only trigger site checks", () => {
+  assert.deepEqual(enabled(["src/CHANGELOG.md"]), ["site"]);
 });

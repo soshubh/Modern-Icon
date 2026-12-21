@@ -14,7 +14,7 @@ Modern Icon is an animated icon library and a Next.js documentation and preview 
 
 ## Working on this repository
 
-Use Node 24 and install dependencies with npm ci --legacy-peer-deps. Run npm run dev for the site. Read AGENTS.md and the installed Next.js guides before changing Next.js code.
+Use Node 24 and install dependencies with npm ci --legacy-peer-deps. Run npm run dev for the site. Read the installed Next.js guides before changing Next.js code. Run npm run assets to refresh the generated reference in AGENTS.md.
 
 To add an icon, define a unique PascalCase name and lowercase slug in src/lib/icons.ts. Follow neighboring geometry, tags, fill and motion conventions. Update generated outputs with npm run assets. Use npm run build:native when changing native renderer data. Native regeneration requires Chrome and the project dependencies.
 

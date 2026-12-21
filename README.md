@@ -2,7 +2,7 @@
 
 Modern Icon provides animated outline and filled icons for four web and four native platforms.
 
-[Gallery](https://icon.whimsaas.online/) · [Documentation](https://icon.whimsaas.online/documentation) · [Changelog](https://icon.whimsaas.online/changelog) · [Roadmap](ROADMAP.md) · [AI reference](https://icon.whimsaas.online/ai.txt)
+[Gallery](https://icon.whimsaas.online/) · [Documentation](https://icon.whimsaas.online/documentation) · [Changelog](https://icon.whimsaas.online/changelog) · [AI reference](https://icon.whimsaas.online/ai.txt)
 
 ## Web packages
 
@@ -42,7 +42,9 @@ For Expo, first run `npx expo install react-native-svg`. Bare React Native apps 
 
 ## Release history
 
-The [combined changelog](https://icon.whimsaas.online/changelog) groups shared updates under Universal. See the [website changelog](CHANGELOG.md) for gallery changes or the [0.2.1 migration notes](RELEASE_NOTES.md) for older selection and motion behavior.
+The [GitHub changelog](CHANGELOG.md) and [website changelog](https://icon.whimsaas.online/changelog) share the same history. Updates common to all eight platforms appear once under Universal. See the [0.2.1 migration notes](RELEASE_NOTES.md) for older selection and motion behavior.
+
+Add website updates to [src/CHANGELOG.md](src/CHANGELOG.md) under a dated heading. Use the package release workflow below for package changes. Run `npm run assets` to regenerate the root changelog and AI reference, then commit the generated changes alongside the source notes.
 
 ## Development
 

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
-    "/ai.txt": ["CHANGELOG.md", "library/CHANGELOG.md", "packages/*/CHANGELOG.md", "native/*/CHANGELOG.md"],
+    "/ai.txt": ["AGENTS.md", "src/CHANGELOG.md", "library/CHANGELOG.md", "packages/*/CHANGELOG.md", "native/*/CHANGELOG.md"],
   },
   cacheComponents: true,
   partialPrefetching: true,
