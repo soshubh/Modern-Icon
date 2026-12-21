@@ -26,6 +26,23 @@ function App() {
   const [color, paint] = useState("#17171a");
   const [mode, setMode] = useState<typeof modes[number]>("Live");
   const [run, replay] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  function selectIcon(item: typeof icon) {
+    choose(item);
+    replay(value => value + 1);
+    setPlaying(mode === "Live");
+  }
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => setPlaying(false), icon.clickMs ?? 900);
+    return () => window.clearTimeout(timer);
+  }, [playing, icon, run]);
+
+  const previewState: IconState | undefined = mode === "Live"
+    ? playing ? "click" : undefined
+    : mode.toLowerCase() as IconState;
   const [format, setFormat] = useState("SVG");
   const [status, notify] = useState("");
   const [manual, showManual] = useState("");
@@ -104,8 +121,8 @@ function App() {
         const Glyph = glyphs.get(item.slug)!;
         return <button key={item.slug} title={item.name} aria-pressed={item === icon}
           draggable onDragStart={e => { e.dataTransfer.setData("text/plain", item.name); e.dataTransfer.effectAllowed = "copy"; }}
-          onDragEnd={e => drag(e, item)} onClick={() => choose(item)}>
-          <Glyph size={25} variant={variant} strokeWidth={strokeWidth} />
+          onDragEnd={e => drag(e, item)} onClick={() => selectIcon(item)}>
+          <Glyph key={item === icon ? run : 0} state={item === icon ? previewState : undefined} size={25} variant={variant} strokeWidth={strokeWidth} />
           <span>{item.name}</span>
         </button>;
       })}
@@ -122,10 +139,10 @@ function App() {
       </div>
       <div className="row">
         <div className="preview" style={{backgroundColor: parseInt(color.slice(3,5),16) > 155 ? "#19191b" : "#f4f4f6"}}>
-          <Preview key={run} {...options} size={40} state={mode === "Live" ? undefined : mode.toLowerCase() as IconState} />
+          <Preview key={run} {...options} size={40} state={previewState} />
         </div>
         <div className="segment">{modes.map(v =>
-          <button key={v} aria-pressed={mode === v} onClick={() => { setMode(v); replay(run+1); }}>{v}</button>)}</div>
+          <button key={v} aria-pressed={mode === v} onClick={() => { setPlaying(false); setMode(v); replay(value => value + 1); }}>{v}</button>)}</div>
       </div>
       <div className="row controls">
         <label>Size<select value={size} onChange={e => resize(+e.target.value)}>{[12,16,20,24,28,32,40,48,64,96,128,256].map(v => <option key={v} value={v}>{v} px</option>)}</select></label>
