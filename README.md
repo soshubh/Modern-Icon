@@ -40,6 +40,12 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 
 For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).
 
+## Modern Icon for Figma
+
+Preview motion, insert editable vectors and copy SVG or animated toggle examples in Design, FigJam, Slides and Buzz. The plugin is in review and the Community listing may be unavailable until approval.
+
+[Plugin guide](https://icon.whimsaas.online/figma) · [Figma Community](https://www.figma.com/community/plugin/1716764884378080338) · [Build locally](Modern%20Icon/README.md)
+
 ## Modern Icon MCP
 
 Use [Modern Icon MCP](https://www.npmjs.com/package/modern-icon-mcp) to search icons, export SVGs and get code examples for all eight platforms. Your assistant runs the published package on your computer. You can skip cloning the repository and building from source.

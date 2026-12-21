@@ -2,7 +2,8 @@
 
 ## 2026-12-21
 
-- Added a local MCP server and setup guide for icon search, SVG export and integration examples across eight platforms.
+- Added a Figma plugin guide with a walkthrough and instructions for inserting vectors and copying code.
+- Added an MCP setup guide with a copyable prompt, an npm command and setup options for individual assistants.
 - Added typo-tolerant search with keyword and phrase matching.
 - Grouped shared updates under Universal and added setup tips after copying a native install command.
 - Moved Changelog to the end of the navigation, after Create, and removed the back link to installation docs.

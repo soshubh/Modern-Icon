@@ -1,0 +1,11 @@
+Modern Icon
+
+Preview icon animations, customize editable vectors, and copy SVG or interactive code.
+
+Find an icon by name or keyword, then see how it responds to a hover, press, or click. Switch between outline and filled styles and adjust the size, stroke, and color to match your design.
+
+Select Insert icon to place a static, editable vector on the canvas. For a developer handoff, copy the SVG or choose a platform to copy an animated toggle example. The animation plays in the plugin preview and in the example code.
+
+Star icons to save them in Favorites, or open Recent to reuse icons you’ve inserted. Both lists stay on your device. No sign-in or API key is required.
+
+Use Modern Icon in Figma Design, FigJam, Slides, and Buzz. In Slides, focus a slide first. In Buzz, select a frame first.

@@ -13,7 +13,7 @@ export function select(paths, all = false) {
   const mobile = shared || has(/^scripts\/build-native\.mjs$/);
   const code = paths.filter(path => !/\.md$/i.test(path));
   const checks = {
-    packages: shared || code.some(path => /^(library\/|packages\/|package(-lock)?\.json$|bundle-sizes\.json|scripts\/(build-icons|build-adapters|assets|test-icons|test-packages|bundle-size)\.mjs|src\/components\/(AnimatedIcon|createIcon|useIconState)\.|src\/lib\/(export|interaction|web|web-runtime|motion)\.)/.test(path)) || has(/^\.changeset\//),
+    packages: shared || code.some(path => /^(library\/|packages\/|package(-lock)?\.json$|bundle-sizes\.json|scripts\/(build-icons|build-adapters|assets|test-icons|test-packages|bundle-size)\.mjs|src\/components\/(AnimatedIcon|createIcon|useIconState)\.|src\/lib\/(export|svg|interaction|web|web-runtime|motion)\.)/.test(path)) || has(/^\.changeset\//),
     site: ci || has(/^(src\/|public\/|next\.config\.|tsconfig\.json|package(-lock)?\.json|.*CHANGELOG\.md$|native\/.*\/README\.md|library\/|packages\/|scripts\/assets\.mjs)/),
     prepare: has(/^(\.changeset\/[^/]+\.md|\.native-releases\/[^/]+\.json)$/),
   };

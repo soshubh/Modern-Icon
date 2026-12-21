@@ -18,6 +18,7 @@ type ChangelogSection = {
   title: string;
   entries: ReturnType<typeof history>;
   url?: string;
+  linkLabel?: string;
 };
 
 export function changelog(): ChangelogSection[] {
@@ -54,6 +55,8 @@ export function changelog(): ChangelogSection[] {
   return [
     ...(universal.length ? [{ id: "universal", title: "Universal", entries: universal }] : []),
     { id: "website", title: "Website", entries: history("src") },
+    { id: "mcp", title: "MCP", entries: history("packages/mcp"), url: "https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions" },
+    { id: "figma", title: "Figma", entries: history("Modern Icon"), url: "/figma", linkLabel: "View Figma plugin" },
     ...platforms,
   ];
 }

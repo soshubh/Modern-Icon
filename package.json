@@ -3,6 +3,8 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
+    "build:figma": "npm --prefix \"Modern Icon\" run build",
+    "watch:figma": "npm --prefix \"Modern Icon\" run watch",
     "build:mcp": "npm run build --workspace modern-icon-mcp",
     "test:mcp": "npm test --workspace modern-icon-mcp",
     "dev": "next dev",

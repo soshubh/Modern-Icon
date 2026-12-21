@@ -1,0 +1,23 @@
+{
+  "name": "Modern-Icon",
+  "version": "1.0.0",
+  "description": "Modern Icon for Figma Design, FigJam, Slides and Buzz",
+  "main": "code.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "watch": "node build.mjs --watch"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@figma/eslint-plugin-figma-plugins": "*",
+    "@figma/plugin-typings": "*",
+    "eslint": "^9.39.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.1"
+  },
+  "private": true
+}
