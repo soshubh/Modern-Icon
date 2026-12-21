@@ -32,6 +32,10 @@
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions)
 
+### 0.2.1
+
+- Add a copyable setup prompt, client-specific connection instructions and a ChatGPT web reference prompt to the MCP documentation.
+
 ### 0.2.0
 
 - Generate interactive code for any icon or the full catalog in pages across all eight platforms. Include original web motion data and script-free SVG previews. Keep static SVG exports unchanged.
