@@ -5,7 +5,7 @@ export const siteOrigin = (local: string) => (process.env.NODE_ENV === "producti
 export const SITE_NAME = "Modern Icon";
 export const SITE_TAGLINE = "Icons that react";
 export const SITE_DESCRIPTION =
-  "An icon library with outline and filled variants, built-in hover, press and click animations, and an active state that fills selected icons. Download as SVG or PNG.";
+  "Explore free interactive icons with hover, press and click animations. Download SVG or PNG, copy React code, or use Modern Icon with Figma and MCP.";
 const SHARE_IMAGE = { width: 1200, height: 630, alt: `${SITE_NAME}: ${SITE_TAGLINE}`, type: "image/png" };
 
 export function pageMetadata({ title, description = SITE_DESCRIPTION, path }: { title: string; description?: string; path: string }): Metadata {

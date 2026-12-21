@@ -8,7 +8,8 @@ export function Introduction() {
   return (
     <div className="mt-5 max-w-2xl font-sans text-lg font-light leading-relaxed text-foreground/75">
       <p>
-        It’s a system of visual symbols and the design rules that make them look like they belong together.
+        In UI design, iconography is the system of symbols an interface uses to communicate actions, objects and states.
+        A bookmark represents saving a page. Filling it in tells you the page is saved.
       </p>
       <div id="iconography-introduction" hidden={!expanded} className="mt-4 space-y-4">
         <p>

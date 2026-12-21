@@ -7,7 +7,7 @@ import { mcpPlatforms, mcpTools } from "@/lib/mcp";
 import { pageMetadata } from "@/lib/site";
 
 const description = `Give your AI assistant access to all ${ICONS.length} Modern Icon designs. Search by intent, export SVGs and get interactive code for any icon across eight platforms.`;
-export const metadata = pageMetadata({ title: "MCP server · Modern Icon", description, path: "/mcp" });
+export const metadata = pageMetadata({ title: "Icon MCP Server for AI Assistants | Modern Icon", description, path: "/mcp" });
 
 const sections = [
   { id: "setup", title: "MCP setup" },

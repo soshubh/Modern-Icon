@@ -2,7 +2,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SITE_NAME, SITE_TAGLINE, SITE_URL, pageMetadata } from "@/lib/site";
+import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: `${SITE_NAME} · ${SITE_TAGLINE}`, path: "/" }),
+  ...pageMetadata({ title: `${SITE_NAME} – Free Interactive Icons & Animated SVGs`, path: "/" }),
   metadataBase: new URL(SITE_URL),
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   applicationName: SITE_NAME,
   keywords: ["icons", "animated icons", "SVG icons", "React icons", "Vue icons", "Svelte icons", "icon library", "web components"],
   authors: [{ name: "Shubh Singh", url: "https://github.com/soshubh" }],

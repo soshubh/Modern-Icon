@@ -1,17 +1,18 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { SectionNavigation } from "@/components/SectionNavigation";
-import { DEFAULT_STROKE, ICONS } from "@/lib/icons";
+import { DEFAULT_STROKE } from "@/lib/icons";
 import { pageMetadata } from "@/lib/site";
 import { IconDemo } from "./IconDemo";
 
 export const metadata = pageMetadata({
-  title: "Create an icon · Modern Icon",
+  title: "How to Create an Interactive SVG Icon | Modern Icon",
   description: "How to draw, fill and animate a new Modern Icon: the grid, shape roles, the modern look and motion that is unique to each symbol.",
   path: "/create",
 });
 
 const sections = [
+  { id: "interactive-icons", title: "What is an interactive icon?" },
   { id: "overview", title: "How an icon is made" },
   { id: "grid", title: "Grid and safe area" },
   { id: "modern", title: "Make it look modern" },
@@ -74,10 +75,10 @@ const C = ({ children }: { children: ReactNode }) => <code className="rounded bg
 export default function CreatePage() {
   return (
     <main className="pb-24 pt-16 md:pt-24">
-      <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">Create an icon</h1>
+      <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">How to create an interactive SVG icon</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-        Everything we know about drawing a Modern Icon: how to make it look like it belongs with the other {ICONS.length},
-        how to give it a fill that works, and how to animate it so the motion could only belong to that one symbol.
+        Draw a recognizable shape on a 24 × 24 grid, separate the parts that move and define how they respond to input.
+        Follow the Cart example from SVG paths to a working animation.
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
         <a href="#workflow" className="text-sm font-medium text-accent hover:underline">Jump to the steps ↓</a>
@@ -87,11 +88,17 @@ export default function CreatePage() {
       <div className="mt-14 grid items-start gap-12 border-t border-line-strong pt-10 md:grid-cols-[13rem_minmax(0,1fr)]">
         <SectionNavigation sections={sections} />
         <article className="min-w-0 space-y-14 leading-7">
-          <p className="border-l-2 border-accent pl-5">
-            A Modern Icon is not a drawing. It is a small piece of data: a few named parts, each with a few shapes, plus
-            the keyframes that move those parts. The same data renders the outline, the filled version, the liquid active
-            state, every framework package and the native exports. Draw it once, carefully, and it works everywhere.
-          </p>
+          <Section id="interactive-icons" title="What is an interactive icon?">
+            <P>
+              An interactive icon changes in response to a user action. A looping animation can play on its own.
+              An interactive bookmark responds when someone saves a page and stays filled until they remove it.
+            </P>
+            <P>
+              Use motion for brief feedback and a lasting change in shape or fill for the selected state.
+              Try the <Link href="/icons/bookmark" className="text-accent hover:underline">Bookmark preview</Link>,
+              then choose Active to see how the saved state looks without motion.
+            </P>
+          </Section>
 
           <Section id="overview" title="How an icon is made">
             <P>

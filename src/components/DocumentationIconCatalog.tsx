@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 type Entry = { name: string; slug: string; tags: readonly string[] };
@@ -37,7 +38,7 @@ export function DocumentationIconCatalog({ icons }: { icons: readonly Entry[] })
             <tbody>
               {results.map(({ name, slug }) => (
                 <tr key={slug} className="border-t border-line">
-                  <td className="px-4 py-2 font-mono">{name}</td>
+                  <td className="px-4 py-2 font-mono"><Link prefetch={false} href={`/icons/${slug}`} className="text-accent hover:underline">{name}</Link></td>
                   <td className="px-4 py-2 font-mono text-muted">{slug}</td>
                 </tr>
               ))}

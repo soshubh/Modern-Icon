@@ -1,3 +1,4 @@
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { CopyAiText } from "@/components/CopyAiText";
 import { HeroInstall } from "@/components/HeroInstall";
@@ -8,6 +9,9 @@ import { ICONS } from "@/lib/icons";
 export default function Home() {
   return (
     <main id="library" className="scroll-mt-24 pb-24 pt-8 sm:pt-16 md:pt-24 [--section-space:--spacing(12)] md:[--section-space:--spacing(16)]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL,
+      }).replaceAll("<", "\\u003c") }} />
       <div className="flex flex-wrap items-center justify-between gap-6">
         <div className="min-w-0 max-w-md">
           <h1 className="text-4xl font-medium tracking-tight md:text-6xl">Icons that react.</h1>
@@ -16,8 +20,7 @@ export default function Home() {
               Built-in motion for every interaction. Full control over every state.
             </p>
             <p>
-              Use {ICONS.length} animated icons across eight web and native platforms.
-              A bookmark can animate on click and stay filled while the page is saved.
+              Explore {ICONS.length} free interactive icons. Download SVG or PNG, or use animated icons across eight web and native platforms.
             </p>
           </div>
         </div>
@@ -27,6 +30,15 @@ export default function Home() {
         />
       </div>
       <IconLibrary />
+      <section className="mt-[var(--section-space)] border-t border-line pt-6">
+        <h2 className="text-xl font-semibold tracking-tight">Icon design guides</h2>
+        <div className="mt-4 flex flex-wrap gap-5 text-sm font-medium text-accent">
+          <Link className="hover:underline" href="/guides">All icon guides ↗</Link>
+          <Link className="hover:underline" href="/iconography">What is iconography? ↗</Link>
+          <Link className="hover:underline" href="/iconography#construction-guides">How to design an icon set ↗</Link>
+          <Link className="hover:underline" href="/create">How to create interactive SVG icons ↗</Link>
+        </div>
+      </section>
       <footer className="mt-[var(--section-space)] border-t border-line pt-6 text-center text-sm text-muted">
         Released under the <Link href="/documentation#install" className="text-accent hover:underline">MIT license</Link>.
       </footer>

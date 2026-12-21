@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { searchIcons } from "@/lib/icon-search";
 import { useMemo, useRef, useState } from "react";
 import { DEFAULT_STROKE, ICONS, type IconDef, type IconState, type Variant } from "@/lib/icons";
@@ -184,6 +185,16 @@ const COLORS = [
   { id: NEON, swatch: NEON, label: "Neon" },
 ];
 
+export function IconInspector({ icon }: { icon: IconDef }) {
+  const [variant, setVariant] = useState<Variant>("outline");
+  const [color, setColor] = useState(NEON);
+  const [strokeWidth, setStrokeWidth] = useState(DEFAULT_STROKE);
+  const [look, setLook] = useState<PreviewState>("default");
+  return <InspectorPanel icon={icon} variant={variant} setVariant={setVariant}
+    color={color} setColor={setColor} strokeWidth={strokeWidth} setStrokeWidth={setStrokeWidth}
+    replayKey={icon.slug} delayMs={0} look={look} setLook={setLook} />;
+}
+
 function InspectorPanel({
   returnToGrid,
   icon,
@@ -203,7 +214,7 @@ function InspectorPanel({
   variant: Variant;
   look: PreviewState;
   setLook: (state: PreviewState) => void;
-  returnToGrid: () => void;
+  returnToGrid?: () => void;
   setVariant: (v: Variant) => void;
   color: string;
   setColor: (c: string) => void;
@@ -219,9 +230,9 @@ function InspectorPanel({
 
   return (
     <aside aria-label="Icon preview" tabIndex={-1} className="min-w-0 scroll-mt-6 outline-none lg:sticky lg:top-8">
-      <button type="button" onClick={returnToGrid} className="mb-4 text-sm font-medium text-accent hover:underline lg:hidden">Back to icons</button>
+      {returnToGrid && <button type="button" onClick={returnToGrid} className="mb-4 text-sm font-medium text-accent hover:underline lg:hidden">Back to icons</button>}
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold tracking-tight" aria-live="polite">{icon.name}</h2>
+        <h2 className="text-xl font-semibold tracking-tight" aria-live="polite">{returnToGrid ? <Link href={`/icons/${icon.slug}`} className="hover:text-accent">{icon.name} ↗</Link> : "Customize"}</h2>
         <Segmented
           value={variant}
           onChange={setVariant}

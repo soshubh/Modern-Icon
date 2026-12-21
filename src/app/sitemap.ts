@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { mobileGuidePath, mobilePlatforms } from "@/lib/guide";
+import { ICONS } from "@/lib/icons";
+import { topics } from "@/lib/topics";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/changelog", priority: 0.7 },
     { path: "/iconography", priority: 0.7 },
     { path: "/create", priority: 0.6 },
+    { path: "/guides", priority: 0.8 },
+    ...topics.map(({ slug }) => ({ path: `/guides/${slug}`, priority: 0.7 })),
+    ...ICONS.map(({ slug }) => ({ path: `/icons/${slug}`, priority: 0.7 })),
     ...mobilePlatforms.map(platform => ({ path: mobileGuidePath(platform.id), priority: 0.6 })),
   ];
   return pages.map(({ path, priority }) => ({ url: SITE_URL + path, changeFrequency: "weekly", priority }));

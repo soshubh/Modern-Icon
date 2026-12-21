@@ -51,7 +51,13 @@ export function DesignStandards() {
 
   return (
     <section id="construction-guides" aria-labelledby="standards-heading" className="mt-(--section-space) scroll-mt-6 py-(--section-space)">
-      <h2 id="standards-heading" className="text-2xl font-semibold tracking-tight">Design standards</h2>
+      <h2 id="standards-heading" className="text-2xl font-semibold tracking-tight">How to create a consistent icon set</h2>
+      <p className="mt-3 max-w-2xl leading-7 text-muted">
+        Start by listing the actions your interface needs. Give each action a distinct symbol.
+        Draw a few contrasting shapes on the same grid, then compare them at the size people will use.
+        A circle can look smaller than a square of equal width, so adjust their outlines until they feel balanced.
+        Set a shared stroke weight and corner style before expanding the set.
+      </p>
       <p className="mt-3 max-w-2xl leading-7 text-muted">
         See which rules we apply across all {ICONS.length} icons and where we adjust by eye.
         Select a principle to keep its guide in view.

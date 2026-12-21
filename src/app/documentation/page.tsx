@@ -22,6 +22,7 @@ export default function Documentation() {
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
         <a href="#mobile" className="text-sm font-medium text-accent hover:underline">Mobile apps ↓</a>
+        <a href="/guides" className="text-sm font-medium text-accent hover:underline">Icon guides ↗</a>
         <a href="/mcp" className="text-sm font-medium text-accent hover:underline">MCP server ↗</a>
         <a href="/figma" className="text-sm font-medium text-accent hover:underline">Figma plugin ↗</a>
         <a href="/changelog" className="text-sm font-medium text-accent hover:underline">Changelog ↗</a>

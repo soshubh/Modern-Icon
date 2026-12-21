@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/site";
 import manifest from "../../../Modern Icon/manifest.json";
 
 const description = "Find icons, preview their motion and insert editable vectors in Figma Design, FigJam, Slides and Buzz.";
-export const metadata = pageMetadata({ title: "Modern Icon for Figma", description, path: "/figma" });
+export const metadata = pageMetadata({ title: "Figma Plugin for Editable SVG Icons | Modern Icon", description, path: "/figma" });
 
 const sections = [
   { id: "plugin", title: "Figma plugin" },
