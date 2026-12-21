@@ -231,7 +231,7 @@ try {
   assert.equal(new Set(styles).size, 1);
   await buttonNamed("Show less").click();
   await intro.waitFor({ state: "hidden" });
-  const standards = page.getByRole("table", { name: "Design standards" });
+  const standards = page.getByRole("table", { name: "How to create a consistent icon set" });
   assert.equal(await standards.getByRole("rowheader").count(), 11);
   for (const width of [320, 375, 768, 1280]) {
     await page.setViewportSize({ width, height: 812 });

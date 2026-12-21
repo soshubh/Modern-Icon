@@ -38,7 +38,7 @@ export default async function TopicPage({ params }: Props) {
   return (
     <main className="mx-auto w-full max-w-3xl py-16 md:py-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replaceAll("<", "\\u003c") }} />
-      <Link href="/guides" className="text-sm text-accent hover:underline">All icon guides ↗</Link>
+      <Link href="/guides" className="text-sm text-foreground hover:text-accent focus-visible:text-accent hover:underline">All icon guides ↗</Link>
       <article className="mt-5 space-y-8 leading-7">
         <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-6xl">{topic.title}</h1>
         <p className="text-lg leading-relaxed">{topic.answer}</p>
@@ -63,11 +63,11 @@ export default async function TopicPage({ params }: Props) {
               <p><a href={script} download className="text-accent hover:underline">Download modern-icon.js</a> and place it at the root of your public assets before loading this example.</p>
             )}
             <pre className={guideCodeClass}><code>{snippet.code}</code></pre>
-            <Link href={`/documentation#${snippet.id}`} className="text-sm text-accent hover:underline">Full documentation ↗</Link>
+            <Link href={`/documentation#${snippet.id}`} className="text-sm text-foreground hover:text-accent focus-visible:text-accent hover:underline">Full documentation ↗</Link>
           </section>
         )}
       </article>
-      <nav aria-label="Related guides" className="mt-12 grid gap-4 border-t border-line pt-6 text-accent">
+      <nav aria-label="Related guides" className="mt-12 grid gap-4 border-t border-line pt-6 text-foreground [&_a:hover]:text-accent [&_a:focus-visible]:text-accent">
         {related.map(item => <Link className="hover:underline" key={item.slug} href={`/guides/${item.slug}`}>{item.title} ↗</Link>)}
         <Link className="hover:underline" href="/guides">Browse all guides ↗</Link>
       </nav>

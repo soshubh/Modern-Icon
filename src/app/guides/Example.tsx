@@ -16,7 +16,7 @@ export function Example({ icon }: { icon: IconDef }) {
         onClick={() => setActive(value => !value)}>
         <AnimatedIcon icon={icon} state={state} active={active} size={40} aria-hidden="true" />
       </button>
-      <Link className="text-sm text-accent hover:underline" href={`/icons/${icon.slug}`}>{icon.name} ↗</Link>
+      <Link className="text-sm text-foreground hover:text-accent focus-visible:text-accent hover:underline" href={`/icons/${icon.slug}`}>{icon.name} ↗</Link>
     </div>
   );
 }

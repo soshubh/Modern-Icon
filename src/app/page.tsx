@@ -4,6 +4,7 @@ import { CopyAiText } from "@/components/CopyAiText";
 import { HeroInstall } from "@/components/HeroInstall";
 import { mobileGuidePath, mobilePlatforms, packages } from "@/lib/guide";
 import { IconLibrary } from "@/components/IconLibrary";
+import { GuideCards } from "@/components/GuideCards";
 import { ICONS } from "@/lib/icons";
 
 export default function Home() {
@@ -30,16 +31,14 @@ export default function Home() {
         />
       </div>
       <IconLibrary />
-      <section className="mt-[var(--section-space)] border-t border-line pt-6">
-        <h2 className="text-xl font-semibold tracking-tight">Icon design guides</h2>
-        <div className="mt-4 flex flex-wrap gap-5 text-sm font-medium text-accent">
-          <Link className="hover:underline" href="/guides">All icon guides ↗</Link>
-          <Link className="hover:underline" href="/iconography">What is iconography? ↗</Link>
-          <Link className="hover:underline" href="/iconography#construction-guides">How to design an icon set ↗</Link>
-          <Link className="hover:underline" href="/create">How to create interactive SVG icons ↗</Link>
+      <section aria-labelledby="guides-heading" className="mt-[var(--section-space)] border-t border-line py-8 md:py-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="guides-heading" className="text-xl font-semibold tracking-tight">Icon design guides</h2>
+          <Link className="text-sm font-medium text-accent hover:underline" href="/compare">Compare libraries ↗</Link>
         </div>
+        <GuideCards />
       </section>
-      <footer className="mt-[var(--section-space)] border-t border-line pt-6 text-center text-sm text-muted">
+      <footer className="border-t border-line pt-6 text-center text-sm text-muted">
         Released under the <Link href="/documentation#install" className="text-accent hover:underline">MIT license</Link>.
       </footer>
       <nav aria-label="Choose audience" className="fixed bottom-5 left-1/2 z-40 flex w-fit -translate-x-1/2 items-center gap-1 rounded-full border border-line-strong bg-surface/95 p-1 text-xs font-medium uppercase tracking-wide text-muted shadow-lg backdrop-blur-md">

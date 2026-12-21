@@ -28,12 +28,17 @@
 html {
   color-scheme: dark;
   --mobile-header-height: calc(var(--spacing) * 16 + env(safe-area-inset-top));
+  --header-height: var(--mobile-header-height);
 }
 
-@media (width < 40rem) {
-  html:has(body > header) {
-    scroll-padding-top: var(--mobile-header-height);
+@media (width >= 40rem) {
+  html {
+    --header-height: calc(var(--spacing) * 18);
   }
+}
+
+html:has(body > header) {
+  scroll-padding-top: var(--header-height);
 }
 
 @media (prefers-reduced-motion: no-preference) {

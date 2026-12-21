@@ -229,7 +229,7 @@ function InspectorPanel({
   const status = look === "loading" || look === "success" || look === "error" ? look : undefined;
 
   return (
-    <aside aria-label="Icon preview" tabIndex={-1} className="min-w-0 scroll-mt-6 outline-none lg:sticky lg:top-8">
+    <aside aria-label="Icon preview" tabIndex={-1} className="min-w-0 scroll-mt-6 outline-none lg:sticky lg:top-[calc(var(--header-height)+1rem)]">
       {returnToGrid && <button type="button" onClick={returnToGrid} className="mb-4 text-sm font-medium text-accent hover:underline lg:hidden">Back to icons</button>}
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-xl font-semibold tracking-tight" aria-live="polite">{returnToGrid ? <Link href={`/icons/${icon.slug}`} className="hover:text-accent">{icon.name} ↗</Link> : "Customize"}</h2>

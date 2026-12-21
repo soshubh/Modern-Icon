@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { McpSetup } from "@/components/McpSetup";
 import { guide, mobileGuidePath, mobilePlatforms, objective, offlineInstall, packages, script } from "@/lib/guide";
 import { InstallSnippet } from "@/components/InstallSnippet";
@@ -22,7 +23,8 @@ export default function Documentation() {
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
         <a href="#mobile" className="text-sm font-medium text-accent hover:underline">Mobile apps ↓</a>
-        <a href="/guides" className="text-sm font-medium text-accent hover:underline">Icon guides ↗</a>
+        <Link href="/guides" className="text-sm font-medium text-accent hover:underline">Icon guides ↗</Link>
+        <Link href="/compare" className="text-sm font-medium text-accent hover:underline">Compare libraries ↗</Link>
         <a href="/mcp" className="text-sm font-medium text-accent hover:underline">MCP server ↗</a>
         <a href="/figma" className="text-sm font-medium text-accent hover:underline">Figma plugin ↗</a>
         <a href="/changelog" className="text-sm font-medium text-accent hover:underline">Changelog ↗</a>

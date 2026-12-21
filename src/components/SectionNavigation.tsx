@@ -61,7 +61,7 @@ export function SectionNavigation({ sections, children }: {
       <summary className="cursor-pointer font-semibold">On this page</summary>
       <div className="mt-3">{links}</div>
     </details>
-    <nav aria-label="On this page" className="sticky top-8 hidden max-h-[calc(100vh-4rem)] overflow-y-auto text-sm md:block">
+    <nav aria-label="On this page" className="sticky top-[calc(var(--header-height)+1rem)] hidden max-h-[calc(100vh-var(--header-height)-2rem)] overflow-y-auto text-sm md:block">
       <h2 className="mb-4 font-semibold">On this page</h2>
       {links}
       {children}

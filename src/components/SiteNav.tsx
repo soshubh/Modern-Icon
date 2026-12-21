@@ -90,6 +90,7 @@ export function SiteNav() {
       >
         {renderLink({ href: "/#library", label: "Icons" })}
         {renderLink({ href: "/documentation", label: "Docs" })}
+        {links.map(renderLink)}
         <div className="relative">
           <button
             ref={designTrigger}
@@ -100,14 +101,14 @@ export function SiteNav() {
             className={`flex w-full items-center justify-between gap-1 rounded-xl px-3 py-3 transition-colors hover:bg-surface-2 hover:text-accent focus-visible:outline-accent sm:px-0 sm:hover:bg-transparent ${designOpen || guides.some(guide => guide.href === path) ? "text-accent" : ""}`}
           >
             Design
-            <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 motion-safe:transition-transform ${designOpen ? "rotate-180" : ""}`}>
+            <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 translate-y-px motion-safe:transition-transform ${designOpen ? "rotate-180" : ""}`}>
               <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
           <div
             id="design-links"
             hidden={!designOpen}
-            className="ml-5 border-l border-line-strong pl-2 sm:absolute sm:-left-5 sm:top-full sm:z-50 sm:ml-0 sm:w-48 sm:rounded-2xl sm:border sm:bg-surface sm:p-2 sm:shadow-lg"
+            className="ml-5 border-l border-line-strong pl-2 sm:absolute sm:-right-3 sm:top-full sm:z-50 sm:ml-0 sm:w-48 sm:rounded-2xl sm:border sm:bg-surface sm:p-2 sm:shadow-lg"
           >
             {guides.map(({ href, label }) => (
               <Link
@@ -122,7 +123,6 @@ export function SiteNav() {
             ))}
           </div>
         </div>
-        {links.map(renderLink)}
       </div>
     </nav>
   );

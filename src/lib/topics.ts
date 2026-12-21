@@ -113,6 +113,7 @@ export const guideGroups = [
     ...mobilePlatforms.map(({ id, label }) => ({ href: mobileGuidePath(id), label: `Animated icons in ${label}` })),
   ] },
   { title: "Tools and resources", links: [
+    { href: "/compare", label: "Compare icon libraries" },
     { href: "/documentation", label: "Installation and API reference" },
     { href: "/figma", label: "Modern Icon for Figma" },
     { href: "/mcp", label: "Icon search and code generation with MCP" },
