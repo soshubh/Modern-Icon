@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { animation, preview } from "./animation";
+import { toggle } from "./interactive";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -10,10 +12,12 @@ import { guide, mobileGuidePath, mobilePlatforms, packages } from "../../src/lib
 import { mcpPlatforms, mcpTools } from "../../src/lib/mcp";
 import { SITE_URL } from "../../src/lib/site";
 
-const server = new McpServer({ name: "modern-icon", version });
+const server = new McpServer({ name: "modern-icon", version }, {
+  instructions: "Use get_interactive_code for any individual icon. For the entire catalog call get_catalog_code with the target platform and follow nextOffset until null. Preserve package motion and active state. Use get_svg only for static art and get_animated_svg for standalone previews.",
+});
 const platform = z.enum(mcpPlatforms);
 type Platform = z.infer<typeof platform>;
-const name = z.string().trim().min(1).max(100).describe("Exact icon name or slug from search_icons");
+const name = z.string().trim().min(1).max(100).describe("Any exact icon name or slug from list_icons or search_icons");
 const limit = z.number().int().min(1).max(50).default(12);
 
 function tool(key: keyof typeof mcpTools) {
@@ -106,6 +110,38 @@ server.registerTool("list_icons", {
 
 server.registerTool("get_icon", { ...tool("get_icon"), inputSchema: { name } },
   ({ name }) => lookup(name, icon => ({ ...summary(icon), variants: ["outline", "filled"], platforms: mcpPlatforms })));
+
+server.registerTool("get_animation", { ...tool("get_animation"), inputSchema: { name } },
+  ({ name }) => lookup(name, animation));
+
+server.registerTool("get_animated_svg", {
+  ...tool("get_animated_svg"), inputSchema: { name, size: z.number().int().min(1).max(4096).default(24) },
+}, ({ name, size }) => lookup(name, icon => preview(icon, size)));
+
+server.registerTool("get_catalog_code", {
+  ...tool("get_catalog_code"),
+  inputSchema: {
+    platform,
+    offset: z.number().int().nonnegative().default(0),
+    limit: z.number().int().min(1).max(20).default(10),
+  },
+}, ({ platform, offset, limit }) => {
+  const icons = ICONS.slice(offset, offset + limit).map(icon => ({
+    name: icon.name, slug: icon.slug, code: toggle(platform, icon),
+  }));
+  const end = offset + icons.length;
+  return reply({
+    platform, ...installation(platform), total: ICONS.length, icons,
+    nextOffset: end < ICONS.length ? end : null,
+    guidance: "Each example is a separate component or snippet. Install the platform package once. Keep the original icon motion and bind active to the current selection.",
+  });
+});
+
+server.registerTool("get_interactive_code", { ...tool("get_interactive_code"), inputSchema: { name, platform } },
+  ({ name, platform }) => lookup(name, icon => ({
+    ...installation(platform), code: toggle(platform, icon),
+    guidance: "Keep the package animation. Use active for persistent selection. For navigation, derive active from the current route instead of toggling each icon independently.",
+  })));
 
 server.registerTool("get_svg", {
   ...tool("get_svg"),

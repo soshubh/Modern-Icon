@@ -117,6 +117,7 @@ export function guide(origin = ""): Array<{ id: string; title: string; paragraph
         `Use Node.js 24 or newer and npm. To connect Modern Icon through Model Context Protocol (MCP), run this command once in your terminal and start a new Codex session.\n\n${codexSetup}`,
         `For other stdio clients, set the command to ${mcpLaunch.command} and the arguments to ${JSON.stringify(mcpLaunch.args)}. The client runs the published package locally. No repository clone, build or Modern Icon API key is required.`,
         "Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.",
+        "MCP 0.2.0+ supports every icon on all eight platforms. Use get_interactive_code with any icon name or slug and a platform. For the full catalog call get_catalog_code with the platform, passing nextOffset as offset until it returns null. Keep the package motion and bind active to the selection or current route. Use get_animation for web keyframes and get_animated_svg for a script-free outline preview. On older servers, use get_code and get_documentation with topic states.",
         ...(origin ? [`Setup instructions: ${origin}/mcp`] : []),
       ],
     },

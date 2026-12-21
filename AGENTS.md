@@ -64,6 +64,8 @@ For other stdio clients, set the command to npx and the arguments to ["-y","mode
 
 Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.
 
+MCP 0.2.0+ supports every icon on all eight platforms. Use get_interactive_code with any icon name or slug and a platform. For the full catalog call get_catalog_code with the platform, passing nextOffset as offset until it returns null. Keep the package motion and bind active to the selection or current route. Use get_animation for web keyframes and get_animated_svg for a script-free outline preview. On older servers, use get_code and get_documentation with topic states.
+
 Setup instructions: https://icon.whimsaas.online/mcp
 
 ## Mobile apps (alpha)

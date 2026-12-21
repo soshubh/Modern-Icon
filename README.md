@@ -54,7 +54,9 @@ codex mcp add modern-icon -- npx -y modern-icon-mcp
 
 Run `codex mcp list` and check that `modern-icon` is enabled. Start a new session and try this prompt.
 
-> Use Modern Icon to find a bookmark icon and show me how to use it in React.
+> Use Modern Icon to make a Bookmark toggle in React. Keep the original animations and show when the bookmark is selected.
+
+MCP 0.2.0+ generates interactive code for every icon on all eight platforms. Use `get_interactive_code` for any name or slug, or `get_catalog_code` for the full catalog. Pass `nextOffset` as `offset` until it returns `null`. On earlier versions, ask for `get_code` and the states guide. Use `get_svg` for static artwork.
 
 ### Connect other MCP clients
 

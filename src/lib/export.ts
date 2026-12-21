@@ -7,7 +7,7 @@ type ExportOptions = {
   size?: number;
 };
 
-function shapeToString(s: Shape, mode: Variant | "mask", sw: number, color: string): string {
+export function shapeToString(s: Shape, mode: Variant | "mask", sw: number, color: string): string {
   const attrs = shapeAttributes(s, mode, sw);
   if (!attrs) return "";
 

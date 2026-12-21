@@ -30,6 +30,12 @@ codex mcp add modern-icon -- node "$PWD/packages/mcp/dist/server.mjs"
 
 Restart the client and ask it to find a bookmark icon for React. See the [setup guide](https://icon.whimsaas.online/mcp) for JSON configuration.
 
+## Interactive code for the whole catalog
+
+Every icon in the installed release supports interactive code on all eight platforms. The names below are examples. Use any name or slug from `list_icons` with `get_interactive_code`, `get_animation` or `get_animated_svg`.
+
+To retrieve every example, call `get_catalog_code` with a platform. Each page includes separate snippets in `icons`, the catalog total and `nextOffset`. Pass that value as `offset` on the next call until it is `null`. Pages default to 10 icons and support up to 20. Install the platform package once.
+
 ## Tools
 
 | Tool | Example arguments |
@@ -37,11 +43,17 @@ Restart the client and ask it to find a bookmark icon for React. See the [setup 
 | `search_icons` | `{"query":"save for later","limit":3}` |
 | `list_icons` | `{"offset":0,"limit":20}` |
 | `get_icon` | `{"name":"Bookmark"}` |
+| `get_catalog_code` | `{"platform":"react","offset":0,"limit":10}` |
+| `get_interactive_code` | `{"name":"Heart","platform":"react"}` |
+| `get_animation` | `{"name":"Bell"}` |
+| `get_animated_svg` | `{"name":"Star","size":48}` |
 | `get_svg` | `{"name":"Heart","size":32,"color":"#C8F560","variant":"filled","strokeWidth":1.25}` |
 | `get_installation` | `{"platform":"react"}` |
 | `get_code` | `{"platform":"flutter","name":"Bookmark"}` |
 | `get_documentation` | `{}` to list topics or `{"topic":"states"}` |
 
-Supported platforms include `react`, `vue`, `svelte`, `javascript`, `react-native`, `swiftui`, `android-compose` and `flutter`. SVG output is static. Use the platform packages for animation.
+Supported platforms include `react`, `vue`, `svelte`, `javascript`, `react-native`, `swiftui`, `android-compose` and `flutter`. Use `get_interactive_code` for a working toggle with the platform package. For navigation, bind `active` to the current route.
+
+`get_animation` returns the original web motion and keyframes. `get_animated_svg` plays an outline preview on load and supports hover and press when inlined. It respects reduced motion. Use the package for persistent selection and liquid fills. `get_svg` remains static.
 
 Run `npm run test:mcp` from the root to rebuild and check all tools. Restart connected clients after rebuilding.
