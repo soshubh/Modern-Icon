@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Documentation · Modern Icon",
-  description: "Install Modern Icon in React, Next.js, Vue, Svelte or plain HTML, and learn the props for variants, motion and the active state.",
+  description: "Install Modern Icon in React, Vue, Svelte, JavaScript, React Native, SwiftUI, Android Compose or Flutter, and learn the props for variants, motion and the active state.",
   path: "/documentation",
 });
 

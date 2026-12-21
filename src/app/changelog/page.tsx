@@ -2,7 +2,7 @@ import { changelog } from "@/lib/changelog";
 import { PlatformGuideLayout, guideHeadingClass, guideSectionClass } from "@/components/PlatformGuideLayout";
 import { pageMetadata } from "@/lib/site";
 
-const description = "Changes to the gallery and icon packages. Native entries track source changes. Check the registry before installing a preview.";
+const description = "Explore gallery updates and release notes for all eight platforms.";
 export const metadata = pageMetadata({ title: "Changelog · Modern Icon", description, path: "/changelog" });
 
 export default function Changelog() {
@@ -15,12 +15,18 @@ export default function Changelog() {
             <h2 className={guideHeadingClass}>{title}</h2>
             {url && <a className="ml-auto text-sm text-accent hover:underline" href={url}>Check published versions ↗</a>}
           </div>
-          {entries.map(({ version, notes }) => (
+          {entries.map(({ version, notes }, index) => notes.length > 0 && (
             <div key={version} className="space-y-3 border-t border-line-strong pt-5">
-              <h3 className="text-sm font-medium text-accent">{version}</h3>
+              <h3 className="flex flex-wrap items-center gap-2 text-sm font-medium text-accent">
+                {index === 0 && (
+                  <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold">New</span>
+                )}
+                {id === "universal" ? "All eight platforms" : version}
+              </h3>
               <ul className="list-disc space-y-2 pl-5 text-muted">
                 {notes.map(note => <li key={note}>{note}</li>)}
               </ul>
+              {id === "universal" && <p className="text-sm leading-relaxed text-muted">{version}</p>}
             </div>
           ))}
         </section>

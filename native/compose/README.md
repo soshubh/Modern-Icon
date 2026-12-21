@@ -1,8 +1,14 @@
 # Modern Icon for Jetpack Compose
 
-Android API 23 or later. For local setup, copy the module as modern-icon-compose,
-include it in settings.gradle.kts and add `implementation(project(":modern-icon-compose"))`
-to your app dependencies.
+For Android API 23+, include `mavenCentral()` in `dependencyResolutionManagement.repositories` in `settings.gradle.kts`. Add the [Maven Central package](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) to your app’s `build.gradle.kts` and sync Gradle.
+
+```kotlin
+dependencies {
+    implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")
+}
+```
+
+## Usage
 
 ```kotlin
 import androidx.compose.runtime.*

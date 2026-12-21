@@ -2,8 +2,7 @@
 
 ## 2026-12-21
 
-- Added 70 animated icons in outline and filled variants, bringing the gallery to 203 icons.
-- Released the expanded catalog for React, Vue, Svelte and JavaScript (0.4.0), React Native (0.3.0-alpha.4), Flutter (0.3.0-alpha.2) and SwiftUI (0.3.0-alpha.1). Android Compose is pending Maven Central verification.
+- Grouped shared updates under Universal and added setup tips after copying a native install command.
 - Moved Changelog to the end of the navigation, after Create, and removed the back link to installation docs.
 - Added the changelog and platform guidance for loading, success and error feedback.
 - Added interaction previews, improved logo navigation and fixed the mobile Copy for AI bar.

@@ -1,6 +1,6 @@
 # Modern Icon for SwiftUI
 
-Add `https://github.com/soshubh/Modern-Icon.git` in Xcode at exact version `0.3.0-alpha.0`. Link ModernIcon to the app target. Requires iOS 15+ or macOS 12+.
+Add `https://github.com/soshubh/Modern-Icon.git` in Xcode at exact version `0.3.0-alpha.1`. Link ModernIcon to the app target. Requires iOS 15+ or macOS 12+.
 
 ```swift
 import SwiftUI

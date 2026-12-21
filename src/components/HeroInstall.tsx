@@ -82,6 +82,7 @@ export function HeroInstall({ options, previews }: {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function selectFramework(value: string) {
+    clearTimeout(timer.current);
     setFramework(value);
     setStatus("idle");
   }
@@ -91,9 +92,10 @@ export function HeroInstall({ options, previews }: {
     try {
       await navigator.clipboard.writeText(install);
       setStatus("copied");
-      timer.current = setTimeout(() => setStatus("idle"), 2000);
+      timer.current = setTimeout(() => setStatus("idle"), preview ? 6000 : 2000);
     } catch {
       setStatus("manual");
+      timer.current = setTimeout(() => setStatus("idle"), 6000);
     }
   }
 
@@ -113,8 +115,8 @@ export function HeroInstall({ options, previews }: {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </div>
-      <div className="@container flex w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
-        <code aria-live="polite" className={`min-w-0 select-all wrap-anywhere text-xs ${preview ? "flex min-h-14 items-center @min-[24rem]:min-h-11" : "sm:text-sm"}`}>{install}</code>
+      <div className="flex min-h-18 w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
+        <code aria-live="polite" className={`min-w-0 select-all wrap-anywhere py-2 text-xs ${preview ? "" : "sm:text-sm"}`}>{install}</code>
         <button type="button" aria-label={preview ? `Copy ${preview.label} setup snippet` : "Copy install command"} onClick={copy}
           className="ml-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-accent hover:bg-accent/10 focus-visible:outline-accent">
           <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -136,9 +138,18 @@ export function HeroInstall({ options, previews }: {
           <Link href="/documentation#install" target="_blank" rel="noopener noreferrer" className="text-foreground/75 hover:text-accent hover:underline">Install guide ↗</Link>
         </div>
       )}
-      <span role="status" className={status === "manual" ? "block text-xs text-muted" : "sr-only"}>
-        {status === "copied" ? "Copied" : status === "manual" ? "Select the text to copy it manually." : ""}
-      </span>
+      <div role="status" aria-atomic="true" className="pointer-events-none fixed inset-x-4 top-[calc(env(safe-area-inset-top)+1rem)] z-50 ml-auto max-w-sm text-sm">
+        {status !== "idle" && (
+          <div className="space-y-1 rounded-2xl border border-line-strong bg-surface-2 p-4 shadow-lg">
+            {status === "copied" ? (
+              <>
+                <p className="font-medium text-accent">{preview?.label ?? pkg.framework} · Copied</p>
+                {preview && <p className="text-foreground/75">{preview.hint}</p>}
+              </>
+            ) : <p>Select the text to copy it manually.</p>}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

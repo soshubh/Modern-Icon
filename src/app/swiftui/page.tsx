@@ -1,3 +1,4 @@
+import { swiftPackage, swiftRelease, swiftVersion } from "@/lib/mobile-guides";
 import { nativeFeedback } from "@/lib/native-feedback";
 import Link from "next/link";
 import { InstallSnippet } from "@/components/InstallSnippet";
@@ -27,9 +28,9 @@ export default function SwiftUIGuide() {
       <section id="install" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Install in Xcode</h2>
         <p className="text-muted">Choose File → Add Package Dependencies in Xcode and enter the package URL.</p>
-        <InstallSnippet value="https://github.com/soshubh/Modern-Icon.git" label="Copy Swift package URL" />
-        <p className="text-muted">Select exact version 0.3.0-alpha.0 and add the ModernIcon product to your app target. The repository contains the Package.swift manifest.</p>
-        <a href="https://github.com/soshubh/Modern-Icon" className="text-sm text-accent hover:underline">View Swift package repository ↗</a>
+        <InstallSnippet value={swiftPackage} label="Copy Swift package URL" />
+        <p className="text-muted">Select exact version {swiftVersion} and add the ModernIcon product to your app target. The repository contains the Package.swift manifest.</p>
+        <a href={swiftRelease} className="text-sm text-accent hover:underline">View Swift package tag ↗</a>
       </section>
       <section id="usage" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Add an icon</h2>

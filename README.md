@@ -1,6 +1,6 @@
 # Modern Icon
 
-The gallery and four packages share icon definitions, interaction logic and motion styles.
+The gallery and eight platforms share the same icon catalog.
 
 Install the package for your framework.
 
@@ -17,7 +17,7 @@ For offline or local installs, save the matching archive from [Documentation](ht
 
 ## Motion and selection
 
-Web 0.3.0 adds optional `status` values for `loading`, `success` and `error`, plus `disabled`. Flutter source 0.3.0-alpha.1 supports these through ModernIconStatus and disabled. Confirm availability on pub.dev before upgrading.
+Web 0.3.0 adds optional `status` values for `loading`, `success` and `error`, plus `disabled`. Flutter supports these through ModernIconStatus and disabled.
 
 `state` controls motion. Your app controls selection. On outline icons, `active=true` keeps the icon filled and `active=false` keeps it outlined throughout hover, press, click and idle. The filled variant stays filled either way.
 
@@ -30,8 +30,8 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 | Platform | Installation | Distribution |
 | --- | --- | --- |
 | React Native / Expo | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
-| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.0`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
-| Android Jetpack Compose | Add `native/compose` as a local Gradle module | [Local setup](native/README.md#android-jetpack-compose); Maven Central release pending |
+| SwiftUI | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.1`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
+| Android Jetpack Compose | `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")` | [Maven Central](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) |
 | Flutter | `flutter pub add modern_icon:0.3.0-alpha.2` | [pub.dev](https://pub.dev/packages/modern_icon) |
 
 For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).

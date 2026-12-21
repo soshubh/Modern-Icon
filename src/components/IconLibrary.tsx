@@ -66,7 +66,7 @@ export function IconLibrary() {
   return (
     <section ref={library} aria-label="Icon library" className="mt-[var(--section-space)] sm:mt-[calc(2*var(--section-space))] grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
       <div>
-        <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
+        <div className="flex flex-wrap items-center gap-3 max-sm:justify-center sm:flex-nowrap">
           <div className="flex h-10 w-full items-center gap-2 rounded-full bg-surface px-4 focus-within:outline-2 focus-within:outline-accent sm:w-0 sm:min-w-0 sm:flex-1">
             <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="text-muted">
               <circle cx="11" cy="11" r="6" />

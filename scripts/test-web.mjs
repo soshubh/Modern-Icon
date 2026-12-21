@@ -299,6 +299,21 @@ try {
   assert.ok(full.includes("Project architecture"));
   assert.ok(full.includes("Native integration examples"));
   assert.ok(full.includes("Available icons"));
+  const installs = await page.locator("#install code, #mobile code").allTextContents();
+  assert.equal(new Set(installs).size, 8);
+  for (const install of installs) assert.ok(full.includes(install), install);
+  await page.goto("/");
+  const platforms = page.getByLabel("Choose installation platform");
+  const options = await platforms.locator("option").evaluateAll(items => items.map(item => item.value));
+  assert.equal(options.length, installs.length);
+  for (const option of options) {
+    await platforms.selectOption(option);
+    const snippet = await page.locator("code[aria-live]").innerText();
+    assert.ok(installs.includes(snippet), snippet);
+    await page.locator('button[aria-label="Copy install command"], button[aria-label$="setup snippet"]').click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), snippet);
+  }
+  await page.goto("/documentation");
   const commands = full.match(/^npm install modern-icon(?:-[a-z]+)?$/gm);
   assert.equal(new Set(commands).size, 4);
   for (const command of commands) {

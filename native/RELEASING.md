@@ -74,7 +74,7 @@ generated *-central.zip at https://central.sonatype.com/publishing/deployments
 and review validation before publishing. The script refuses to overwrite
 an existing ZIP. Keep private keys and passphrases off GitHub.
 
-Consumers can use `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.0")`.
+Consumers can use `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")`.
 
 ## Release notes
 

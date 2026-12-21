@@ -1,4 +1,4 @@
-import { mobileGuides } from "./mobile-guides";
+import { mobileGuides, swiftPackage, swiftVersion } from "./mobile-guides";
 
 const projectOverview = `## Project architecture
 
@@ -57,7 +57,7 @@ export function projectReference(): string {
     native,
     `### SwiftUI
 
-Add https://github.com/soshubh/Modern-Icon.git in Xcode using exact version 0.3.0-alpha.0 and link ModernIcon. Supports iOS 15+ and macOS 12+.
+Add ${swiftPackage} in Xcode using exact version ${swiftVersion} and link ModernIcon. Supports iOS 15+ and macOS 12+.
 
 \`\`\`swift
 import SwiftUI

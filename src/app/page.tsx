@@ -16,7 +16,7 @@ export default function Home() {
               Built-in motion for every interaction. Full control over every state.
             </p>
             <p>
-              Modern Icon gives you {ICONS.length} animated SVG icons for buttons, tabs, and menus.
+              Use {ICONS.length} animated icons across eight web and native platforms.
               A bookmark can animate on click and stay filled while the page is saved.
             </p>
           </div>

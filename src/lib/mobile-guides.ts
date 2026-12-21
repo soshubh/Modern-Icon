@@ -1,3 +1,8 @@
+export const swiftVersion = "0.3.0-alpha.1";
+export const swiftPackage = "https://github.com/soshubh/Modern-Icon.git";
+export const swiftRelease = `https://github.com/soshubh/Modern-Icon/releases/tag/${swiftVersion}`;
+export const composeInstall = 'implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")';
+export const composeUrl = "https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose";
 export const flutterInstall = "flutter pub add modern_icon:0.3.0-alpha.2";
 
 export const mobileGuides = {
@@ -26,13 +31,12 @@ export function LikeButton() {
     title: "Android Compose",
     description: "Animated icons for Jetpack Compose on Android API 23 and later.",
     steps: [
-      "Download the source and copy native/compose into your app repository as modern-icon-compose. Your host project must provide the Android library, Kotlin Android and Compose plugins.",
-      "Include the module in settings.gradle.kts.",
-      "Add this dependency to the app module’s build.gradle.kts.",
+      "Make sure mavenCentral() is in dependencyResolutionManagement.repositories in settings.gradle.kts.",
+      "Add this line to dependencies in your app’s build.gradle.kts, then sync Gradle.",
     ],
-    commands: [null, 'include(":modern-icon-compose")', 'implementation(project(":modern-icon-compose"))'],
-    link: "https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip",
-    linkLabel: "Download source ↓",
+    commands: [null, composeInstall],
+    link: composeUrl,
+    linkLabel: "View on Maven Central ↗",
     example: `import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
 import app.modernicon.ModernIcon
@@ -48,7 +52,7 @@ fun SaveButton() {
   flutter: {
     title: "Flutter",
     description: "Animated icons for Flutter apps.",
-    steps: ["Check that pub.dev lists 0.3.0-alpha.2 before installing. For an earlier preview, use the local path setup in native/flutter/README.md."],
+    steps: ["Run this command in your Flutter app directory."],
     commands: [flutterInstall],
     link: "https://pub.dev/packages/modern_icon",
     linkLabel: "View on pub.dev ↗",

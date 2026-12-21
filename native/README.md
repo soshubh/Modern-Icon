@@ -1,6 +1,6 @@
 # Modern Icon native previews
 
-These alpha renderers share the icons in the web library. React Native is available on npm, SwiftUI through Swift Package Manager, and Flutter on pub.dev. Android Compose currently uses a local module. For local setup, [download the source](https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip) and unzip it. The existing web npm packages target browsers.
+These alpha renderers share the icons in the web library. React Native is available on npm, SwiftUI through Swift Package Manager, and Flutter on pub.dev. Android Compose uses Maven Central. For local setup, [download the source](https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip) and unzip it. The existing web npm packages target browsers.
 
 Each icon defaults to a 24-unit outline with a 1.25-unit stroke. Set a color that contrasts with your background. Pass a tap handler to play the icon's animation and run your action. Without a handler the icon is decorative. Use a padded or larger touch target and supply a localized accessibility label.
 
@@ -33,7 +33,7 @@ export function LikeButton() {
 
 ## SwiftUI for iOS 15+ and macOS 12+
 
-In Xcode, add `https://github.com/soshubh/Modern-Icon.git` as a package dependency using exact version `0.3.0-alpha.0`. Link the `ModernIcon` product to your app target. For local development, the package at `native/swift` can also be added directly.
+In Xcode, add `https://github.com/soshubh/Modern-Icon.git` as a package dependency using exact version `0.3.0-alpha.1`. Link the `ModernIcon` product to your app target. For local development, the package at `native/swift` can also be added directly.
 
 ```swift
 import SwiftUI
@@ -52,7 +52,13 @@ struct SaveButton: View {
 
 ## Android Jetpack Compose
 
-Copy `native/compose` into your project's `modern-icon-compose` directory. Add `include(":modern-icon-compose")` in the root settings.gradle.kts and `implementation(project(":modern-icon-compose"))` in the app dependencies. The host must supply Android library, Kotlin Android and Kotlin Compose plugin versions. The standalone settings use Kotlin 2.1.10 and Android Gradle Plugin 8.8.2 with SDK 35. The minimum API is 23.
+For Android API 23+, include `mavenCentral()` in `dependencyResolutionManagement.repositories` in `settings.gradle.kts`. Add the [Maven Central package](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) to your app’s `build.gradle.kts` and sync Gradle.
+
+```kotlin
+dependencies {
+    implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")
+}
+```
 
 ```kotlin
 import androidx.compose.runtime.*
@@ -71,7 +77,7 @@ fun SaveButton() {
 
 ## Flutter
 
-Run `flutter pub add modern_icon:0.3.0-alpha.1` in your Flutter app. The package is available on [pub.dev](https://pub.dev/packages/modern_icon). For local development, copy `native/flutter` to `vendor/modern_icon` and use the path dependency below instead.
+Run `flutter pub add modern_icon:0.3.0-alpha.2` in your Flutter app. The package is available on [pub.dev](https://pub.dev/packages/modern_icon). For local development, copy `native/flutter` to `vendor/modern_icon` and use the path dependency below instead.
 
 ```yaml
 dependencies:
@@ -120,6 +126,6 @@ Before release, check physical devices for color contrast, transparent cut-outs,
 
 **android-compose** Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
 
-**flutter** Flutter 0.3.0-alpha.1 adds optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
+**flutter** Flutter supports optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
 
 **swiftui** Use ProgressView while saving and disable the control with .disabled(isSaving). Update active after confirmation and show a retry action on failure. ModernIcon has no status parameter.

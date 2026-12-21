@@ -4,7 +4,7 @@ Animated icons for Flutter apps. This alpha includes the full catalog.
 
 ## Install
 
-Once this version appears on pub.dev, run `flutter pub add modern_icon:0.3.0-alpha.2`.
+In your Flutter app directory, run `flutter pub add modern_icon:0.3.0-alpha.2`.
 To try the source locally, copy this directory to `vendor/modern_icon` and add the following to pubspec.yaml, then run `flutter pub get`.
 
 ```yaml

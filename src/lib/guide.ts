@@ -1,4 +1,4 @@
-import { flutterInstall } from "./mobile-guides";
+import { composeInstall, composeUrl, flutterInstall, mobileGuides, swiftPackage, swiftRelease, swiftVersion } from "./mobile-guides";
 import { nativeFeedback } from "./native-feedback";
 import sizes from "../../bundle-sizes.json";
 import { DEFAULT_STROKE, ICONS } from "./icons";
@@ -31,43 +31,40 @@ export const objective = "Integrate Modern Icon into the requested part of my pr
 
 export const selectionRule = "On the web, state controls motion and your app controls selection. On outline icons, active=true keeps the icon filled and active=false keeps it outlined through hover, press, click and idle. The filled variant stays filled either way.";
 
-const nativeInstall = `npm install ${native.name}@alpha`;
-const source = {
-  link: "Download source ↓",
-  href: "https://github.com/soshubh/Modern-Icon/archive/refs/heads/main.zip",
-};
+const nativeInstall = mobileGuides["react-native"].commands[1];
 
 export const mobilePlatforms = [
   {
     id: "react-native", label: "React Native",
     link: "npm ↗",
-    href: `https://www.npmjs.com/package/${native.name}`,
+    href: mobileGuides["react-native"].link,
     install: nativeInstall,
     hint: "Install react-native-svg first. For Expo, run npx expo install react-native-svg.",
     setup: `React Native and Expo: In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run ${nativeInstall} and import icons from ${native.name}. Rebuild bare apps after adding native dependencies. ${nativeFeedback["react-native"]}`,
   },
   {
-    link: "SwiftUI guide ↗",
-    href: "/swiftui",
+    link: "GitHub ↗",
+    href: swiftRelease,
     id: "swiftui", label: "SwiftUI",
-    install: "https://github.com/soshubh/Modern-Icon.git",
-    hint: "In Xcode, add this package URL and select the exact version 0.3.0-alpha.0. Link ModernIcon to your target.",
-    setup: "iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.0 and link the ModernIcon product. " + nativeFeedback.swiftui,
+    install: swiftPackage,
+    hint: `In Xcode, add this package URL and select the exact version ${swiftVersion}. Link ModernIcon to your target.`,
+    setup: `iOS 15+ and macOS 12+: In Xcode, add ${swiftPackage} using the exact version ${swiftVersion} and link the ModernIcon product. ` + nativeFeedback.swiftui,
   },
   {
-    ...source,
+    link: "Maven Central ↗",
+    href: composeUrl,
     id: "compose", label: "Android Compose",
-    install: `implementation(project(":modern-icon-compose"))`,
-    hint: "Add native/compose as a local module first. Paste this into your app’s Gradle dependencies.",
-    setup: 'Android 23+: Copy native/compose into modern-icon-compose. Add include(":modern-icon-compose") to settings.gradle.kts and implementation(project(":modern-icon-compose")) to your Jetpack Compose app dependencies. Configure the Android library, Kotlin Android and Compose plugins in the host project. ' + nativeFeedback['android-compose'],
+    install: composeInstall,
+    hint: "Enable mavenCentral() and add this line to your app’s Gradle dependencies.",
+    setup: `Android API 23+: Include mavenCentral() in dependencyResolutionManagement.repositories in settings.gradle.kts. Add ${composeInstall} to dependencies in the app’s build.gradle.kts and sync Gradle. ${nativeFeedback["android-compose"]}`,
   },
   {
     link: "pub.dev ↗",
-    href: "https://pub.dev/packages/modern_icon",
+    href: mobileGuides.flutter.link,
     id: "flutter", label: "Flutter",
     install: flutterInstall,
     hint: "Run this command in your Flutter app directory.",
-    setup: `Flutter: Check availability on pub.dev before running ${flutterInstall}. ${nativeFeedback.flutter}`,
+    setup: `Flutter: Run ${flutterInstall}. ${nativeFeedback.flutter}`,
   },
 ];
 
@@ -78,9 +75,9 @@ export function mobileGuidePath(id: (typeof mobilePlatforms)[number]["id"]) {
 
 export const mobileGuide = {
   id: "mobile",
-  title: "Mobile apps (preview)",
+  title: "Mobile apps (alpha)",
   paragraphs: [
-    "React Native and Expo use the npm alpha, SwiftUI uses the GitHub version tag through Swift Package Manager, and Flutter uses the pub.dev alpha. Android Compose currently uses the local source module while Maven Central publication is pending.",
+    "React Native and Expo use the npm alpha, SwiftUI uses the GitHub version tag through Swift Package Manager, and Flutter uses the pub.dev alpha. Android Compose uses Maven Central.",
     ...mobilePlatforms.map(platform => platform.setup),
     "Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.",
   ],
@@ -98,7 +95,7 @@ export function guide(origin = ""): Array<{ id: string; title: string; paragraph
       title: "Detect the project",
       paragraphs: [
         "Find the target app in the workspace. Read its manifest, lockfile, entry points, templates, build config and existing icon components. Identify the actual renderer and server/client boundaries. Use the project’s package manager and design tokens. If you cannot inspect files, ask for the manifest and entry point.",
-        "For native apps, follow only the mobile preview instructions below. For mobile websites, use the web packages. For Angular, Astro, other browser frameworks or unsupported framework versions, use the JavaScript package. For plain HTML or a CMS without a bundler, use the standalone script. Choose one integration per app.",
+        "For native apps, follow only the mobile installation instructions below. For mobile websites, use the web packages. For Angular, Astro, other browser frameworks or unsupported framework versions, use the JavaScript package. For plain HTML or a CMS without a bundler, use the standalone script. Choose one integration per app.",
       ],
     },
     {
@@ -309,7 +306,7 @@ export function instructions(origin: string) {
     ...guide(origin).map(section => [
       "## " + section.title, ...section.paragraphs,
       ...(section.code ? ["```\n" + section.code + "\n```"] : []),
-      ...(section.id === "mobile" ? [`[Download source](${source.href})`] : []),
+      ...(section.id === "mobile" ? mobilePlatforms.map(p => `[${p.label} guide](${origin}${mobileGuidePath(p.id)}) · [Package](${p.href})`) : []),
       ...(section.id === "install" ? [
         offlineInstall,
         packages.map(({ name, archive }) => `- [${name}](${origin}${archive})`).join("\n"),
