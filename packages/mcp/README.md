@@ -2,17 +2,40 @@
 
 A local, read-only Model Context Protocol server. The client starts a Node process over stdio. The server uses the same catalog, MiniSearch index and SVG generator as the gallery. It needs no account, network connection or API key at runtime.
 
-## Connect from npm
+## Prompt setup
 
-Use an AI assistant that supports local MCP servers over stdio. With Node.js 24 or newer and npm installed, open the assistant’s MCP settings and add a server named `modern-icon`. Use this launch command.
+<!-- BEGIN:mcp-setup -->
+Use Node.js 24 or newer with npm to connect Modern Icon to Codex CLI, Claude Code, Claude Desktop, Cursor, VS Code, or another local MCP client. For ChatGPT on the web, use the AI reference prompt instead.
+
+<details>
+<summary>Show setup prompt</summary>
+
+```text
+Help me connect Modern Icon MCP to my AI assistant. Identify the client or ask which one I use. Check for Node.js 24+ and npm. If you can configure local stdio servers, add modern-icon using npx -y modern-icon-mcp. Preserve existing servers and avoid duplicates. Verify the connection by calling search_icons for "bookmark". If you cannot configure it, give me the steps for my client. If local MCP is unavailable, use https://icon.whimsaas.online/ai.txt as a reference instead and tell me what you could verify.
+```
+
+</details>
+
+Or use this command in your local MCP server settings.
 
 ```sh
 npx -y modern-icon-mcp
 ```
 
-If the settings use separate fields, enter `npx` as the command and add `-y` and `modern-icon-mcp` as two arguments in that order. For JSON settings, see the [configuration examples](https://icon.whimsaas.online/mcp#connect).
+**Or [choose your AI assistant](https://icon.whimsaas.online/mcp#connect)**
 
-Save and reconnect. Check that `search_icons` appears in the tool list, then try this prompt.
+| Assistant | Setup |
+| --- | --- |
+| Claude Code | `claude mcp add --transport stdio modern-icon -- npx -y modern-icon-mcp` |
+| ChatGPT (web) | [Use the AI reference](https://icon.whimsaas.online/ai.txt) for guidance without a live connection. |
+| Codex CLI | `codex mcp add modern-icon -- npx -y modern-icon-mcp` |
+| Claude Desktop | Merge the modern-icon entry into claude_desktop_config.json and restart Claude Desktop. [Copy JSON](https://icon.whimsaas.online/mcp#connect) |
+| Cursor | Merge the modern-icon entry into .cursor/mcp.json in your project. [Copy JSON](https://icon.whimsaas.online/mcp#connect) |
+| VS Code | Merge the modern-icon entry into .vscode/mcp.json in your workspace. [Copy JSON](https://icon.whimsaas.online/mcp#connect) |
+| Other local MCP clients | Add a local stdio server named modern-icon. Use npx as the command and enter -y and modern-icon-mcp as separate arguments. For clients using mcpServers, merge this entry into settings. [Copy JSON](https://icon.whimsaas.online/mcp#connect) |
+
+After connecting a local server, check for `search_icons` and try this prompt.
+<!-- END:mcp-setup -->
 
 > Use Modern Icon to find an icon for saving an article and show me how to use it in React.
 

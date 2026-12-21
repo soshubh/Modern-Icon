@@ -1,3 +1,4 @@
+import { clientSetups, setupIntro, setupPrompt, webHint } from "./mcp-setup";
 import { mcpCommand, mcpLaunch } from "./mcp";
 import { composeInstall, composeUrl, flutterInstall, mobileGuides, swiftPackage, swiftRelease, swiftVersion } from "./mobile-guides";
 import { nativeFeedback } from "./native-feedback";
@@ -114,8 +115,11 @@ export function guide(origin = ""): Array<{ id: string; title: string; paragraph
       id: "mcp",
       title: "MCP server",
       paragraphs: [
-        `Modern Icon works with AI assistants that support local MCP servers over stdio. With Node.js 24 or newer and npm installed, add a server named modern-icon in the assistant’s MCP settings. Use this launch command.\n\n${mcpCommand}`,
-        `For separate fields, enter ${mcpLaunch.command} as the command and ${JSON.stringify(mcpLaunch.args)} as the arguments. Save and reconnect, then check that search_icons is available. Running the command in a terminal alone starts the server and waits for input without registering it with an assistant.`,
+        `${setupIntro} ${webHint}`,
+        `Optional setup prompt for a user to paste into an assistant (only configure MCP when requested):\n${setupPrompt}`,
+        `For local stdio settings use the launch command ${mcpCommand}. Separate fields use ${mcpLaunch.command} with arguments ${JSON.stringify(mcpLaunch.args)}.`,
+        `Or choose your assistant at ${origin || "https://icon.whimsaas.online"}/mcp#connect.`,
+        ...clientSetups.map(client => [client.name, client.hint, client.value].join("\n")),
         "Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.",
         "MCP 0.2.0+ supports every icon on all eight platforms. Use get_interactive_code with any icon name or slug and a platform. For the full catalog call get_catalog_code with the platform, passing nextOffset as offset until it returns null. Keep the package motion and bind active to the selection or current route. Use get_animation for web keyframes and get_animated_svg for a script-free outline preview. On older servers, use get_code and get_documentation with topic states.",
         ...(origin ? [`Setup instructions: ${origin}/mcp`] : []),

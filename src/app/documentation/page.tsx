@@ -1,3 +1,4 @@
+import { McpSetup } from "@/components/McpSetup";
 import { guide, mobileGuidePath, mobilePlatforms, objective, offlineInstall, packages, script } from "@/lib/guide";
 import { InstallSnippet } from "@/components/InstallSnippet";
 import { DocumentationIconCatalog } from "@/components/DocumentationIconCatalog";
@@ -21,8 +22,8 @@ export default function Documentation() {
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
         <a href="#mobile" className="text-sm font-medium text-accent hover:underline">Mobile apps ↓</a>
-        <a href="/mcp" className="text-sm font-medium text-accent hover:underline">MCP server →</a>
-        <a href="/changelog" className="text-sm font-medium text-accent hover:underline">Changelog →</a>
+        <a href="/mcp" className="text-sm font-medium text-accent hover:underline">MCP server ↗</a>
+        <a href="/changelog" className="text-sm font-medium text-accent hover:underline">Changelog ↗</a>
       </div>
       <div className="mt-14 grid items-start gap-12 border-t border-line-strong pt-10 md:grid-cols-[13rem_minmax(0,1fr)]">
         <SectionNavigation sections={sections}>
@@ -36,7 +37,7 @@ export default function Documentation() {
           {sections.map(({id,title,paragraphs,code}) => (
             <section key={id} id={id} className="scroll-mt-8 space-y-4">
               <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-              {paragraphs.map(text => {
+              {id === "mcp" ? <McpSetup /> : paragraphs.map(text => {
                 const platform = id === "mobile" && mobilePlatforms.find(item => item.setup === text);
                 return platform ? (
                   <div key={platform.id} id={platform.id} className="scroll-mt-8 space-y-2">
@@ -51,7 +52,7 @@ export default function Documentation() {
                 ) : <p key={text} className="break-words text-muted">{text}</p>;
               })}
               {id === "mcp" && (
-                <a href="/mcp" className="text-sm font-medium text-accent hover:underline">Connect your assistant →</a>
+                <a href="/mcp" className="text-sm font-medium text-accent hover:underline">Explore MCP tools and prompts ↗</a>
               )}
               {id === "install" && (
                 <div className="divide-y divide-line-strong rounded-xl border border-line-strong bg-surface">

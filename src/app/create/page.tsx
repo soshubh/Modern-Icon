@@ -81,7 +81,7 @@ export default function CreatePage() {
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-5">
         <a href="#workflow" className="text-sm font-medium text-accent hover:underline">Jump to the steps ↓</a>
-        <Link href="/iconography" className="text-sm font-medium text-accent hover:underline">Iconography →</Link>
+        <Link href="/iconography" className="text-sm font-medium text-accent hover:underline">Iconography ↗</Link>
       </div>
 
       <div className="mt-14 grid items-start gap-12 border-t border-line-strong pt-10 md:grid-cols-[13rem_minmax(0,1fr)]">

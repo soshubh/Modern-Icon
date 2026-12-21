@@ -47,7 +47,7 @@ struct SaveButton: View {
         }
     }
 }`}</code></pre>
-        <Link href="/#library" className="text-sm text-accent hover:underline">Browse available icons →</Link>
+        <Link href="/#library" className="text-sm text-accent hover:underline">Browse available icons ↗</Link>
       </section>
       <section id="appearance" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Appearance options</h2>
@@ -67,7 +67,7 @@ struct SaveButton: View {
       <section id="troubleshooting" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Troubleshooting</h2>
         <p className="text-muted">If the import fails, check that ModernIcon is linked to the app target and that Xcode resolved the selected package version. If an icon is missing, check its name in the icon library. Swift package resolution requires access to the repository.</p>
-        <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">View all installation guides →</Link>
+        <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">View all installation guides ↗</Link>
       </section>
     </PlatformGuideLayout>
   );

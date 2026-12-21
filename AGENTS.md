@@ -56,11 +56,82 @@ For offline or local installs only, save the matching archive in vendor/. Run np
 
 ## MCP server
 
-Modern Icon works with AI assistants that support local MCP servers over stdio. With Node.js 24 or newer and npm installed, add a server named modern-icon in the assistant’s MCP settings. Use this launch command.
+Use Node.js 24 or newer with npm to connect Modern Icon to Codex CLI, Claude Code, Claude Desktop, Cursor, VS Code, or another local MCP client. For ChatGPT on the web, use the AI reference prompt instead.
 
-npx -y modern-icon-mcp
+Optional setup prompt for a user to paste into an assistant (only configure MCP when requested):
+Help me connect Modern Icon MCP to my AI assistant. Identify the client or ask which one I use. Check for Node.js 24+ and npm. If you can configure local stdio servers, add modern-icon using npx -y modern-icon-mcp. Preserve existing servers and avoid duplicates. Verify the connection by calling search_icons for "bookmark". If you cannot configure it, give me the steps for my client. If local MCP is unavailable, use https://icon.whimsaas.online/ai.txt as a reference instead and tell me what you could verify.
 
-For separate fields, enter npx as the command and ["-y","modern-icon-mcp"] as the arguments. Save and reconnect, then check that search_icons is available. Running the command in a terminal alone starts the server and waits for input without registering it with an assistant.
+For local stdio settings use the launch command npx -y modern-icon-mcp. Separate fields use npx with arguments ["-y","modern-icon-mcp"].
+
+Or choose your assistant at https://icon.whimsaas.online/mcp#connect.
+
+Claude Code
+Run in your project terminal, then reconnect Claude Code.
+claude mcp add --transport stdio modern-icon -- npx -y modern-icon-mcp
+
+ChatGPT (web)
+ChatGPT web requires a remote MCP server. Paste this prompt into chat to use the AI reference without a live connection.
+Use https://icon.whimsaas.online/ai.txt as the Modern Icon reference. Ask which platform I use and help me add an animated icon with its original interactions. If you cannot read the link, ask me to paste the reference.
+
+Codex CLI
+Run in your terminal, then start a new Codex session.
+codex mcp add modern-icon -- npx -y modern-icon-mcp
+
+Claude Desktop
+Merge the modern-icon entry into claude_desktop_config.json and restart Claude Desktop.
+{
+  "mcpServers": {
+    "modern-icon": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "modern-icon-mcp"
+      ]
+    }
+  }
+}
+
+Cursor
+Merge the modern-icon entry into .cursor/mcp.json in your project.
+{
+  "mcpServers": {
+    "modern-icon": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "modern-icon-mcp"
+      ]
+    }
+  }
+}
+
+VS Code
+Merge the modern-icon entry into .vscode/mcp.json in your workspace.
+{
+  "servers": {
+    "modern-icon": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "modern-icon-mcp"
+      ]
+    }
+  }
+}
+
+Other local MCP clients
+Add a local stdio server named modern-icon. Use npx as the command and enter -y and modern-icon-mcp as separate arguments. For clients using mcpServers, merge this entry into settings.
+{
+  "mcpServers": {
+    "modern-icon": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "modern-icon-mcp"
+      ]
+    }
+  }
+}
 
 Use search_icons or list_icons to discover icons and get_icon to confirm a name. Use get_installation and get_code for the target platform, get_svg for static artwork and get_documentation for guide topics.
 

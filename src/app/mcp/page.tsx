@@ -2,21 +2,20 @@ import Link from "next/link";
 import { InstallSnippet } from "@/components/InstallSnippet";
 import { PlatformGuideLayout, guideHeadingClass, guideSectionClass } from "@/components/PlatformGuideLayout";
 import { ICONS } from "@/lib/icons";
-import { mcpCommand, mcpLaunch, mcpPlatforms, mcpTools } from "@/lib/mcp";
+import { McpSetup } from "@/components/McpSetup";
+import { mcpPlatforms, mcpTools } from "@/lib/mcp";
 import { pageMetadata } from "@/lib/site";
 
 const description = `Give your AI assistant access to all ${ICONS.length} Modern Icon designs. Search by intent, export SVGs and get interactive code for any icon across eight platforms.`;
 export const metadata = pageMetadata({ title: "MCP server · Modern Icon", description, path: "/mcp" });
 
 const sections = [
-  { id: "setup", title: "Server command" },
-  { id: "connect", title: "Connect your assistant" },
+  { id: "setup", title: "MCP setup" },
   { id: "try", title: "Try a prompt" },
   { id: "tools", title: "Available tools" },
   { id: "troubleshooting", title: "Troubleshooting" },
 ];
 
-const servers = { "modern-icon": mcpLaunch };
 const prompts = [
   "Use get_catalog_code to build a React gallery of every Modern Icon. Follow all pages, preserve each icon’s motion and let me toggle each selection.",
   "Use Modern Icon to find three icons for saving an article. Explain which one fits best.",
@@ -28,21 +27,8 @@ export default function McpPage() {
   return (
     <PlatformGuideLayout title="Modern Icon MCP" description={description} sections={sections} showBackLink={false}>
       <section id="setup" className={guideSectionClass}>
-        <h2 className={guideHeadingClass}>Server command</h2>
-        <p>Use any AI assistant that supports local MCP servers over stdio. Install Node.js 24 or newer with npm, then add a server named <code>modern-icon</code> in your assistant’s MCP settings.</p>
-        <InstallSnippet value={mcpCommand} label="Copy MCP server command" />
-        <p>Paste the command into the server settings. Running it directly in a terminal starts the server and waits for input without connecting your assistant.</p>
-        <p className="text-muted">Your assistant uses the Model Context Protocol (MCP) to run the <a className="text-accent hover:underline" href="https://www.npmjs.com/package/modern-icon-mcp">npm package ↗</a> on your computer. The first download requires internet access. The tools read the bundled catalog without editing your files or requiring a Modern Icon API key.</p>
-      </section>
-      <section id="connect" className={guideSectionClass}>
-        <h2 className={guideHeadingClass}>Connect your assistant</h2>
-        <p>If your assistant has separate fields, enter <code>{mcpLaunch.command}</code> as the command and add <code>{mcpLaunch.args[0]}</code> and <code>{mcpLaunch.args[1]}</code> as two arguments in that order.</p>
-        <p className="text-muted">For JSON settings, choose the format your assistant uses. Merge the modern-icon entry with any existing servers.</p>
-        <h3 className="font-medium">mcpServers</h3>
-        <InstallSnippet value={JSON.stringify({ mcpServers: servers }, null, 2)} label="Copy mcpServers configuration" />
-        <h3 className="font-medium">servers</h3>
-        <InstallSnippet value={JSON.stringify({ servers }, null, 2)} label="Copy servers configuration" />
-        <p>Save and reconnect. Check that <code>search_icons</code> appears in the tool list, then <a href="#try" className="text-accent hover:underline">try a prompt</a>.</p>
+        <h2 className={guideHeadingClass}>MCP setup</h2>
+        <McpSetup />
       </section>
       <section id="try" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Try a prompt</h2>

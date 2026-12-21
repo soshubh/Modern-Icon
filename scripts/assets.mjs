@@ -6,18 +6,43 @@ if (destination === "public") copyFileSync("library/dist/web.js", "public/modern
 execFileSync("npm", ["pack", "./library", "./packages/web", "./packages/vue", "./packages/svelte",
   "--ignore-scripts", "--pack-destination", destination, "--silent"], { stdio: "inherit" });
 
-// Use the same sources as the website for both checked-in documents.
+// Use the same sources as the website for the checked-in documentation.
 if (destination === "public") {
   const { build } = await import("esbuild");
   const { existsSync, readFileSync, writeFileSync } = await import("node:fs");
   const { outputFiles } = await build({
     stdin: {
-      contents: 'export { GET } from "./src/app/ai.txt/route.ts"; export { changelog } from "./src/lib/changelog.ts";',
+      contents: 'export { setupIntro, webHint, clientSetups, setupPrompt } from "./src/lib/mcp-setup.ts"; export { mcpCommand } from "./src/lib/mcp.ts"; export { GET } from "./src/app/ai.txt/route.ts"; export { changelog } from "./src/lib/changelog.ts";',
       resolveDir: process.cwd(),
     },
     bundle: true, platform: "node", format: "esm", write: false,
   });
-  const { GET, changelog } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
+  const { GET, changelog, setupIntro, webHint, clientSetups, setupPrompt, mcpCommand } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
+  const setup = [
+    "<!-- BEGIN:mcp-setup -->",
+    setupIntro + " " + webHint,
+    "", "<details>", "<summary>Show setup prompt</summary>", "",
+    "```text", setupPrompt, "```", "", "</details>", "",
+    "Or use this command in your local MCP server settings.", "",
+    "```sh", mcpCommand, "```", "",
+    "**Or [choose your AI assistant](https://icon.whimsaas.online/mcp#connect)**", "",
+    "| Assistant | Setup |", "| --- | --- |",
+    ...clientSetups.map(({ name, value, prompt, hint }) => {
+      const text = prompt ? "[Use the AI reference](https://icon.whimsaas.online/ai.txt) for guidance without a live connection."
+        : value.startsWith("{") ? hint + " [Copy JSON](https://icon.whimsaas.online/mcp#connect)"
+        : "`" + value + "`";
+      return "| " + name + " | " + text + " |";
+    }),
+    "", "After connecting a local server, check for `search_icons` and try this prompt.",
+    "<!-- END:mcp-setup -->",
+  ].join("\n");
+  for (const path of ["README.md", "packages/mcp/README.md"]) {
+    const source = readFileSync(path, "utf8");
+    const marker = /<!-- BEGIN:mcp-setup -->[\s\S]*?<!-- END:mcp-setup -->/;
+    if (!marker.test(source)) throw Error("Missing MCP setup section in " + path);
+    const result = source.replace(marker, () => setup);
+    if (source !== result) writeFileSync(path, result);
+  }
   const sections = changelog().map(({ title, entries, url }) => {
     const lines = ["## " + title];
     if (url) lines.push(`[Check published versions](${url})`);

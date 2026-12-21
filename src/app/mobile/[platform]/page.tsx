@@ -56,7 +56,7 @@ export default async function MobileGuide({ params }: { params: Promise<{ platfo
       <section id="resources" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Resources</h2>
         <a href={guide.link} className="block text-sm text-accent hover:underline">{guide.linkLabel}</a>
-        <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">View all installation guides →</Link>
+        <Link href="/documentation#mobile" className="text-sm text-accent hover:underline">View all installation guides ↗</Link>
       </section>
     </PlatformGuideLayout>
   );
