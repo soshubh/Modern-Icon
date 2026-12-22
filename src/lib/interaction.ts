@@ -27,7 +27,8 @@ export function createInteraction(update: (state: IconState) => void, clickMs = 
 
   const activation = (key: string) => key === "Enter" || key === " ";
   const handlers = {
-    onPointerEnter() {
+    onPointerEnter(event?: { pointerType: string }) {
+      if (event?.pointerType === "touch") return;
       hovered = true;
       if (current === "idle") setState("hover");
     },

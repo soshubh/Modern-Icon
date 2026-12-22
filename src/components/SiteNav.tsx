@@ -1,5 +1,6 @@
 "use client";
 
+import { useActionIcon } from "./useActionIcon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,6 +24,8 @@ export function SiteNav() {
   const designTrigger = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+
+  const menu = useActionIcon(open ? "close" : "menu", "standalone");
 
   function closeAll() {
     setDesignOpen(false);
@@ -74,15 +77,14 @@ export function SiteNav() {
       <button
         ref={trigger}
         type="button"
+        {...menu.handlers}
         aria-label={open ? "Close navigation" : "Open navigation"}
         aria-expanded={open}
         aria-controls="resource-links"
         onClick={() => open ? closeAll() : setOpen(true)}
         className="grid size-11 place-items-center rounded-full bg-surface hover:bg-surface-2 focus-visible:outline-accent sm:hidden"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-          <path d={open ? "M6 6l12 12M18 6 6 18" : "M3 6h18M3 12h18M3 18h18"} />
-        </svg>
+        {menu.glyph}
       </button>
       <div
         id="resource-links"

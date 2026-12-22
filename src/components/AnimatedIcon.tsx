@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useId, type ComponentPropsWithoutRef, type CSSProperties, type Ref } from "react";
-import { DEFAULT_STROKE, bareStyle, fillShapes, hasKnock, isKnock, liquidShape, motionStyle, shapeAttributes } from "../lib/icon-model.ts";
+import { DEFAULT_STROKE, bareStyle, hasKnock, isKnock, selectionLayers, motionStyle, shapeAttributes } from "../lib/icon-model.ts";
 import type { IconDef, IconState, IconStatus, Shape, Variant } from "../lib/icon-model.js";
 
 export type IconProps = Omit<ComponentPropsWithoutRef<"svg">, "children" | "strokeWidth" | "color"> & {
@@ -56,8 +56,6 @@ export function AnimatedIcon({
   const isActive = active ?? state === "click";
   const liquid = variant === "outline" && (active !== undefined || state === "click");
   const knocks = hasKnock(icon) && (variant === "filled" || liquid);
-  const fill = liquidShape(icon.fill);
-  const parts = icon.parts.filter((p) => fillShapes(p).length > 0);
 
   return (
     <svg
@@ -112,12 +110,12 @@ export function AnimatedIcon({
         </g>
         {liquid && (
           <g mask={knocks ? `url(#${uid})` : undefined} stroke="none">
-            {parts.map((part) => (
-              <g key={part.id} className="mi-part" style={motionStyle(part) as CSSProperties}>
-                <clipPath id={`${uid}-${part.id}`}>
-                  {fillShapes(part).map((s, i) => createElement(s.tag, { key: i, ...s.attrs }))}
+            {selectionLayers(icon).map(({ part, shapes, id, fill }) => (
+              <g key={id} className="mi-part" style={motionStyle(part) as CSSProperties}>
+                <clipPath id={`${uid}-${id}`}>
+                  {shapes.map((s, i) => createElement(s.tag, { key: i, ...s.attrs }))}
                 </clipPath>
-                <g clipPath={`url(#${uid}-${part.id})`}>
+                <g clipPath={`url(#${uid}-${id})`}>
                   <g transform={fill.skew ? "skewX(-12)" : undefined}>
                     {createElement(fill.tag, {
                       ...fill.attrs,

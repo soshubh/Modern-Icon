@@ -1,5 +1,6 @@
 "use client";
 
+import { useActionIcon } from "./useActionIcon";
 import Link from "next/link";
 import { searchIcons } from "@/lib/icon-search";
 import { useMemo, useRef, useState } from "react";
@@ -27,6 +28,8 @@ const PREVIEWS: { id: Preview; label: string }[] = [
 ];
 
 export function IconLibrary() {
+  const search = useActionIcon("search", "inline", "text-muted");
+  const clear = useActionIcon("close");
   const [variant, setVariant] = useState<Variant>("outline");
   const [preview, setPreview] = useState<Preview>("live");
   const [selected, setSelected] = useState(ICONS[0].slug);
@@ -66,11 +69,9 @@ export function IconLibrary() {
       <div>
         <div className="flex flex-wrap items-center gap-3 max-sm:justify-center sm:flex-nowrap">
           <div className="flex h-10 w-full items-center gap-2 rounded-full bg-surface px-4 focus-within:outline-2 focus-within:outline-accent sm:w-0 sm:min-w-0 sm:flex-1">
-            <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="text-muted">
-              <circle cx="11" cy="11" r="6" />
-              <path d="M15.5 15.5 20 20" />
-            </svg>
+            {search.glyph}
             <input
+              {...search.handlers}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search icons or keywords"
@@ -78,10 +79,8 @@ export function IconLibrary() {
               className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
             />
             {query && (
-              <button onClick={() => setQuery("")} aria-label="Clear search" className="text-muted hover:text-foreground">
-                <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
+              <button {...clear.handlers} onClick={() => setQuery("")} aria-label="Clear search" className="-mr-2 grid size-9 shrink-0 place-items-center rounded-full text-muted hover:text-foreground focus-visible:outline-accent">
+                {clear.glyph}
               </button>
             )}
           </div>

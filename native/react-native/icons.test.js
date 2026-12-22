@@ -2,9 +2,9 @@ import React from "react";
 import { act, create } from "react-test-renderer";
 import { Path, G } from "react-native-svg";
 import * as icons from "./index";
+import catalog from "./icons.json";
 
 test("selection survives a tap and every icon renders", async () => {
-  const catalog = require("./icons.json");
   expect(Object.keys(icons).map(name => name.toLowerCase()).sort()).toEqual(Object.keys(catalog).sort());
   const onPress = jest.fn();
   let tree;

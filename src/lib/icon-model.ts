@@ -77,14 +77,14 @@ export function liquidShape(fill: Fill = { type: "liquid" }): {
       return {
         tag: "circle" as const,
         attrs: { cx: fill.cx, cy: fill.cy, r: fill.r },
-        style: { transformBox: "fill-box", transformOrigin: "center", "--off": "scale(0)" },
+        style: { transformBox: "fill-box", transformOrigin: "center", "--mi-enter": "400ms cubic-bezier(.2,1.45,.45,1)", "--off": "scale(0)" },
         skew: false,
       };
     case "sweep":
       return {
         tag: "rect" as const,
         attrs: { x: 2, y: 0, width: 28, height: 24 },
-        style: { transformBox: "fill-box", transformOrigin: "center", "--off": "translateX(-30px)" },
+        style: { transformBox: "fill-box", transformOrigin: "center", "--mi-enter": "360ms cubic-bezier(.42,0,.18,1)", "--off": "translateX(-30px)" },
         skew: true,
       };
     default:
@@ -94,11 +94,45 @@ export function liquidShape(fill: Fill = { type: "liquid" }): {
         style: {
           transformBox: "fill-box",
           transformOrigin: fill.from === "top" ? "50% 0%" : "50% 100%",
+          "--mi-enter": fill.from === "top" ? "430ms cubic-bezier(.32,0,.24,1)" : "510ms cubic-bezier(.34,1.4,.64,1)",
           "--off": "scaleY(0)",
         },
         skew: false,
       };
   }
+}
+
+/** Keep each clip attached to its moving part, even when tiles enter separately. */
+export function selectionLayers(icon: IconDef) {
+  const fill = liquidShape(icon.fill);
+  const separate = ["grid", "users", "userplus", "server", "qrcode"].includes(icon.slug);
+  const layers = icon.parts.flatMap(part => {
+    const shapes = fillShapes(part);
+    if (!shapes.length) return [];
+    return (separate ? shapes.map(shape => [shape]) : [shapes]).map((group, i) => ({
+      part, shapes: group, id: part.id + "-" + i,
+    }));
+  });
+  return layers.map((layer, index) => {
+    // Let the body lead upward into the head.
+    const step = ["user", "users", "userplus"].includes(icon.slug) ? layers.length - 1 - index : index;
+    const shape = layer.shapes[0];
+    // Each grid tile blooms from its own centre, rather than the gap between tiles.
+    const level = icon.slug === "grid" && shape.tag === "rect"
+      ? liquidShape({ type: "bloom", cx: Number(shape.attrs.x) + 3, cy: Number(shape.attrs.y) + 3, r: 5 })
+      : fill;
+    return {
+      ...layer,
+      fill: {
+        ...level,
+        style: {
+          ...level.style,
+          "--mi-step": String(Math.min(step, 3)),
+          "--mi-reverse": String(Math.min(layers.length - 1 - step, 3)),
+        },
+      },
+    };
+  });
 }
 
 const cssTransform = (t: string) => t.replace(/translate\(([-\d.]+) ([-\d.]+)\)/g, "translate($1px, $2px)");

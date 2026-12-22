@@ -87,11 +87,11 @@ body {
 /* Click previews remount each cycle. Start their fills in sync with the staggered motion. */
 @media (prefers-reduced-motion: no-preference) {
   #library .mi[data-s="click"][data-active="true"] .mi-liquid {
-    transition-delay: calc(var(--d, 0ms) + 60ms);
+    transition-delay: calc(var(--d, 0ms) + var(--mi-lead) + var(--mi-step) * var(--mi-stagger));
   }
 
   #library .mi[data-s="click"][data-active="true"] .mi-detail {
-    transition-delay: calc(var(--d, 0ms) + 220ms);
+    transition-delay: calc(var(--d, 0ms) + var(--mi-cut));
   }
 
   #library .mi[data-s="click"][data-active="true"] .mi-bare {

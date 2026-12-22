@@ -1,5 +1,6 @@
 "use client";
 
+import { useActionIcon } from "./useActionIcon";
 import { useState } from "react";
 import type { IconDef, Variant } from "@/lib/icons";
 import { buildPrompt, buildReact, buildSvg, buildTsx, downloadBlob, downloadSvg, pngBlob, type PreviewState } from "@/lib/export";
@@ -64,6 +65,7 @@ export function ExportControls({ icon, variant, color, strokeWidth, state }: {
   const [scale, setScale] = useState(4);
   const [status, setStatus] = useState<string | null>(null);
 
+  const action = useActionIcon(mode === "copy" ? "copy" : "download");
   const options = { variant, color, strokeWidth };
   const file = `${icon.slug}-${variant}`;
   const pngSize = PNG_BASE * scale;
@@ -140,15 +142,12 @@ export function ExportControls({ icon, variant, color, strokeWidth, state }: {
         </div>
         <button
           type="button"
+          {...action.handlers}
           onClick={run}
           className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-foreground px-3.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
         >
           <span aria-live="polite">{status ?? (mode === "copy" ? "Copy" : "Download")}</span>
-          <svg aria-hidden viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-            {mode === "copy"
-              ? <path d="M9 9h9a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 18 21H9a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 9 9ZM4.5 15V5A1.5 1.5 0 0 1 6 3.5h10" />
-              : <path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" />}
-          </svg>
+          {action.glyph}
         </button>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { DEFAULT_STROKE, bareStyle, fillShapes, hasKnock, isKnock, liquidShape, motionStyle, shapeAttributes, type IconDef, type Motion, type Variant } from "./icon-model.ts";
+import { DEFAULT_STROKE, bareStyle, hasKnock, isKnock, selectionLayers, motionStyle, shapeAttributes, type IconDef, type Motion, type Variant } from "./icon-model.ts";
 import { createInteraction } from "./interaction.ts";
 import css from "../components/motion.css";
 
@@ -151,16 +151,13 @@ function defineElement() {
         content.append(layer);
       }
       if (liquid) {
-        const fill = liquidShape(icon.fill);
         const fills = svgNode("g", { stroke: "none" });
         if (knocks) fills.setAttribute("mask", "url(#cut)");
-        for (const part of icon.parts) {
-          const shapes = fillShapes(part);
-          if (!shapes.length) continue;
+        for (const { part, shapes, id, fill } of selectionLayers(icon)) {
           const layer = group(part);
-          const clip = svgNode("clipPath", { id: `fill-${part.id}` });
+          const clip = svgNode("clipPath", { id: `fill-${id}` });
           for (const shape of shapes) clip.append(svgNode(shape.tag, shape.attrs));
-          const clipped = svgNode("g", { "clip-path": `url(#fill-${part.id})` });
+          const clipped = svgNode("g", { "clip-path": `url(#fill-${id})` });
           const skew = svgNode("g", fill.skew ? { transform: "skewX(-12)" } : {});
           const level = svgNode(fill.tag, { ...fill.attrs, class: "mi-liquid", fill: "currentColor" });
           for (const [key, value] of Object.entries(fill.style)) {
@@ -190,7 +187,7 @@ function defineElement() {
         svg.dataset.s = this.blocked() ? "idle" : state;
       }, icon.clickMs);
       const h = this.interaction.handlers;
-      target.addEventListener("pointerenter", h.onPointerEnter, options);
+      target.addEventListener("pointerenter", event => h.onPointerEnter(event as PointerEvent), options);
       target.addEventListener("pointerleave", h.onPointerLeave, options);
       target.addEventListener("pointerdown", event => h.onPointerDown(event as PointerEvent), options);
       target.addEventListener("pointerup", h.onPointerUp, options);

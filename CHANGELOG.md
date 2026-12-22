@@ -12,6 +12,14 @@
 
 ## Website
 
+### 2026-12-22
+
+- Added a five-button navigation demo to the homepage. Select an icon with a click, tap, Enter or Space to see the previous selection drain and the new one fill.
+- Replaced static icons in installation, Copy for AI, export, search, bundle details and mobile menu controls. The whole button responds to interaction.
+- Standardized icon sizes and stroke weights for inline actions, standalone buttons and navigation. Enlarged the clear-search target.
+- Refined Search and Bookmark shapes, added staggered Chat dots and gave Copy, Home, Bookmark, Folder and Play distinct movements.
+- Added staggered fills and reverse drains for layered icons. Touch skips hover, and reduced motion keeps state changes immediate.
+
 ### 2026-12-21
 
 - Added 11 side-by-side comparisons with live icon examples, official sources and eight rows covering motion, web and mobile packages, Figma, AI tools and library-specific features.
@@ -50,6 +58,10 @@
 ## Figma
 
 [View Figma plugin](https://icon.whimsaas.online/figma)
+
+### Unreleased · 2026-12-22
+
+- Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.
 
 ### Community review · 2026-12-21
 

@@ -1,6 +1,7 @@
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { CopyAiText } from "@/components/CopyAiText";
+import { HeroStrip } from "@/components/HeroStrip";
 import { HeroInstall } from "@/components/HeroInstall";
 import { mobileGuidePath, mobilePlatforms, packages } from "@/lib/guide";
 import { IconLibrary } from "@/components/IconLibrary";
@@ -24,6 +25,7 @@ export default function Home() {
               Explore {ICONS.length} free interactive icons. Download SVG or PNG, or use animated icons across eight web and native platforms.
             </p>
           </div>
+          <HeroStrip />
         </div>
         <HeroInstall
           options={packages.toSorted((a, b) => Number(a.framework === "Web") - Number(b.framework === "Web"))}

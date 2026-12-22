@@ -42,8 +42,8 @@ const actions: IconDef[] = [
     slug: "copy", name: "Copy", tags: ["duplicate", "clipboard", "clone"],
     root: { press: "scale(.9)" },
     parts: [
-      { id: "back", shapes: [path("M4 15V6.5A2.5 2.5 0 0 1 6.5 4H15", "stroke")] },
-      { id: "front", hover: "translate(1px,1px)", click: `mi-nod 600ms ${OUT}`,
+      { id: "back", click: `mi-copy-back 580ms ${OUT}`, shapes: [path("M4 15V6.5A2.5 2.5 0 0 1 6.5 4H15", "stroke")] },
+      { id: "front", hover: "translate(1px,1px)", click: `mi-copy-front 580ms ${OUT}`,
         shapes: [rect(8, 8, 12, 12, "medium")] },
     ],
   },
@@ -618,6 +618,7 @@ export const ICONS: IconDef[] = [
         id: "door",
         origin: "12px 16px",
         hover: "scaleX(1.25)",
+        click: `mi-home-door 650ms ${OUT}`,
         shapes: [path("M10 16h4", "knockLine")],
       },
     ],
@@ -629,8 +630,8 @@ export const ICONS: IconDef[] = [
     root: { origin: "11px 11px", hover: "rotate(-10deg) scale(1.05)", press: "scale(.88)", click: "mi-search-scan 820ms ease-in-out" },
     fill: { type: "bloom", cx: 11, cy: 11, r: 7.5 },
     parts: [
-      { id: "lens", origin: "11px 11px", click: "mi-search-zoom 820ms ease-in-out", shapes: [circle(11, 11, 6.25), path("M8.25 10a2.75 2.75 0 0 1 2-2.25", "knockLine")] },
-      { id: "handle", shapes: [line(15.75, 15.75, 19.5, 19.5)] },
+      { id: "lens", origin: "11px 11px", click: "mi-search-zoom 820ms ease-in-out", shapes: [circle(11, 11, 6.5), path("M8.25 10a2.75 2.75 0 0 1 2-2.25", "knockLine")] },
+      { id: "handle", shapes: [line(15.6, 15.6, 19.5, 19.5)] },
     ],
   },
   {
@@ -645,13 +646,13 @@ export const ICONS: IconDef[] = [
     slug: "bookmark",
     name: "Bookmark",
     tags: ["save", "read later", "tag"],
-    root: { origin: "12px 4px", hover: "translateY(-1.5px)", press: "scaleY(.9)", click: `mi-hop 550ms ${OUT}` },
+    root: { origin: "12px 4px", hover: "translateY(-1.5px)", press: "scaleY(.9)", click: `mi-bookmark-set 550ms ${OUT}` },
     fill: { type: "liquid", from: "top" },
     parts: [
       {
         id: "body",
         shapes: [
-          path("M9 4h6a3 3 0 0 1 3 3v12.2a.8.8 0 0 1-1.25.66L12 16.6l-4.75 3.26A.8.8 0 0 1 6 19.2V7a3 3 0 0 1 3-3Z"),
+          path("M8.5 4h7a3 3 0 0 1 3 3v12.2a.8.8 0 0 1-1.25.66L12 16.6l-5.25 3.26A.8.8 0 0 1 5.5 19.2V7a3 3 0 0 1 3-3Z"),
         ],
       },
     ],
@@ -870,15 +871,19 @@ export const ICONS: IconDef[] = [
     tags: ["message", "comment", "reply"],
     root: { hover: "rotate(-5deg)", press: "scale(.9)", click: `mi-chat-open 700ms ${OUT}` },
     parts: [
-      { id: "bubble", shapes: [path("M9 4.5h6a5 5 0 0 1 5 5v3a5 5 0 0 1-5 5h-4L5 20l.75-3.7A5 5 0 0 1 4 12.5v-3a5 5 0 0 1 5-5Z"),
-        ...[8.5, 12, 15.5].map(x => circle(x, 11, 1, "knock"))] },
+      { id: "bubble", shapes: [path("M9 4.5h6a5 5 0 0 1 5 5v3a5 5 0 0 1-5 5h-4L5 20l.75-3.7A5 5 0 0 1 4 12.5v-3a5 5 0 0 1 5-5Z")] },
+      ...[8.5, 12, 15.5].map((x, i) => ({
+        id: `dot-${i}`,
+        click: `mi-chat-dot-${i} 780ms ease-in-out`,
+        shapes: [circle(x, 11, 1, "knock")],
+      })),
     ],
   },
   {
     slug: "folder",
     name: "Folder",
     tags: ["files", "directory", "documents"],
-    root: { hover: "rotate(-5deg)", press: "scale(.9)", click: `mi-squash 600ms ${OUT}` },
+    root: { origin: "12px 19px", hover: "rotate(-5deg)", press: "scale(.9)", click: `mi-folder-open 620ms ${OUT}` },
     parts: [
       { id: "cover", shapes: [path("M3.5 8a3 3 0 0 1 3-3H10l2.5 2.5h5a3 3 0 0 1 3 3V16a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3Z")] },
     ],
@@ -887,7 +892,7 @@ export const ICONS: IconDef[] = [
     slug: "play",
     name: "Play",
     tags: ["start", "video", "media"],
-    root: { hover: "translateX(1px)", press: "scale(.88)", click: `mi-float 750ms ${OUT}` },
+    root: { hover: "translateX(1px)", press: "scale(.88)", click: `mi-play-forward 600ms ${OUT}` },
     fill: { type: "sweep" },
     parts: [
       { id: "triangle", shapes: [path("M6 6a1.75 1.75 0 0 1 2.65-1.5l10 6a1.75 1.75 0 0 1 0 3l-10 6A1.75 1.75 0 0 1 6 18Z")] },

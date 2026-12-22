@@ -20,6 +20,14 @@ try {
   page.on("console", message => {
     if (message.type() === "error" && /hydrat/i.test(message.text())) errors.push(message.text());
   });
+  const nav = page.getByRole("group", { name: "Animated navigation example" });
+  const saved = nav.getByRole("button", { name: "Bookmark" });
+  await saved.press("Space");
+  assert.equal(await saved.getAttribute("aria-pressed"), "true");
+  assert.equal(await saved.locator("svg").getAttribute("stroke-width"), "1.5");
+  await nav.getByRole("button", { name: "Bell" }).press("Enter");
+  assert.equal(await saved.locator("svg").getAttribute("data-active"), "false");
+  assert.equal(await nav.locator('[aria-pressed="true"]').count(), 1);
   const search = page.getByLabel("Search icons");
   const catalog = page.locator("#library button[title]");
   assert.ok(await catalog.count() >= 100);
@@ -293,7 +301,11 @@ try {
   await activeStep.waitFor();
   assert.deepEqual(errors, []);
   await page.goto("/");
-  await page.getByRole("button", { name: "Copy for AI" }).click();
+  const aiCopy = page.getByRole("button", { name: "Copy for AI" });
+  await aiCopy.hover();
+  assert.equal(await aiCopy.locator("svg.mi").getAttribute("data-s"), "hover");
+  await aiCopy.press("Space");
+  await page.getByRole("button", { name: "Copied", exact: true }).locator('svg.mi[data-s="click"]').waitFor();
   const aiClipboard = await page.evaluate(() => navigator.clipboard.readText());
   const aiResponse = await page.request.get("/ai.txt");
   assert.equal(aiClipboard, await aiResponse.text());
@@ -323,7 +335,9 @@ try {
     await platforms.selectOption(option);
     const snippet = await page.locator("code[aria-live]").innerText();
     assert.ok(installs.includes(snippet), snippet);
-    await page.locator('button[aria-label="Copy install command"], button[aria-label$="setup snippet"]').click();
+    const installCopy = page.locator('button[aria-label="Copy install command"], button[aria-label$="setup snippet"]');
+    await installCopy.click();
+    assert.equal(await installCopy.locator("svg.mi").getAttribute("data-s"), "click");
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), snippet);
   }
   await page.goto("/documentation");
@@ -357,8 +371,40 @@ try {
   assert.equal(await svg.getAttribute("data-s"), "press");
   await page.keyboard.up("Space");
   assert.equal(await svg.getAttribute("data-s"), "click");
+  const tile = page.locator("modern-icon");
+  await tile.evaluate(icon => {
+    icon.setAttribute("name", "grid");
+    icon.setAttribute("state", "idle");
+    icon.setAttribute("active", "false");
+  });
+  const levels = svg.locator(".mi-liquid");
+  const transforms = () => levels.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).transform));
+  const empty = await transforms();
+  assert.equal(empty.length, 4);
+  await tile.evaluate(icon => {
+    icon.setAttribute("active", "true");
+    icon.setAttribute("state", "click");
+  });
+  assert.deepEqual(await levels.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).transitionDelay)),
+    ["0.06s", "0.11s", "0.16s", "0.21s"]);
+  assert.match(await svg.locator("g").first().evaluate(g => getComputedStyle(g).animationName), /mi-select/);
+  await page.waitForTimeout(150);
+  await tile.evaluate(icon => icon.setAttribute("active", "false"));
+  assert.deepEqual(await levels.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).transitionDelay)),
+    ["0.054s", "0.036s", "0.018s", "0s"]);
+  await page.waitForTimeout(300);
+  assert.deepEqual(await transforms(), empty);
+  await tile.evaluate(icon => icon.setAttribute("active", "true"));
+  await page.waitForTimeout(700);
+  assert.deepEqual(await transforms(), Array(4).fill("none"));
+  await tile.evaluate(icon => {
+    icon.removeAttribute("active");
+    icon.setAttribute("name", "heart");
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await svg.locator("g").first().evaluate(g => getComputedStyle(g).animationName), "none");
+  await tile.evaluate(icon => icon.setAttribute("state", "press"));
+  assert.equal(await svg.locator("g").first().evaluate(g => getComputedStyle(g).transform), "none");
   const names = readdirSync("library/dist/icons").filter(f => f.endsWith(".js")).map(f => f.slice(0,-3));
   await page.evaluate(names => {
     const icon = document.querySelector("modern-icon");

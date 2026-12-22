@@ -1,10 +1,12 @@
 "use client";
 
+import { useActionIcon } from "./useActionIcon";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { mobilePlatforms, packages } from "@/lib/guide";
 
 function BundleSize({ pkg }: { pkg: (typeof packages)[number] }) {
+  const info = useActionIcon("info");
   const id = useId();
   const container = useRef<HTMLSpanElement>(null);
   const [mode, setMode] = useState<"closed" | "preview" | "pinned">("closed");
@@ -39,21 +41,22 @@ function BundleSize({ pkg }: { pkg: (typeof packages)[number] }) {
     >
       <button
         type="button"
+        {...info.handlers}
         aria-describedby={id}
         aria-expanded={open}
         onFocus={event => {
           if (event.currentTarget.matches(":focus-visible")) setMode("preview");
         }}
-        onBlur={() => setMode("closed")}
+        onBlur={() => {
+          info.handlers.onBlur();
+          setMode("closed");
+        }}
         onClick={() => setMode(mode === "pinned" ? "closed" : "pinned")}
         className="flex h-11 cursor-pointer items-center gap-1 rounded-full px-1 hover:text-foreground focus-visible:outline-accent aria-expanded:text-accent"
       >
         {pkg.gzipKB} KB gzip
         <span className="sr-only">Bundle size details</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v5M12 8h.01" />
-        </svg>
+        {info.glyph}
       </button>
       <span
         id={id}
@@ -87,6 +90,8 @@ export function HeroInstall({ options, previews }: {
     setStatus("idle");
   }
 
+  const action = useActionIcon(status === "copied" ? "check" : "copy", "standalone");
+
   async function copy() {
     clearTimeout(timer.current);
     try {
@@ -117,11 +122,9 @@ export function HeroInstall({ options, previews }: {
       </div>
       <div className="flex min-h-18 w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
         <code aria-live="polite" className={`min-w-0 select-all wrap-anywhere py-2 text-xs ${preview ? "" : "sm:text-sm"}`}>{install}</code>
-        <button type="button" aria-label={preview ? `Copy ${preview.label} setup snippet` : "Copy install command"} onClick={copy}
+        <button type="button" aria-label={preview ? `Copy ${preview.label} setup snippet` : "Copy install command"} {...action.handlers} onClick={copy}
           className="ml-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-accent hover:bg-accent/10 focus-visible:outline-accent">
-          <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            {status === "copied" ? <path d="m4 12 5 5L20 6" /> : <><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></>}
-          </svg>
+          {action.glyph}
         </button>
       </div>
       {preview ? (

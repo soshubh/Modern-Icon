@@ -1,5 +1,9 @@
 # Modern Icon for Figma
 
+## Unreleased · 2026-12-22
+
+- Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.
+
 ## Community review · 2026-12-21
 
 - Submitted Modern Icon to Figma Community for review. Public availability is pending approval.

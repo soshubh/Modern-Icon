@@ -18,7 +18,7 @@ export function createIcon(icon: IconDef) {
         icon={icon}
         svgRef={ref}
         state={state}
-        onPointerEnter={(event) => { handlers.onPointerEnter(); props.onPointerEnter?.(event); }}
+        onPointerEnter={(event) => { handlers.onPointerEnter(event); props.onPointerEnter?.(event); }}
         onPointerLeave={(event) => { handlers.onPointerLeave(); props.onPointerLeave?.(event); }}
         onPointerDown={(event) => { handlers.onPointerDown(event); props.onPointerDown?.(event); }}
         onPointerUp={(event) => { handlers.onPointerUp(); props.onPointerUp?.(event); }}

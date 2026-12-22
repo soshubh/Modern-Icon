@@ -37,6 +37,18 @@ Web 0.3.0 adds optional `status` values for `loading`, `success` and `error`, pl
 
 Bind `active` to the same value as `aria-pressed` on a toggle or to the current route for navigation. A click plays the animation. Only your app changes the selection. In React, omitting `active` allows a brief fill on click.
 
+### Button sizing
+
+The [homepage navigation demo](https://icon.whimsaas.online/) keeps the last icon you select filled. Use Tab to move between buttons and Enter or Space to select one.
+
+| Website control | Icon size | Stroke on the 24-unit grid |
+| --- | ---: | ---: |
+| Inline action | 16 px | 1.75 |
+| Standalone action | 20 px | 1.5 |
+| Navigation | 24 px | 1.5 |
+
+The library defaults remain 24 px and a 1.25 stroke. For a React button, spread the handlers from `useIconState()` on the button and pass its `state` to the icon. Set `active={false}` on one-time actions such as Copy. Keep a visible label or give an icon-only button an accessible name.
+
 ## Mobile platforms
 
 The mobile renderers share the icon catalog and support tap motion and app-controlled selection. These are alpha integrations.
@@ -146,17 +158,17 @@ New icons automatically include `modern-icon-mcp` in the catalog version PR. For
 
 ## Bundle measurements for the 203-icon catalog
 
-The React Heart component with motion styles totals **10.6 KB gzip**, excluding React. The full JavaScript web component with all 203 icons and animations totals **48.7 KB gzip**.
+The React Heart component with motion styles totals **11.2 KB gzip**, excluding React. The full JavaScript web component with all 203 icons and animations totals **49.4 KB gzip**.
 
 These measurements use decimal KB and exclude framework runtimes. JavaScript and CSS are compressed separately and their gzip sizes are added together.
 
 | Import pattern | Minified | Gzip |
 | --- | ---: | ---: |
-| JavaScript full catalog (`import "modern-icon"`) | 159.5 KB | 48.7 KB |
-| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 65.9 KB | 13.3 KB |
-| React Heart + styles | 50.5 KB | 10.6 KB |
-| Vue Heart | 66.0 KB | 13.4 KB |
-| Svelte Heart | 66.3 KB | 13.5 KB |
+| JavaScript full catalog (`import "modern-icon"`) | 161.9 KB | 49.4 KB |
+| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 68.0 KB | 14.0 KB |
+| React Heart + styles | 52.4 KB | 11.2 KB |
+| Vue Heart | 68.2 KB | 14.1 KB |
+| Svelte Heart | 68.5 KB | 14.2 KB |
 
 The JavaScript package supports per-icon imports. Vue and Svelte include the shared renderer once and only the imported icon definitions. Run `npm run size` to check for regressions. A passing result means gzip size is within 10% growth of the committed baseline.
 
