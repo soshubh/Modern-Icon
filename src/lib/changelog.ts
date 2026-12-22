@@ -53,7 +53,9 @@ export function changelog(): ChangelogSection[] {
         swiftui: "0.3.0-alpha.2", "android-compose": "0.3.0-alpha.2",
       } as Record<string, string>,
       notes: [
-        "Refined the Search lens and widened Bookmark for more consistent visual weight.",
+        "All 203 web icons now share updated press and release timing and a gentle rebound on selection. Reduced motion preferences are respected.",
+        "On the web, fills expand or sweep into place at different speeds. Multi-part icons reveal their layers in sequence and reverse the order when deselected.",
+        "Seven icons received additional refinements across web and native platforms. Search has a refined lens and Bookmark is wider for more consistent visual weight.",
         "Chat dots move in sequence, the two Copy sheets separate and settle, and the Home door responds as the house lands.",
         "Bookmark settles into place, Folder tilts open and Play moves forward.",
       ],
