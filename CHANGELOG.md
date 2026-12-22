@@ -14,6 +14,7 @@
 
 ### 2026-12-22
 
+- Updated Android Compose installation examples to 0.3.0-alpha.2 on Maven Central.
 - Added a five-button navigation demo to the homepage. Select an icon with a click, tap, Enter or Space to see the previous selection drain and the new one fill.
 - Replaced static icons in installation, Copy for AI, export, search, bundle details and mobile menu controls. The whole button responds to interaction.
 - Standardized icon sizes and stroke weights for inline actions, standalone buttons and navigation. Enlarged the clear-search target.

@@ -56,7 +56,7 @@ For Android API 23+, include `mavenCentral()` in `dependencyResolutionManagement
 
 ```kotlin
 dependencies {
-    implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")
+    implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2")
 }
 ```
 

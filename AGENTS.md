@@ -147,7 +147,7 @@ React Native and Expo: In Expo, run npx expo install react-native-svg. In bare R
 
 iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.1 and link the ModernIcon product. Use ProgressView while saving and disable the control with .disabled(isSaving). Update active after confirmation and show a retry action on failure. ModernIcon has no status parameter.
 
-Android API 23+: Include mavenCentral() in dependencyResolutionManagement.repositories in settings.gradle.kts. Add implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1") to dependencies in the app’s build.gradle.kts and sync Gradle. Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
+Android API 23+: Include mavenCentral() in dependencyResolutionManagement.repositories in settings.gradle.kts. Add implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2") to dependencies in the app’s build.gradle.kts and sync Gradle. Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
 
 Flutter: Run flutter pub add modern_icon:0.3.0-alpha.3. Flutter supports optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
 
@@ -635,7 +635,7 @@ Make sure mavenCentral() is in dependencyResolutionManagement.repositories in se
 Add this line to dependencies in your app’s build.gradle.kts, then sync Gradle.
 
 ```
-implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")
+implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2")
 ```
 
 Resource: https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose
@@ -738,7 +738,7 @@ Code and original artwork are MIT licensed. Brand marks belong to their respecti
 
 Latest source changes (check registry availability):
 Universal React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.3.0-alpha.4 · SwiftUI, Android Compose 0.3.0-alpha.1 — Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
-Website 2026-12-22 — Added a five-button navigation demo to the homepage. Select an icon with a click, tap, Enter or Space to see the previous selection drain and the new one fill. Replaced static icons in installation, Copy for AI, export, search, bundle details and mobile menu controls. The whole button responds to interaction. Standardized icon sizes and stroke weights for inline actions, standalone buttons and navigation. Enlarged the clear-search target. Refined Search and Bookmark shapes, added staggered Chat dots and gave Copy, Home, Bookmark, Folder and Play distinct movements. Added staggered fills and reverse drains for layered icons. Touch skips hover, and reduced motion keeps state changes immediate.
+Website 2026-12-22 — Updated Android Compose installation examples to 0.3.0-alpha.2 on Maven Central. Added a five-button navigation demo to the homepage. Select an icon with a click, tap, Enter or Space to see the previous selection drain and the new one fill. Replaced static icons in installation, Copy for AI, export, search, bundle details and mobile menu controls. The whole button responds to interaction. Standardized icon sizes and stroke weights for inline actions, standalone buttons and navigation. Enlarged the clear-search target. Refined Search and Bookmark shapes, added staggered Chat dots and gave Copy, Home, Bookmark, Folder and Play distinct movements. Added staggered fills and reverse drains for layered icons. Touch skips hover, and reduced motion keeps state changes immediate.
 MCP 0.2.2 — Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
 Figma Unreleased · 2026-12-22 — Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.
 React 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
