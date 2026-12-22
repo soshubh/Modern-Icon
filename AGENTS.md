@@ -737,7 +737,7 @@ struct SaveButton: View {
 Code and original artwork are MIT licensed. Brand marks belong to their respective owners. Consult LICENSE and THIRD-PARTY-MARKS.md before distribution.
 
 Latest source changes (check registry availability):
-Universal React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.3.0-alpha.4 · SwiftUI, Android Compose 0.3.0-alpha.1 — Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
+Universal Motion and interaction improvements · 2026-12-22 · React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.3.0-alpha.5 · SwiftUI 0.3.0-alpha.2 (pending) · Android Compose 0.3.0-alpha.2 — Refined the Search lens and widened Bookmark for more consistent visual weight. Chat dots move in sequence, the two Copy sheets separate and settle, and the Home door responds as the house lands. Bookmark settles into place, Folder tilts open and Play moves forward.
 Website 2026-12-22 — Updated Android Compose installation examples to 0.3.0-alpha.2 on Maven Central. Added a five-button navigation demo to the homepage. Select an icon with a click, tap, Enter or Space to see the previous selection drain and the new one fill. Replaced static icons in installation, Copy for AI, export, search, bundle details and mobile menu controls. The whole button responds to interaction. Standardized icon sizes and stroke weights for inline actions, standalone buttons and navigation. Enlarged the clear-search target. Refined Search and Bookmark shapes, added staggered Chat dots and gave Copy, Home, Bookmark, Folder and Play distinct movements. Added staggered fills and reverse drains for layered icons. Touch skips hover, and reduced motion keeps state changes immediate.
 MCP 0.2.2 — Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
 Figma Unreleased · 2026-12-22 — Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.
@@ -747,7 +747,7 @@ Svelte 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and
 JavaScript 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 Flutter 0.3.0-alpha.3 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 React Native 0.3.0-alpha.5 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
-SwiftUI 0.3.0-alpha.2 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+SwiftUI 0.3.0-alpha.2 (pending) — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 Android Compose 0.3.0-alpha.2 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 Icon guides: https://icon.whimsaas.online/guides
 Topic and icon index: https://icon.whimsaas.online/llms.txt

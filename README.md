@@ -115,7 +115,7 @@ MCP 0.2.0+ generates interactive code for every icon on all eight platforms. Use
 
 ## Release history
 
-The [GitHub changelog](CHANGELOG.md) and [website changelog](https://icon.whimsaas.online/changelog) share the same history. Updates common to all eight platforms appear once under Universal. See the [0.2.1 migration notes](RELEASE_NOTES.md) for older selection and motion behavior.
+The [GitHub changelog](CHANGELOG.md) and [website changelog](https://icon.whimsaas.online/changelog) share the same history. The [Universal section](CHANGELOG.md#universal) summarizes changes across all eight platforms. The December 22 motion update covers Search and Bookmark geometry and the animations for Chat, Copy, Home, Bookmark, Folder and Play. See the [0.2.1 migration notes](RELEASE_NOTES.md) for older selection and motion behavior.
 
 Add website updates to [src/CHANGELOG.md](src/CHANGELOG.md) under a dated heading. Use the package release workflow below for package changes. Run `npm run assets` to regenerate the root changelog and AI reference, then commit the generated changes alongside the source notes.
 

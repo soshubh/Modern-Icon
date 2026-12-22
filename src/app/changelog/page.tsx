@@ -15,13 +15,13 @@ export default function Changelog() {
             <h2 className={guideHeadingClass}>{title}</h2>
             {url && <a className="ml-auto text-sm text-accent hover:underline" href={url}>{linkLabel ?? "Check published versions"} ↗</a>}
           </div>
-          {entries.map(({ version, notes }, index) => notes.length > 0 && (
+          {entries.map(({ version, notes, heading }, index) => notes.length > 0 && (
             <div key={version} className="space-y-3 border-t border-line-strong pt-5">
               <h3 className="flex flex-wrap items-center gap-2 text-sm font-medium text-accent">
-                {index === 0 && (
+                {index === 0 && !version.endsWith("(pending)") && !version.startsWith("Unreleased") && (
                   <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold">New</span>
                 )}
-                {id === "universal" ? "All eight platforms" : version}
+                {heading ?? (id === "universal" ? "All eight platforms" : version)}
               </h3>
               <ul className="list-disc space-y-2 pl-5 text-muted">
                 {notes.map(note => <li key={note}>{note}</li>)}

@@ -46,9 +46,11 @@ if (destination === "public") {
   const sections = changelog().map(({ title, entries, url, linkLabel }) => {
     const lines = ["## " + title];
     if (url) lines.push(`[${linkLabel ?? "Check published versions"}](${new URL(url, "https://icon.whimsaas.online").href})`);
-    for (const { version, notes } of entries) {
+    for (const { version, notes, heading } of entries) {
       if (!notes.length) continue;
-      lines.push("### " + version, notes.map(note => "- " + note).join("\n"));
+      lines.push("### " + (heading ?? version));
+      if (heading) lines.push(version);
+      lines.push(notes.map(note => "- " + note).join("\n"));
     }
     return lines.join("\n\n");
   });

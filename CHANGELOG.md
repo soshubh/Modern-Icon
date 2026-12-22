@@ -6,6 +6,14 @@
 
 ## Universal
 
+### Motion and interaction improvements · 2026-12-22
+
+React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.3.0-alpha.5 · SwiftUI 0.3.0-alpha.2 (pending) · Android Compose 0.3.0-alpha.2
+
+- Refined the Search lens and widened Bookmark for more consistent visual weight.
+- Chat dots move in sequence, the two Copy sheets separate and settle, and the Home door responds as the house lands.
+- Bookmark settles into place, Folder tilts open and Play moves forward.
+
 ### React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.3.0-alpha.4 · SwiftUI, Android Compose 0.3.0-alpha.1
 
 - Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
@@ -232,7 +240,7 @@
 
 [Check published versions](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.1)
 
-### 0.3.0-alpha.2
+### 0.3.0-alpha.2 (pending)
 
 - Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 

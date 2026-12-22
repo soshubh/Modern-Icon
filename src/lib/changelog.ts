@@ -1,8 +1,10 @@
-import { composeUrl, swiftRelease } from "./mobile-guides";
+import { composeUrl, swiftRelease, swiftVersion } from "./mobile-guides";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-function history(folder: string) {
+type Entry = { version: string; notes: string[]; heading?: string };
+
+function history(folder: string): Entry[] {
   return readFileSync(join(process.cwd(), folder, "CHANGELOG.md"), "utf8")
     .split(/^## /m).slice(1).map(block => {
       const [version, ...lines] = block.trim().split("\n");
@@ -33,23 +35,64 @@ export function changelog(): ChangelogSection[] {
     { id: "android-compose", title: "Android Compose", entries: history("native/compose"), url: composeUrl },
   ];
 
-  // Group only unambiguous matches, even after platforms release independently.
-  const universal: ReturnType<typeof history> = [];
-  for (const note of new Set(platforms[0].entries.flatMap(entry => entry.notes))) {
-    const releases = platforms.map(platform => platform.entries.filter(entry => entry.notes.includes(note)));
-    if (!releases.every(matches => matches.length === 1)) continue;
+  // Coordinated releases can have different notes on each platform.
+  // Pin the versions together so later independent releases stay separate.
+  const coordinated = [
+    {
+      heading: "Motion and interaction improvements · 2026-12-22",
+      versions: {
+        react: "0.4.1", vue: "0.4.1", svelte: "0.4.1", javascript: "0.4.1",
+        flutter: "0.3.0-alpha.3", "react-native": "0.3.0-alpha.5",
+        swiftui: "0.3.0-alpha.2", "android-compose": "0.3.0-alpha.2",
+      } as Record<string, string>,
+      notes: [
+        "Refined the Search lens and widened Bookmark for more consistent visual weight.",
+        "Chat dots move in sequence, the two Copy sheets separate and settle, and the Home door responds as the house lands.",
+        "Bookmark settles into place, Folder tilts open and Play moves forward.",
+      ],
+    },
+  ];
 
+  const swift = platforms.find(platform => platform.id === "swiftui")!;
+  const confirmed = swift.entries.findIndex(entry => entry.version === swiftVersion);
+  const pending = new Set(swift.entries.slice(0, Math.max(0, confirmed)).map(entry => entry.version));
+
+  function versionList(entries: Entry[]) {
     const versions = new Map<string, string[]>();
-    releases.forEach(([entry], index) => {
-      const names = versions.get(entry.version) ?? [];
-      names.push(platforms[index].title);
-      versions.set(entry.version, names);
-      entry.notes = entry.notes.filter(text => text !== note);
+    entries.forEach(({ version }, index) => {
+      const platform = platforms[index];
+      const label = platform === swift && pending.has(version) ? version + " (pending)" : version;
+      const names = versions.get(label) ?? [];
+      names.push(platform.title);
+      versions.set(label, names);
     });
-    const version = Array.from(versions, ([number, names]) => names.join(", ") + " " + number).join(" · ");
-    const group = universal.find(entry => entry.version === version);
-    if (group) group.notes.push(note);
-    else universal.push({ version, notes: [note] });
+    return Array.from(versions, ([number, names]) => names.join(", ") + " " + number).join(" · ");
+  }
+
+  const universal: Entry[] = [];
+  // Follow React release order, including future catalog updates with identical notes.
+  for (const release of platforms[0].entries) {
+    for (const update of coordinated.filter(item => item.versions.react === release.version)) {
+      const entries = platforms.map(platform => {
+        const entry = platform.entries.find(item => item.version === update.versions[platform.id]);
+        if (!entry) throw Error("Missing coordinated release for " + platform.title);
+        return entry;
+      });
+      universal.push({ heading: update.heading, version: versionList(entries), notes: [...update.notes] });
+    }
+    for (const note of new Set(release.notes)) {
+      const matches = platforms.map(platform => platform.entries.filter(entry => entry.notes.includes(note)));
+      if (!matches.every(entries => entries.length === 1)) continue;
+      const entries = matches.map(([entry]) => entry);
+      const version = versionList(entries);
+      for (const entry of entries) entry.notes = entry.notes.filter(text => text !== note);
+      const group = universal.find(entry => entry.version === version);
+      if (group) group.notes.push(note);
+      else universal.push({ version, notes: [note] });
+    }
+  }
+  for (const entry of swift.entries) {
+    if (pending.has(entry.version)) entry.version += " (pending)";
   }
 
   return [
