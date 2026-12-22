@@ -43,6 +43,10 @@
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions)
 
+### 0.2.2
+
+- Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
+
 ### 0.2.1
 
 - Add a copyable setup prompt, client-specific connection instructions and a ChatGPT web reference prompt to the MCP documentation.
@@ -75,6 +79,10 @@
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-react?activeTab=versions)
 
+### 0.4.1
+
+- Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
+
 ### 0.3.0
 
 - Add opt-in loading, success, error, and disabled icon states
@@ -98,6 +106,10 @@
 ## Vue
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-vue?activeTab=versions)
+
+### 0.4.1
+
+- Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 
 ### 0.3.0
 
@@ -123,6 +135,10 @@
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-svelte?activeTab=versions)
 
+### 0.4.1
+
+- Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
+
 ### 0.3.0
 
 - Add opt-in loading, success, error, and disabled icon states
@@ -146,6 +162,10 @@
 ## JavaScript
 
 [Check published versions](https://www.npmjs.com/package/modern-icon?activeTab=versions)
+
+### 0.4.1
+
+- Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 
 ### 0.3.0
 
@@ -171,6 +191,10 @@
 
 [Check published versions](https://pub.dev/packages/modern_icon/versions)
 
+### 0.3.0-alpha.3
+
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+
 ### 0.3.0-alpha.1
 
 - Add optional loading, success and error feedback with accessible status updates.
@@ -186,6 +210,10 @@
 ## React Native
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-native?activeTab=versions)
+
+### 0.3.0-alpha.5
+
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 
 ### 0.3.0-alpha.3
 
@@ -203,6 +231,10 @@
 
 [Check published versions](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.1)
 
+### 0.3.0-alpha.2
+
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+
 ### 0.3.0-alpha.0
 
 - Added the ModernIcon Swift Package Manager product for iOS 15+ and macOS 12+.
@@ -211,6 +243,10 @@
 ## Android Compose
 
 [Check published versions](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose)
+
+### 0.3.0-alpha.2
+
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 
 ### 0.3.0-alpha.0
 

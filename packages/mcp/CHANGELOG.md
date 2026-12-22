@@ -1,5 +1,11 @@
 # modern-icon-mcp
 
+## 0.2.2
+
+### Patch Changes
+
+- 73c2dda: Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
+
 ## 0.2.1
 
 ### Patch Changes

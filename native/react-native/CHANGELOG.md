@@ -1,3 +1,7 @@
+## 0.3.0-alpha.5
+
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+
 ## 0.3.0-alpha.4
 
 - Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.

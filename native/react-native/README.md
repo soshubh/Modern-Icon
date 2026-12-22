@@ -49,6 +49,6 @@ Use disabled with onPress to block repeated taps. While saving, show ActivityInd
 [Changelog](https://icon.whimsaas.online/changelog#react-native)
 
 <!-- latest-release -->
-## Changes in 0.3.0-alpha.4
+## Changes in 0.3.0-alpha.5
 
-- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.

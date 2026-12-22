@@ -44,8 +44,8 @@ Use `disabled` to dim the icon and suppress interaction feedback. Disable the pa
 [Request example](https://icon.whimsaas.online/documentation#states) · [Changelog](https://icon.whimsaas.online/changelog#svelte)
 
 <!-- latest-release -->
-## Changes in 0.4.0
+## Changes in 0.4.1
 
-### Minor Changes
+### Patch Changes
 
-- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
+- 73c2dda: Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.

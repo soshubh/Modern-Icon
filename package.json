@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "minisearch": "^7.2.0",
-    "modern-icon-react": "^0.4.0",
+    "modern-icon-react": "^0.4.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

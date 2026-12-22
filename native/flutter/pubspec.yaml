@@ -1,6 +1,6 @@
 name: modern_icon
 description: Animated SVG icons for Flutter with outline and filled variants, tap animations, controlled selection and reduced motion support.
-version: 0.3.0-alpha.2
+version: 0.3.0-alpha.3
 repository: https://github.com/soshubh/Modern-Icon/tree/main/native/flutter
 issue_tracker: https://github.com/soshubh/Modern-Icon/issues
 homepage: https://icon.whimsaas.online/

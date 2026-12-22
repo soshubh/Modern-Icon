@@ -58,7 +58,7 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 | [React Native / Expo](native/react-native/README.md) | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
 | [SwiftUI](native/swift/README.md) | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.1`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
 | [Android Jetpack Compose](native/compose/README.md) | `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.1")` | [Maven Central](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) |
-| [Flutter](native/flutter/README.md) | `flutter pub add modern_icon:0.3.0-alpha.2` | [pub.dev](https://pub.dev/packages/modern_icon) |
+| [Flutter](native/flutter/README.md) | `flutter pub add modern_icon:0.3.0-alpha.3` | [pub.dev](https://pub.dev/packages/modern_icon) |
 
 For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).
 
