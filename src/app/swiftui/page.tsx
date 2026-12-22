@@ -1,3 +1,4 @@
+import { swiftAvailability } from "@/lib/changelog";
 import { swiftPackage, swiftRelease, swiftVersion } from "@/lib/mobile-guides";
 import { nativeFeedback } from "@/lib/native-feedback";
 import Link from "next/link";
@@ -21,6 +22,7 @@ const sections = [
 ];
 
 export default function SwiftUIGuide() {
+  const availability = swiftAvailability();
   return (
     <PlatformGuideLayout title="Modern Icon for SwiftUI"
       description="Animated icons for iOS 15+ and macOS 12+. Install with Swift Package Manager and use selection to control the icon appearance."
@@ -30,6 +32,7 @@ export default function SwiftUIGuide() {
         <p className="text-muted">Choose File → Add Package Dependencies in Xcode and enter the package URL.</p>
         <InstallSnippet value={swiftPackage} label="Copy Swift package URL" />
         <p className="text-muted">Select exact version {swiftVersion} and add the ModernIcon product to your app target. The repository contains the Package.swift manifest.</p>
+        {availability && <p className="text-muted">{availability}</p>}
         <a href={swiftRelease} className="text-sm text-accent hover:underline">View Swift package tag ↗</a>
       </section>
       <section id="usage" className={guideSectionClass}>

@@ -1,6 +1,8 @@
 ## 0.3.0-alpha.2
 
-- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+- Refined the Search lens and widened Bookmark for a more consistent visual weight.
+- Chat dots animate in sequence, Copy sheets separate and settle, and the Home door moves as the house lands.
+- Bookmark settles into place, Folder tilts open and Play moves forward.
 
 ## 0.3.0-alpha.1
 

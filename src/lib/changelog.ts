@@ -23,6 +23,13 @@ type ChangelogSection = {
   linkLabel?: string;
 };
 
+export function swiftAvailability(entries = history("native/swift")) {
+  const newest = entries[0]?.version;
+  return newest && newest !== swiftVersion
+    ? `SwiftUI ${newest} is awaiting a Git tag. For now, use ${swiftVersion} in Xcode.`
+    : "";
+}
+
 export function changelog(): ChangelogSection[] {
   const platforms = [
     { id: "react", title: "React", entries: history("library"), url: "https://www.npmjs.com/package/modern-icon-react?activeTab=versions" },
@@ -91,9 +98,15 @@ export function changelog(): ChangelogSection[] {
       else universal.push({ version, notes: [note] });
     }
   }
+  const availability = swiftAvailability(swift.entries);
   for (const entry of swift.entries) {
     if (pending.has(entry.version)) entry.version += " (pending)";
+    if (entry.version === swiftVersion && !entry.notes.length) {
+      entry.notes.push("Available in Xcode through Swift Package Manager. See Universal for the shared catalog changes.");
+    }
   }
+
+  if (availability) swift.entries[0].notes.push(availability);
 
   return [
     ...(universal.length ? [{ id: "universal", title: "Universal", entries: universal }] : []),

@@ -242,7 +242,14 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 ### 0.3.0-alpha.2 (pending)
 
-- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+- Refined the Search lens and widened Bookmark for a more consistent visual weight.
+- Chat dots animate in sequence, Copy sheets separate and settle, and the Home door moves as the house lands.
+- Bookmark settles into place, Folder tilts open and Play moves forward.
+- SwiftUI 0.3.0-alpha.2 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
+
+### 0.3.0-alpha.1
+
+- Available in Xcode through Swift Package Manager. See Universal for the shared catalog changes.
 
 ### 0.3.0-alpha.0
 

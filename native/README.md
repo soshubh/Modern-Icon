@@ -33,7 +33,7 @@ export function LikeButton() {
 
 ## SwiftUI for iOS 15+ and macOS 12+
 
-In Xcode, add `https://github.com/soshubh/Modern-Icon.git` as a package dependency using exact version `0.3.0-alpha.1`. Link the `ModernIcon` product to your app target. For local development, the package at `native/swift` can also be added directly.
+In Xcode, add `https://github.com/soshubh/Modern-Icon.git` as a package dependency using exact version `0.3.0-alpha.1`. Check the [SwiftUI release status](../CHANGELOG.md#swiftui) before selecting a newer version. Link the `ModernIcon` product to your app target. For local development, the package at `native/swift` can also be added directly.
 
 ```swift
 import SwiftUI

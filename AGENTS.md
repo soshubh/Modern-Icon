@@ -747,7 +747,7 @@ Svelte 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and
 JavaScript 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 Flutter 0.3.0-alpha.3 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 React Native 0.3.0-alpha.5 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
-SwiftUI 0.3.0-alpha.2 (pending) — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+SwiftUI 0.3.0-alpha.2 (pending) — Refined the Search lens and widened Bookmark for a more consistent visual weight. Chat dots animate in sequence, Copy sheets separate and settle, and the Home door moves as the house lands. Bookmark settles into place, Folder tilts open and Play moves forward. SwiftUI 0.3.0-alpha.2 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
 Android Compose 0.3.0-alpha.2 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 Icon guides: https://icon.whimsaas.online/guides
 Topic and icon index: https://icon.whimsaas.online/llms.txt
