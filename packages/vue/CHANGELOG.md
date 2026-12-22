@@ -1,5 +1,11 @@
 # modern-icon-vue
 
+## 0.4.1
+
+### Patch Changes
+
+- 73c2dda: Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
+
 ## 0.4.0
 
 ### Minor Changes

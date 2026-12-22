@@ -4,7 +4,7 @@ Animated icons for Flutter apps. This alpha includes the full catalog.
 
 ## Install
 
-In your Flutter app directory, run `flutter pub add modern_icon:0.3.0-alpha.2`.
+In your Flutter app directory, run `flutter pub add modern_icon:0.3.0-alpha.3`.
 To try the source locally, copy this directory to `vendor/modern_icon` and add the following to pubspec.yaml, then run `flutter pub get`.
 
 ```yaml
@@ -65,6 +65,6 @@ Set `disabled: true` to dim the icon and block taps.
 [MIT](LICENSE). See [third-party marks](THIRD-PARTY-MARKS.md).
 
 <!-- latest-release -->
-## Changes in 0.3.0-alpha.2
+## Changes in 0.3.0-alpha.3
 
-- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.

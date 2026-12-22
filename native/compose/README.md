@@ -37,6 +37,6 @@ Keep request state in the host composable. Show CircularProgressIndicator while 
 [Changelog](CHANGELOG.md)
 
 <!-- latest-release -->
-## Changes in 0.3.0-alpha.1
+## Changes in 0.3.0-alpha.2
 
-- Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
+- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.

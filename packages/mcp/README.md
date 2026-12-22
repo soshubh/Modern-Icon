@@ -80,8 +80,8 @@ Supported platforms include `react`, `vue`, `svelte`, `javascript`, `react-nativ
 Run `npm run test:mcp` from the root to rebuild and check all tools. Restart connected clients after rebuilding.
 
 <!-- latest-release -->
-## Changes in 0.2.1
+## Changes in 0.2.2
 
 ### Patch Changes
 
-- 33d2288: Add a copyable setup prompt, client-specific connection instructions and a ChatGPT web reference prompt to the MCP documentation.
+- 73c2dda: Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
