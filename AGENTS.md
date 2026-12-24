@@ -49,10 +49,10 @@ npm install modern-icon-svelte
 
 For offline or local installs only, save the matching archive in vendor/. Run npm install ./vendor/<filename> with the actual filename.
 
-- [modern-icon](https://icon.whimsaas.online/modern-icon-0.5.0.tgz)
-- [modern-icon-react](https://icon.whimsaas.online/modern-icon-react-0.5.0.tgz)
-- [modern-icon-vue](https://icon.whimsaas.online/modern-icon-vue-0.5.0.tgz)
-- [modern-icon-svelte](https://icon.whimsaas.online/modern-icon-svelte-0.5.0.tgz)
+- [modern-icon](https://icon.whimsaas.online/modern-icon-0.5.1.tgz)
+- [modern-icon-react](https://icon.whimsaas.online/modern-icon-react-0.5.1.tgz)
+- [modern-icon-vue](https://icon.whimsaas.online/modern-icon-vue-0.5.1.tgz)
+- [modern-icon-svelte](https://icon.whimsaas.online/modern-icon-svelte-0.5.1.tgz)
 
 ## MCP server
 
@@ -149,7 +149,7 @@ iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git 
 
 Android API 23+: Include mavenCentral() in dependencyResolutionManagement.repositories in settings.gradle.kts. Add implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2") to dependencies in the app’s build.gradle.kts and sync Gradle. Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
 
-Flutter: Run flutter pub add modern_icon:0.3.0-alpha.4. Flutter supports optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
+Flutter: Run flutter pub add modern_icon:0.3.0-alpha.5. Flutter supports optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
 
 Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.
 
@@ -984,7 +984,7 @@ Animated icons for Flutter apps.
 Run this command in your Flutter app directory.
 
 ```
-flutter pub add modern_icon:0.3.0-alpha.4
+flutter pub add modern_icon:0.3.0-alpha.5
 ```
 
 Resource: https://pub.dev/packages/modern_icon
@@ -1060,18 +1060,18 @@ struct SaveButton: View {
 Code and original artwork are MIT licensed. Brand marks belong to their respective owners. Consult LICENSE and THIRD-PARTY-MARKS.md before distribution.
 
 Latest source changes (check registry availability):
-Universal Planned release · 2026-12-24 · React 0.5.1 · Vue 0.5.1 · Svelte 0.5.1 · JavaScript 0.5.1 · Flutter 0.3.0-alpha.5 · React Native 0.3.0-alpha.7 · SwiftUI 0.3.0-alpha.4 · Android Compose 0.3.0-alpha.4 · MCP 0.3.1 · Figma plugin update — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+Universal 17 refined icons · 2026-12-24 · React, Vue, Svelte, JavaScript 0.5.1 · Flutter 0.3.0-alpha.5 · React Native 0.3.0-alpha.7 · SwiftUI 0.3.0-alpha.4 (pending) · Android Compose 0.3.0-alpha.4 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
 Website Unreleased · 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-MCP 0.3.1 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+MCP 0.3.1 · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
 Figma Unreleased plugin update · 2026-12-24 — Updated the 526-icon catalog with 17 refinements, including solid dots, clearer filled artwork and aligned Shuffle arrows. Film scrolls upward in the preview. Inserted vectors remain static.
-React 0.5.1 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-Vue 0.5.1 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-Svelte 0.5.1 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-JavaScript 0.5.1 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-Flutter 0.3.0-alpha.5 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-React Native 0.3.0-alpha.7 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-SwiftUI 0.3.0-alpha.4 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-Android Compose 0.3.0-alpha.4 (planned) · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+React 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
+Vue 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
+Svelte 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
+JavaScript 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
+Flutter 0.3.0-alpha.5 · Updated 2026-12-24 — See Universal for the shared icon refinements.
+React Native 0.3.0-alpha.7 · Updated 2026-12-24 — See Universal for the shared icon refinements.
+SwiftUI 0.3.0-alpha.4 (pending) · Updated 2026-12-24 — SwiftUI 0.3.0-alpha.4 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
+Android Compose 0.3.0-alpha.4 · Updated 2026-12-24 — See Universal for the shared icon refinements.
 Icon guides: https://icon.whimsaas.online/guides
 Topic and icon index: https://icon.whimsaas.online/llms.txt
 Figma plugin guide: https://icon.whimsaas.online/figma

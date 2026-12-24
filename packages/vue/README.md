@@ -47,9 +47,8 @@ Use `disabled` to dim the icon and suppress interaction feedback. Disable the pa
 [Request example](https://icon.whimsaas.online/documentation#states) · [Changelog](https://icon.whimsaas.online/changelog#vue)
 
 <!-- latest-release -->
-## Changes in 0.5.0
+## Changes in 0.5.1
 
-### Minor Changes
+### Patch Changes
 
-- d5d85bb: Add 323 animated icons across navigation, communication, design, devices, and more.
-- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
+- 1705e91: Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
