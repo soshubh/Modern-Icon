@@ -31,7 +31,7 @@
   "dependencies": {
     "minisearch": "^7.2.0",
     "modern-icon-native": "^0.3.0-alpha.5",
-    "modern-icon-react": "^0.5.0",
+    "modern-icon-react": "^0.5.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

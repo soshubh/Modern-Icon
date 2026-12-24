@@ -3,7 +3,7 @@ export const swiftPackage = "https://github.com/soshubh/Modern-Icon.git";
 export const swiftRelease = `https://github.com/soshubh/Modern-Icon/releases/tag/${swiftVersion}`;
 export const composeInstall = 'implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2")';
 export const composeUrl = "https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose";
-export const flutterInstall = "flutter pub add modern_icon:0.3.0-alpha.4";
+export const flutterInstall = "flutter pub add modern_icon:0.3.0-alpha.5";
 
 export const mobileGuides = {
   "react-native": {
