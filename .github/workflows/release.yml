@@ -107,7 +107,7 @@ jobs:
   swift:
     needs: plan
     if: needs.plan.outputs.swift == 'true'
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - if: needs.plan.outputs.generate == 'true'

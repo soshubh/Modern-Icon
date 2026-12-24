@@ -33,11 +33,23 @@ id=$(curl -fsS -H "Authorization: Bearer $auth" -F "bundle=@$file-central.zip" "
 echo "Central deployment $id"
 for attempt in {1..60}; do
   result=$(curl -fsS -X POST -H "Authorization: Bearer $auth" "$api/status?id=$id")
-  case "$(jq -r .deploymentState <<< "$result")" in
+  state=$(jq -er .deploymentState <<< "$result")
+  if [[ "$state" != "${previous:-}" ]]; then
+    echo "Central deployment $id: $state"
+    previous=$state
+  fi
+  case "$state" in
     PUBLISHED) echo 'state=Published to Maven Central' >> "$GITHUB_OUTPUT"; exit 0 ;;
     FAILED) jq .errors <<< "$result"; exit 1 ;;
   esac
   sleep 15
 done
-echo "::error::Check deployment $id in Central before retrying"
-exit 1
+# The public repository may be ready before the portal reports PUBLISHED.
+for ext in pom aar module; do
+  if ! curl --max-time 30 -fsS -o /dev/null "${url%.pom}.$ext"; then
+    echo "::error::Central timed out ($state). Could not verify $file.$ext. Check deployment $id before retrying."
+    exit 1
+  fi
+done
+echo "::notice::Central still reports $state for $id, but all three release files are available."
+echo 'state=Verified on Maven Central' >> "$GITHUB_OUTPUT"
