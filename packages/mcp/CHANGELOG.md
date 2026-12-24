@@ -1,5 +1,11 @@
 # modern-icon-mcp
 
+## 0.3.0
+
+### Minor Changes
+
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
+
 ## 0.2.2
 
 ### Patch Changes

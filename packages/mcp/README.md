@@ -80,8 +80,8 @@ Supported platforms include `react`, `vue`, `svelte`, `javascript`, `react-nativ
 Run `npm run test:mcp` from the root to rebuild and check all tools. Restart connected clients after rebuilding.
 
 <!-- latest-release -->
-## Changes in 0.2.2
+## Changes in 0.3.0
 
-### Patch Changes
+### Minor Changes
 
-- 73c2dda: Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
