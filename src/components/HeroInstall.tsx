@@ -112,7 +112,7 @@ export function HeroInstall({ options, previews }: {
         ...options.map(({ framework }) => ({ id: framework, label: framework })),
         ...previews.map(({ id, label }) => ({ id, label })),
       ]} />
-      <div className="flex min-h-18 w-full items-center justify-between rounded-3xl border border-line-strong bg-surface pl-4">
+      <div className="flex min-h-18 w-full items-center justify-between rounded-2xl border border-line-strong bg-surface pl-4">
         <code aria-live="polite" className={`min-w-0 select-all wrap-anywhere py-2 text-xs ${preview ? "" : "sm:text-sm"}`}>{install}</code>
         <button type="button" aria-label={preview ? `Copy ${preview.label} setup snippet` : "Copy install command"} {...action.handlers} onClick={copy}
           className="ml-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-accent hover:bg-accent/10 focus-visible:outline-accent">

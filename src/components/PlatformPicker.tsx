@@ -47,7 +47,7 @@ export function PlatformPicker({ items, value, onChange }: {
             setOpen(true);
           }
         }}
-        className="flex min-h-12 w-full cursor-pointer items-center gap-2 rounded-3xl border border-line-strong bg-surface px-4 text-sm font-medium hover:bg-surface-2 focus-visible:outline-accent aria-expanded:bg-surface-2">
+        className="flex min-h-12 w-full cursor-pointer items-center gap-2 rounded-2xl border border-line-strong bg-surface px-4 text-sm font-medium hover:bg-surface-2 focus-visible:outline-accent aria-expanded:bg-surface-2">
         <span className="mr-auto text-muted">Platform</span>
         <PlatformMark id={value} />
         {items[selected].label}
