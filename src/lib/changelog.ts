@@ -1,8 +1,8 @@
 import { composeUrl, swiftRelease, swiftVersion } from "./mobile-guides";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-type Entry = { version: string; notes: string[]; heading?: string };
+type Entry = { version: string; notes: string[]; heading?: string; publication?: string };
 
 // Record confirmed registry dates (UTC) separately from version preparation.
 const webDates = {
@@ -23,6 +23,7 @@ const published: Record<string, Record<string, string>> = {
   mcp: { "0.1.0": "2026-12-21", "0.2.0": "2026-12-21", "0.2.1": "2026-12-21", "0.2.2": "2026-12-22", "0.3.0": "2026-12-24" },
 };
 
+const skippedSwift = new Set(["0.3.0-alpha.2", "0.3.0-alpha.3"]);
 const sourceDates: Record<string, Record<string, string>> = {
   swiftui: {
     "0.3.0-alpha.0": "2026-12-20", "0.3.0-alpha.1": "2026-12-20",
@@ -46,10 +47,11 @@ function history(folder: string): Entry[] {
   return readFileSync(join(process.cwd(), folder, "CHANGELOG.md"), "utf8")
     .split(/^## /m).slice(1).map(block => {
       const [version, ...lines] = block.trim().split("\n");
+      const publication = lines.find(line => line.startsWith("### Published "))?.split(" ")[2];
       const notes = lines.map(line => line.trim())
         .filter(line => line && !line.startsWith("### "))
         .map(line => line.replace(/^- (?:[a-f0-9]{7,40}: )?/, "").replaceAll("`", ""));
-      return { version, notes };
+      return { version, notes, publication };
     });
 }
 
@@ -108,7 +110,8 @@ export function changelog(): ChangelogSection[] {
     const versions = new Map<string, string[]>();
     entries.forEach(({ version }, index) => {
       const platform = platforms[index];
-      const label = platform === swift && pending.has(version) ? version + " (pending)" : version;
+      const label = platform === swift && skippedSwift.has(version)
+        ? version + " (superseded)" : platform === swift && pending.has(version) ? version + " (pending)" : version;
       const names = versions.get(label) ?? [];
       names.push(platform.title);
       versions.set(label, names);
@@ -139,7 +142,7 @@ export function changelog(): ChangelogSection[] {
         const title = release.version === "0.5.0" ? "323 new animated icons"
           : release.version === "0.4.0" ? "70 new animated icons" : "All eight platforms";
         const date = published.react[release.version];
-        const heading = release.version === "0.5.1" ? "17 refined icons · 2026-12-24"
+        const heading = release.version === "0.5.1" ? "17 refined icons · Published 2026-12-24"
           : date ? title + " · " + date : undefined;
         universal.push({ heading, version, notes: [note] });
       }
@@ -148,7 +151,7 @@ export function changelog(): ChangelogSection[] {
   const availability = swiftAvailability(swift.entries);
   for (const entry of swift.entries) {
     if (pending.has(entry.version)) entry.version += " (pending)";
-    if (entry.version === swiftVersion && !entry.notes.length) {
+    if (!entry.publication && entry.version === swiftVersion && !entry.notes.length) {
       entry.notes.push("Available in Xcode through Swift Package Manager. See Universal for the shared catalog changes.");
     }
   }
@@ -158,50 +161,15 @@ export function changelog(): ChangelogSection[] {
   const mcp = history("packages/mcp");
   for (const { id, entries } of [...platforms, { id: "mcp", entries: mcp }]) {
     for (const entry of entries) {
-      const date = published[id]?.[entry.version];
+      const date = entry.publication ?? published[id]?.[entry.version];
       const source = sourceDates[id]?.[entry.version.replace(/ \(pending\)$/, "")];
       if (date) entry.heading = entry.version + " · Published " + date;
-      else if (source) entry.heading = entry.version + " · Updated " + source;
+      else if (source) entry.heading = entry.version + (id === "swiftui" && skippedSwift.has(entry.version) ? " (superseded)" : "") + " · Updated " + source;
       else continue;
-      if (!entry.notes.length) entry.notes.push("See Universal for the shared catalog changes.");
+      if (!entry.notes.length) entry.notes.push(entry.publication
+        ? "Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows."
+        : "See Universal for the shared catalog changes.");
     }
-  }
-
-  // Preview pending release notes until CI replaces them with versioned history.
-  const changeset = ".changeset/icon-detail-fixes.md";
-  const nativeNote = ".native-releases/icon-detail-fixes.json";
-  const webNote = existsSync(changeset) ? readFileSync(changeset, "utf8").split("---").at(-1)?.trim() : "";
-  const nativeNotes: Record<string, string> = existsSync(nativeNote)
-    ? JSON.parse(readFileSync(nativeNote, "utf8")) : {};
-  const plan: Record<string, [string, string | undefined]> = {
-    javascript: ["0.5.1", webNote], react: ["0.5.1", webNote],
-    vue: ["0.5.1", webNote], svelte: ["0.5.1", webNote],
-    mcp: ["0.3.1", webNote], flutter: ["0.3.0-alpha.5", nativeNotes.flutter],
-    "react-native": ["0.3.0-alpha.7", nativeNotes["react-native"]],
-    swiftui: ["0.3.0-alpha.4", nativeNotes.swift],
-    "android-compose": ["0.3.0-alpha.4", nativeNotes.compose],
-  };
-  const upcoming = [];
-  for (const platform of [...platforms, { id: "mcp", title: "MCP", entries: mcp }]) {
-    const [version, note] = plan[platform.id];
-    const actual = platform.entries.find(entry => entry.version.replace(/ \(pending\)$/, "") === version);
-    if (actual) {
-      if (!actual.heading) actual.heading = actual.version + " · Updated 2026-12-24";
-      if (!actual.notes.length) actual.notes.push("See Universal for the shared icon refinements.");
-      continue;
-    }
-    if (!note) continue;
-    platform.entries.unshift({
-      version: version + " (planned)", heading: version + " (planned) · Updated 2026-12-24", notes: [note],
-    });
-    upcoming.push(platform.title + " " + version);
-  }
-  if (upcoming.length) {
-    universal.unshift({
-      heading: "Planned release · 2026-12-24",
-      version: upcoming.join(" · ") + " · Figma plugin update",
-      notes: [webNote || Object.values(nativeNotes)[0]],
-    });
   }
 
   return [

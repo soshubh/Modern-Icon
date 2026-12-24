@@ -23,8 +23,8 @@ Swift Package Manager uses the root Package.swift. After pushing the
 release commit, create and push the version tag:
 
 ```sh
-git tag 0.3.0-alpha.1
-git push origin 0.3.0-alpha.1
+version=$(head -1 native/swift/CHANGELOG.md | cut -d " " -f 2)
+git tag "$version" && git push origin "refs/tags/$version"
 ```
 
 Consumers can add https://github.com/soshubh/Modern-Icon.git in Xcode.
@@ -74,12 +74,12 @@ generated *-central.zip at https://central.sonatype.com/publishing/deployments
 and review validation before publishing. The script refuses to overwrite
 an existing ZIP. Keep private keys and passphrases off GitHub.
 
-Consumers can use `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2")`.
+Consumers can use `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.4")`.
 
 ## Release notes
 
 The version PR adds a second-level heading and bullets to each affected CHANGELOG.md. Use a date for
-source-only updates. Record website changes in the root CHANGELOG.md.
+source-only updates. Record website changes in src/CHANGELOG.md and regenerate the root CHANGELOG.md with npm run assets.
 Changesets maintains the four web package histories. The website reads these
 files at build time for /changelog. Update the package README and shared
 guides when the public API changes.

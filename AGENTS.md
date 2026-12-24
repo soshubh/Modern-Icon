@@ -145,9 +145,9 @@ React Native and Expo use the npm alpha, SwiftUI uses the GitHub version tag thr
 
 React Native and Expo: In Expo, run npx expo install react-native-svg. In bare React Native, install a compatible react-native-svg 15.x. Then run npm install modern-icon-native@alpha and import icons from modern-icon-native. Rebuild bare apps after adding native dependencies. Use disabled with onPress to block repeated taps. While saving, show ActivityIndicator in the parent. Update active on confirmation and announce errors with a retry action. This renderer has no status prop.
 
-iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.1 and link the ModernIcon product. Use ProgressView while saving and disable the control with .disabled(isSaving). Update active after confirmation and show a retry action on failure. ModernIcon has no status parameter.
+iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git using the exact version 0.3.0-alpha.4 and link the ModernIcon product. Use ProgressView while saving and disable the control with .disabled(isSaving). Update active after confirmation and show a retry action on failure. ModernIcon has no status parameter.
 
-Android API 23+: Include mavenCentral() in dependencyResolutionManagement.repositories in settings.gradle.kts. Add implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2") to dependencies in the app’s build.gradle.kts and sync Gradle. Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
+Android API 23+: Include mavenCentral() in dependencyResolutionManagement.repositories in settings.gradle.kts. Add implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.4") to dependencies in the app’s build.gradle.kts and sync Gradle. Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
 
 Flutter: Run flutter pub add modern_icon:0.3.0-alpha.5. Flutter supports optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
 
@@ -155,7 +155,7 @@ Pass a tap handler to play motion and bind active to your app’s selection. Ver
 
 [React Native guide](https://icon.whimsaas.online/mobile/react-native) · [Package](https://www.npmjs.com/package/modern-icon-native)
 
-[SwiftUI guide](https://icon.whimsaas.online/swiftui) · [Package](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.1)
+[SwiftUI guide](https://icon.whimsaas.online/swiftui) · [Package](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.4)
 
 [Android Compose guide](https://icon.whimsaas.online/mobile/android-compose) · [Package](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose)
 
@@ -901,7 +901,7 @@ For native changes, run the platform tests described below. The release.yml work
 
 The default appearance is the resting state. Hover and press are temporary feedback. Click runs the icon motion sequence and is not a persistent result state. Touch input skips hover. Active is app-owned selection and can persist independently.
 
-Loading, success, error and disabled are opt-in web icon props. The icon never starts requests or infers outcomes. Set status="loading" while an app operation is pending, then "success" or "error" from its result. Clear status when appropriate. Loading shows a spinner and sets aria-busy. Success and error recolor the icon using --mi-success and --mi-error. Disabled dims the icon and blocks hover, press and click. Pair color feedback with visible text or an accessible live region. Flutter 0.3.0-alpha.1 supports ModernIconStatus and disabled. React Native supports disabled. For React Native, SwiftUI and Compose, render request feedback in the host app.
+Loading, success, error and disabled are opt-in web icon props. The icon never starts requests or infers outcomes. Set status="loading" while an app operation is pending, then "success" or "error" from its result. Clear status when appropriate. Loading shows a spinner and sets aria-busy. Success and error recolor the icon using --mi-success and --mi-error. Disabled dims the icon and blocks hover, press and click. Pair color feedback with visible text or an accessible live region. Flutter 0.3.0-alpha.5 supports ModernIconStatus and disabled. React Native supports disabled. For React Native, SwiftUI and Compose, render request feedback in the host app.
 
 ```tsx
 const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
@@ -958,7 +958,7 @@ Make sure mavenCentral() is in dependencyResolutionManagement.repositories in se
 Add this line to dependencies in your app’s build.gradle.kts, then sync Gradle.
 
 ```
-implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2")
+implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.4")
 ```
 
 Resource: https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose
@@ -1031,7 +1031,7 @@ class _SaveButtonState extends State<SaveButton> {
 
 ### SwiftUI
 
-Add https://github.com/soshubh/Modern-Icon.git in Xcode using exact version 0.3.0-alpha.1 and link ModernIcon. Supports iOS 15+ and macOS 12+.
+Add https://github.com/soshubh/Modern-Icon.git in Xcode using exact version 0.3.0-alpha.4 and link ModernIcon. Supports iOS 15+ and macOS 12+.
 
 ```swift
 import SwiftUI
@@ -1060,18 +1060,18 @@ struct SaveButton: View {
 Code and original artwork are MIT licensed. Brand marks belong to their respective owners. Consult LICENSE and THIRD-PARTY-MARKS.md before distribution.
 
 Latest source changes (check registry availability):
-Universal 17 refined icons · 2026-12-24 · React, Vue, Svelte, JavaScript 0.5.1 · Flutter 0.3.0-alpha.5 · React Native 0.3.0-alpha.7 · SwiftUI 0.3.0-alpha.4 (pending) · Android Compose 0.3.0-alpha.4 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-Website Unreleased · 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-MCP 0.3.1 · Updated 2026-12-24 — Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
-Figma Unreleased plugin update · 2026-12-24 — Updated the 526-icon catalog with 17 refinements, including solid dots, clearer filled artwork and aligned Shuffle arrows. Film scrolls upward in the preview. Inserted vectors remain static.
-React 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
-Vue 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
-Svelte 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
-JavaScript 0.5.1 · Updated 2026-12-24 — See Universal for the shared icon refinements.
-Flutter 0.3.0-alpha.5 · Updated 2026-12-24 — See Universal for the shared icon refinements.
-React Native 0.3.0-alpha.7 · Updated 2026-12-24 — See Universal for the shared icon refinements.
-SwiftUI 0.3.0-alpha.4 (pending) · Updated 2026-12-24 — SwiftUI 0.3.0-alpha.4 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
-Android Compose 0.3.0-alpha.4 · Updated 2026-12-24 — See Universal for the shared icon refinements.
+Universal 17 refined icons · Published 2026-12-24 · React, Vue, Svelte, JavaScript 0.5.1 · Flutter 0.3.0-alpha.5 · React Native 0.3.0-alpha.7 · SwiftUI, Android Compose 0.3.0-alpha.4 — Film fills first, then scrolls its dividers upward while the frame stays still. Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark. Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots. FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
+Website Icon gallery and installation guides · 2026-12-24 — Film fills first, then scrolls its dividers upward while the frame stays still. Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark. Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots. FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes. Updated SwiftUI and Android Compose installation examples to 0.3.0-alpha.4. The changelog now shows dates on the right and marks new sections in the sidebar.
+MCP 0.3.1 · Published 2026-12-24 — Film fills first, then scrolls its dividers upward while the frame stays still. Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark. Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots. FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
+Figma Unreleased plugin update · 2026-12-24 — In the preview, Film fills first, then scrolls its dividers upward while the frame stays still. Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark. Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots. FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes. Inserted vectors remain static and editable.
+React 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+Vue 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+Svelte 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+JavaScript 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+Flutter 0.3.0-alpha.5 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+React Native 0.3.0-alpha.7 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+SwiftUI 0.3.0-alpha.4 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+Android Compose 0.3.0-alpha.4 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 Icon guides: https://icon.whimsaas.online/guides
 Topic and icon index: https://icon.whimsaas.online/llms.txt
 Figma plugin guide: https://icon.whimsaas.online/figma

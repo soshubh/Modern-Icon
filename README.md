@@ -6,9 +6,18 @@ Modern Icon provides animated outline and filled icons for four web and four nat
 
 ## Icon catalog
 
-The source catalog contains **526 icons**, including [323 additions in seven batches](icon-batches.md). Try `ChevronDown` for navigation, `CalendarCheck` for a confirmed event or `GitBranch` for version control. The web packages, MCP, React Native, Flutter and Android Compose published the expanded catalog on 2026-12-24. See the [changelog](CHANGELOG.md) for versions and SwiftUI availability. Check your installed version before importing a new icon.
+The source catalog contains **526 icons**, including [323 additions in seven batches](icon-batches.md). Try `ChevronDown` for navigation, `CalendarCheck` for a confirmed event or `GitBranch` for version control. See the [changelog](CHANGELOG.md) for release dates and platform versions.
 
 Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux to focus gallery search. Choose a platform on the homepage to copy its installation command, or [choose an MCP client](https://icon.whimsaas.online/mcp#connect) for client-specific setup.
+
+## 17 refined icons · 2026-12-24
+
+JavaScript, React, Vue and Svelte 0.5.1 · MCP 0.3.1 · React Native 0.3.0-alpha.7 · Flutter 0.3.0-alpha.5 · SwiftUI and Android Compose 0.3.0-alpha.4
+
+- Film fills first, then scrolls its dividers upward while the frame stays still.
+- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
+- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
+- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
 
 ## Icon design guides
 
@@ -62,8 +71,8 @@ The mobile renderers share the icon catalog and support tap motion and app-contr
 | Platform | Installation | Distribution |
 | --- | --- | --- |
 | [React Native / Expo](native/react-native/README.md) | `npm install modern-icon-native@alpha` | [npm](https://www.npmjs.com/package/modern-icon-native) |
-| [SwiftUI](native/swift/README.md) | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.1`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
-| [Android Jetpack Compose](native/compose/README.md) | `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2")` | [Maven Central](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) |
+| [SwiftUI](native/swift/README.md) | Add `https://github.com/soshubh/Modern-Icon.git` in Xcode with exact version `0.3.0-alpha.4`; link `ModernIcon` | [SwiftUI guide](https://icon.whimsaas.online/swiftui) |
+| [Android Jetpack Compose](native/compose/README.md) | `implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.4")` | [Maven Central](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose) |
 | [Flutter](native/flutter/README.md) | `flutter pub add modern_icon:0.3.0-alpha.5` | [pub.dev](https://pub.dev/packages/modern_icon) |
 
 For Expo, first run `npx expo install react-native-svg`. Bare React Native apps need a compatible `react-native-svg` 15.x. See [mobile setup and examples](native/README.md) and the [website documentation](https://icon.whimsaas.online/documentation#mobile).

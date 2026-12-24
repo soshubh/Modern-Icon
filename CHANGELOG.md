@@ -6,22 +6,25 @@
 
 ## Universal
 
-### 17 refined icons · 2026-12-24
+### 17 refined icons · Published 2026-12-24
 
-React, Vue, Svelte, JavaScript 0.5.1 · Flutter 0.3.0-alpha.5 · React Native 0.3.0-alpha.7 · SwiftUI 0.3.0-alpha.4 (pending) · Android Compose 0.3.0-alpha.4
+React, Vue, Svelte, JavaScript 0.5.1 · Flutter 0.3.0-alpha.5 · React Native 0.3.0-alpha.7 · SwiftUI, Android Compose 0.3.0-alpha.4
 
-- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+- Film fills first, then scrolls its dividers upward while the frame stays still.
+- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
+- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
+- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
 
 ### 323 new animated icons · 2026-12-24
 
-React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3
+React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (superseded) · Android Compose 0.3.0-alpha.3
 
 - Add 323 animated icons across navigation, communication, design, devices, and more.
 - Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
 
 ### Motion and interaction improvements · 2026-12-22
 
-React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.3.0-alpha.5 · SwiftUI 0.3.0-alpha.2 (pending) · Android Compose 0.3.0-alpha.2
+React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.3.0-alpha.5 · SwiftUI 0.3.0-alpha.2 (superseded) · Android Compose 0.3.0-alpha.2
 
 - All 203 web icons now share updated press and release timing and a gentle rebound on selection. Reduced motion preferences are respected.
 - On the web, fills expand or sweep into place at different speeds. Multi-part icons reveal their layers in sequence and reverse the order when deselected.
@@ -37,9 +40,13 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 ## Website
 
-### Unreleased · 2026-12-24
+### Icon gallery and installation guides · 2026-12-24
 
-- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+- Film fills first, then scrolls its dividers upward while the frame stays still.
+- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
+- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
+- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
+- Updated SwiftUI and Android Compose installation examples to 0.3.0-alpha.4. The changelog now shows dates on the right and marks new sections in the sidebar.
 
 ### 2026-12-24
 
@@ -80,9 +87,12 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions)
 
-### 0.3.1 · Updated 2026-12-24
+### 0.3.1 · Published 2026-12-24
 
-- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+- Film fills first, then scrolls its dividers upward while the frame stays still.
+- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
+- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
+- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
 
 ### 0.3.0 · Published 2026-12-24
 
@@ -110,7 +120,11 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 ### Unreleased plugin update · 2026-12-24
 
-- Updated the 526-icon catalog with 17 refinements, including solid dots, clearer filled artwork and aligned Shuffle arrows. Film scrolls upward in the preview. Inserted vectors remain static.
+- In the preview, Film fills first, then scrolls its dividers upward while the frame stays still.
+- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
+- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
+- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
+- Inserted vectors remain static and editable.
 
 ### Unreleased · 2026-12-22
 
@@ -128,9 +142,9 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-react?activeTab=versions)
 
-### 0.5.1 · Updated 2026-12-24
+### 0.5.1 · Published 2026-12-24
 
-- See Universal for the shared icon refinements.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
 ### 0.5.0 · Published 2026-12-24
 
@@ -168,9 +182,9 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-vue?activeTab=versions)
 
-### 0.5.1 · Updated 2026-12-24
+### 0.5.1 · Published 2026-12-24
 
-- See Universal for the shared icon refinements.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
 ### 0.5.0 · Published 2026-12-24
 
@@ -208,9 +222,9 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-svelte?activeTab=versions)
 
-### 0.5.1 · Updated 2026-12-24
+### 0.5.1 · Published 2026-12-24
 
-- See Universal for the shared icon refinements.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
 ### 0.5.0 · Published 2026-12-24
 
@@ -248,9 +262,9 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon?activeTab=versions)
 
-### 0.5.1 · Updated 2026-12-24
+### 0.5.1 · Published 2026-12-24
 
-- See Universal for the shared icon refinements.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
 ### 0.5.0 · Published 2026-12-24
 
@@ -288,9 +302,9 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://pub.dev/packages/modern_icon/versions)
 
-### 0.3.0-alpha.5 · Updated 2026-12-24
+### 0.3.0-alpha.5 · Published 2026-12-24
 
-- See Universal for the shared icon refinements.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
 ### 0.3.0-alpha.4 · Published 2026-12-24
 
@@ -320,9 +334,9 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-native?activeTab=versions)
 
-### 0.3.0-alpha.7 · Updated 2026-12-24
+### 0.3.0-alpha.7 · Published 2026-12-24
 
-- See Universal for the shared icon refinements.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
 ### 0.3.0-alpha.6 · Published 2026-12-24
 
@@ -350,17 +364,17 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 ## SwiftUI
 
-[Check published versions](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.1)
+[Check published versions](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.4)
 
-### 0.3.0-alpha.4 (pending) · Updated 2026-12-24
+### 0.3.0-alpha.4 · Published 2026-12-24
 
-- SwiftUI 0.3.0-alpha.4 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
-### 0.3.0-alpha.3 (pending) · Updated 2026-12-24
+### 0.3.0-alpha.3 (superseded) · Updated 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.3.0-alpha.2 (pending) · Updated 2026-12-22
+### 0.3.0-alpha.2 (superseded) · Updated 2026-12-22
 
 - Refined the Search lens and widened Bookmark for a more consistent visual weight.
 - Chat dots animate in sequence, Copy sheets separate and settle, and the Home door moves as the house lands.
@@ -368,7 +382,7 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 ### 0.3.0-alpha.1 · Updated 2026-12-20
 
-- Available in Xcode through Swift Package Manager. See Universal for the shared catalog changes.
+- See Universal for the shared catalog changes.
 
 ### 0.3.0-alpha.0 · Updated 2026-12-20
 
@@ -379,9 +393,9 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose)
 
-### 0.3.0-alpha.4 · Updated 2026-12-24
+### 0.3.0-alpha.4 · Published 2026-12-24
 
-- See Universal for the shared icon refinements.
+- Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 
 ### 0.3.0-alpha.3 · Published 2026-12-24
 

@@ -49,6 +49,9 @@ Use `disabled` to dim the icon and suppress interaction feedback. Disable the pa
 <!-- latest-release -->
 ## Changes in 0.5.1
 
-### Patch Changes
+### Published 2026-12-24 · 17 refined icons
 
-- 1705e91: Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+- Film fills first, then scrolls its dividers upward while the frame stays still.
+- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
+- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
+- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.

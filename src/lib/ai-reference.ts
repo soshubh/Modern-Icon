@@ -26,7 +26,7 @@ For native changes, run the platform tests described below. The release.yml work
 
 The default appearance is the resting state. Hover and press are temporary feedback. Click runs the icon motion sequence and is not a persistent result state. Touch input skips hover. Active is app-owned selection and can persist independently.
 
-Loading, success, error and disabled are opt-in web icon props. The icon never starts requests or infers outcomes. Set status="loading" while an app operation is pending, then "success" or "error" from its result. Clear status when appropriate. Loading shows a spinner and sets aria-busy. Success and error recolor the icon using --mi-success and --mi-error. Disabled dims the icon and blocks hover, press and click. Pair color feedback with visible text or an accessible live region. Flutter 0.3.0-alpha.1 supports ModernIconStatus and disabled. React Native supports disabled. For React Native, SwiftUI and Compose, render request feedback in the host app.
+Loading, success, error and disabled are opt-in web icon props. The icon never starts requests or infers outcomes. Set status="loading" while an app operation is pending, then "success" or "error" from its result. Clear status when appropriate. Loading shows a spinner and sets aria-busy. Success and error recolor the icon using --mi-success and --mi-error. Disabled dims the icon and blocks hover, press and click. Pair color feedback with visible text or an accessible live region. Flutter 0.3.0-alpha.5 supports ModernIconStatus and disabled. React Native supports disabled. For React Native, SwiftUI and Compose, render request feedback in the host app.
 
 \`\`\`tsx
 const [status, setStatus] = useState<"loading" | "success" | "error">("loading");

@@ -6,6 +6,10 @@ Each icon defaults to a 24-unit outline with a 1.25-unit stroke. Set a color tha
 
 Your app owns selection. Bind `active` to a boolean, for example a saved item or the current route. An outline stays filled while active. The filled variant always stays filled. A tap alone never selects an icon. Repeated taps restart motion. Use the same callback to update app state and roll it back if a save fails.
 
+## Published 2026-12-24
+
+React Native 0.3.0-alpha.7, Flutter 0.3.0-alpha.5, SwiftUI 0.3.0-alpha.4 and Android Compose 0.3.0-alpha.4 include [17 icon refinements](../CHANGELOG.md#universal).
+
 ## React Native and Expo
 
 In an Expo app run
@@ -33,7 +37,7 @@ export function LikeButton() {
 
 ## SwiftUI for iOS 15+ and macOS 12+
 
-In Xcode, add `https://github.com/soshubh/Modern-Icon.git` as a package dependency using exact version `0.3.0-alpha.1`. Check the [SwiftUI release status](../CHANGELOG.md#swiftui) before selecting a newer version. Link the `ModernIcon` product to your app target. For local development, the package at `native/swift` can also be added directly.
+In Xcode, add `https://github.com/soshubh/Modern-Icon.git` as a package dependency using exact version `0.3.0-alpha.4`. Check the [SwiftUI release status](../CHANGELOG.md#swiftui) before selecting a newer version. Link the `ModernIcon` product to your app target. For local development, the package at `native/swift` can also be added directly.
 
 ```swift
 import SwiftUI
@@ -56,7 +60,7 @@ For Android API 23+, include `mavenCentral()` in `dependencyResolutionManagement
 
 ```kotlin
 dependencies {
-    implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2")
+    implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.4")
 }
 ```
 
@@ -77,7 +81,7 @@ fun SaveButton() {
 
 ## Flutter
 
-Run `flutter pub add modern_icon:0.3.0-alpha.2` in your Flutter app. The package is available on [pub.dev](https://pub.dev/packages/modern_icon). For local development, copy `native/flutter` to `vendor/modern_icon` and use the path dependency below instead.
+Run `flutter pub add modern_icon:0.3.0-alpha.5` in your Flutter app. The package is available on [pub.dev](https://pub.dev/packages/modern_icon). For local development, copy `native/flutter` to `vendor/modern_icon` and use the path dependency below instead.
 
 ```yaml
 dependencies:

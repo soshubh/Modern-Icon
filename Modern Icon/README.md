@@ -2,6 +2,10 @@
 
 Search the shared Modern Icon catalog, preview interactions, and insert editable static vectors. Favorites and recent icons are saved locally. Copy SVG for custom styling or choose a platform for an animated toggle example with default styling.
 
+## Local plugin update · 2026-12-24
+
+The 526-icon catalog includes [17 refinements](CHANGELOG.md), including the Film preview and clearer filled shapes. Community publication is unconfirmed.
+
 ## Development
 
 Use Node.js 24 and run these commands from the repository root.

@@ -2,7 +2,11 @@
 
 ## Unreleased plugin update · 2026-12-24
 
-- Updated the 526-icon catalog with 17 refinements, including solid dots, clearer filled artwork and aligned Shuffle arrows. Film scrolls upward in the preview. Inserted vectors remain static.
+- In the preview, Film fills first, then scrolls its dividers upward while the frame stays still.
+- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
+- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
+- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
+- Inserted vectors remain static and editable.
 
 ## Unreleased · 2026-12-22
 
