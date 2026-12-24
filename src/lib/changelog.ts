@@ -1,20 +1,46 @@
 import { composeUrl, swiftRelease, swiftVersion } from "./mobile-guides";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 type Entry = { version: string; notes: string[]; heading?: string };
 
 // Record confirmed registry dates (UTC) separately from version preparation.
-const published: Record<string, Record<string, string>> = {
-  react: { "0.5.0": "2026-12-24" },
-  vue: { "0.5.0": "2026-12-24" },
-  svelte: { "0.5.0": "2026-12-24" },
-  javascript: { "0.5.0": "2026-12-24" },
-  flutter: { "0.3.0-alpha.4": "2026-12-24" },
-  "react-native": { "0.3.0-alpha.6": "2026-12-24" },
-  "android-compose": { "0.3.0-alpha.3": "2026-12-24" },
-  mcp: { "0.3.0": "2026-12-24" },
+const webDates = {
+  "0.2.0": "2026-12-19", "0.2.1": "2026-12-19", "0.3.0": "2026-12-20",
+  "0.4.0": "2026-12-20", "0.4.1": "2026-12-22", "0.5.0": "2026-12-24",
 };
+const published: Record<string, Record<string, string>> = {
+  react: webDates, vue: webDates, svelte: webDates, javascript: webDates,
+  flutter: {
+    "0.3.0-alpha.0": "2026-12-20", "0.3.0-alpha.1": "2026-12-20", "0.3.0-alpha.2": "2026-12-20",
+    "0.3.0-alpha.3": "2026-12-22", "0.3.0-alpha.4": "2026-12-24",
+  },
+  "react-native": {
+    "0.3.0-alpha.0": "2026-12-20", "0.3.0-alpha.1": "2026-12-20", "0.3.0-alpha.2": "2026-12-20",
+    "0.3.0-alpha.3": "2026-12-20", "0.3.0-alpha.4": "2026-12-20", "0.3.0-alpha.5": "2026-12-22", "0.3.0-alpha.6": "2026-12-24",
+  },
+  "android-compose": { "0.3.0-alpha.1": "2026-12-21", "0.3.0-alpha.2": "2026-12-22", "0.3.0-alpha.3": "2026-12-24" },
+  mcp: { "0.1.0": "2026-12-21", "0.2.0": "2026-12-21", "0.2.1": "2026-12-21", "0.2.2": "2026-12-22", "0.3.0": "2026-12-24" },
+};
+
+const sourceDates: Record<string, Record<string, string>> = {
+  swiftui: {
+    "0.3.0-alpha.0": "2026-12-20", "0.3.0-alpha.1": "2026-12-20",
+    "0.3.0-alpha.2": "2026-12-22", "0.3.0-alpha.3": "2026-12-24",
+  },
+  "android-compose": { "0.3.0-alpha.0": "2026-12-21" },
+};
+
+export function entryHeader(id: string, { heading, version }: Entry) {
+  const value = heading ?? (id === "universal" ? "All eight platforms" : version);
+  const date = value.match(/\d{4}-\d{2}-\d{2}$/)?.[0];
+  const label = value.replace(/(?: · )?(?:Published |Updated )?\d{4}-\d{2}-\d{2}$/, "");
+  return {
+    label: label || (id === "website" ? "Website update" : "Update"),
+    date,
+    prefix: value.includes(" · Published ") ? "Published" : "Updated",
+  };
+}
 
 function history(folder: string): Entry[] {
   return readFileSync(join(process.cwd(), folder, "CHANGELOG.md"), "utf8")
@@ -110,9 +136,11 @@ export function changelog(): ChangelogSection[] {
       const group = universal.find(entry => entry.version === version);
       if (group) group.notes.push(note);
       else {
-        const heading = release.version === "0.5.0"
-          ? "323 new animated icons · " + published.react[release.version]
-          : undefined;
+        const title = release.version === "0.5.0" ? "323 new animated icons"
+          : release.version === "0.4.0" ? "70 new animated icons" : "All eight platforms";
+        const date = published.react[release.version];
+        const heading = release.version === "0.5.1" ? "17 refined icons · 2026-12-24"
+          : date ? title + " · " + date : undefined;
         universal.push({ heading, version, notes: [note] });
       }
     }
@@ -131,10 +159,49 @@ export function changelog(): ChangelogSection[] {
   for (const { id, entries } of [...platforms, { id: "mcp", entries: mcp }]) {
     for (const entry of entries) {
       const date = published[id]?.[entry.version];
-      if (!date) continue;
-      entry.heading = entry.version + " · Published " + date;
+      const source = sourceDates[id]?.[entry.version.replace(/ \(pending\)$/, "")];
+      if (date) entry.heading = entry.version + " · Published " + date;
+      else if (source) entry.heading = entry.version + " · Updated " + source;
+      else continue;
       if (!entry.notes.length) entry.notes.push("See Universal for the shared catalog changes.");
     }
+  }
+
+  // Preview pending release notes until CI replaces them with versioned history.
+  const changeset = ".changeset/icon-detail-fixes.md";
+  const nativeNote = ".native-releases/icon-detail-fixes.json";
+  const webNote = existsSync(changeset) ? readFileSync(changeset, "utf8").split("---").at(-1)?.trim() : "";
+  const nativeNotes: Record<string, string> = existsSync(nativeNote)
+    ? JSON.parse(readFileSync(nativeNote, "utf8")) : {};
+  const plan: Record<string, [string, string | undefined]> = {
+    javascript: ["0.5.1", webNote], react: ["0.5.1", webNote],
+    vue: ["0.5.1", webNote], svelte: ["0.5.1", webNote],
+    mcp: ["0.3.1", webNote], flutter: ["0.3.0-alpha.5", nativeNotes.flutter],
+    "react-native": ["0.3.0-alpha.7", nativeNotes["react-native"]],
+    swiftui: ["0.3.0-alpha.4", nativeNotes.swift],
+    "android-compose": ["0.3.0-alpha.4", nativeNotes.compose],
+  };
+  const upcoming = [];
+  for (const platform of [...platforms, { id: "mcp", title: "MCP", entries: mcp }]) {
+    const [version, note] = plan[platform.id];
+    const actual = platform.entries.find(entry => entry.version.replace(/ \(pending\)$/, "") === version);
+    if (actual) {
+      if (!actual.heading) actual.heading = actual.version + " · Updated 2026-12-24";
+      if (!actual.notes.length) actual.notes.push("See Universal for the shared icon refinements.");
+      continue;
+    }
+    if (!note) continue;
+    platform.entries.unshift({
+      version: version + " (planned)", heading: version + " (planned) · Updated 2026-12-24", notes: [note],
+    });
+    upcoming.push(platform.title + " " + version);
+  }
+  if (upcoming.length) {
+    universal.unshift({
+      heading: "Planned release · 2026-12-24",
+      version: upcoming.join(" · ") + " · Figma plugin update",
+      notes: [webNote || Object.values(nativeNotes)[0]],
+    });
   }
 
   return [

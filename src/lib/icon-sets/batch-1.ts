@@ -109,8 +109,11 @@ export const icons: IconDef[] = [
     moving("pen", [path("M13.75 14.25l.45-2.2 4.05-4.05a1.25 1.25 0 0 1 1.77 1.77l-4.05 4.05Z")], "rotate(-10deg)", "userpen-pen", "13.75px 14.25px"),
   ]),
   symbol("UserCog", ["settings", "account"], [
-    moving("person", person, "translate(0px,-.5px)", "nod", "9.5px 20px"),
-    moving("cog", [path("M16.11 14.06L16.31 12.97L17.69 12.97L17.89 14.06A2.6 2.6 0 0 1 18.67 14.51L19.72 14.14L20.4 15.33L19.56 16.05A2.6 2.6 0 0 1 19.56 16.95L20.4 17.67L19.72 18.86L18.67 18.49A2.6 2.6 0 0 1 17.89 18.94L17.69 20.03L16.31 20.03L16.11 18.94A2.6 2.6 0 0 1 15.33 18.49L14.28 18.86L13.6 17.67L14.44 16.95A2.6 2.6 0 0 1 14.44 16.05L13.6 15.33L14.28 14.14L15.33 14.51A2.6 2.6 0 0 1 16.11 14.06Z"), circle(17, 16.5, 1, "knockLine")], "rotate(30deg)", "gear", "17px 16.5px"),
+    moving("person", [circle(9, 7.75, 3.25), path("M11 20H4.5a1 1 0 0 1-1-1c0-3.25 2.65-5.5 5.75-5.5H11")], "translate(0px,-.5px)", "nod", "9.5px 20px"),
+    moving("cog", [
+      path("M15.9 12.05h2.2l.2 1.1 1 .6 1.1-.3 1 1.75-.85.85v.9l.85.85-1 1.75-1.1-.3-1 .6-.2 1.1h-2.2l-.2-1.1-1-.6-1.1.3-1-1.75.85-.85v-.9l-.85-.85 1-1.75 1.1.3 1-.6Z"),
+      circle(17, 16.5, 1.45, "knock"),
+    ], "rotate(30deg)", "gear", "17px 16.5px"),
   ]),
   symbol("ShieldUser", ["security", "identity"], [
     moving("shield", [path(shield)], "scaleY(.96)", "shielduser-shield", "12px 20.5px"),
@@ -122,15 +125,19 @@ export const icons: IconDef[] = [
     moving("details", [groove("M13.5 10h3.5M13.5 13.5h2.5")], "scaleX(.8)", "type", "13.5px 12px"),
   ], sweep),
   platedSymbol("Handshake", ["deal", "agreement"], [
-    moving("left", [ink("M3.5 8h2.5l3.25-1.75 2.75 1M3.5 14.5h2l4.5 4a1.25 1.25 0 0 0 1.75-1.75M9.25 16.25l2.5 2.25a1.25 1.25 0 0 0 1.75-1.75")], "translate(.75px,0px)", "push-right"),
-    moving("right", [ink("M20.5 8H18l-3.5-1.5-4 3a1.4 1.4 0 0 0 1.9 2l2.1-1.5 3.5 3.25a1.25 1.25 0 0 1-1.75 1.75l-1.5-1.25M18 13h2.5")], "translate(-.75px,0px)", "push-left"),
+    moving("left", [ink("M3.5 8H6l3-1.5 3 1M3.5 14H6l5 4.25q1.5 1 2.5-.75l-2-1.75M13.5 17.5q2.25.5 2.5-1.75l-2.5-2")], "translate(.75px,0px)", "push-right"),
+    moving("right", [ink("M20.5 8H18l-3.5-1.5-5 3.75a1.5 1.5 0 0 0 2 2.25l2.5-1.75 4 3.25q.25 2-2 1.75M18 14h2.5")], "translate(-.75px,0px)", "push-left"),
   ]),
   symbol("HeartHandshake", ["care", "partnership"], [
     moving("heart", [path(heart)], "scale(1.06)", "hearthandshake-heart", "12px 19px"),
     moving("hands", [groove("M7.25 11.5h2.25l2-1.5a1.6 1.6 0 0 1 2 .1l3 2.65M10.75 13.5l1.5 1.4M12.75 12.6l1.5 1.4")], "translate(0px,-.5px)", "hearthandshake-hands"),
   ]),
   symbol("Store", ["shop", "retail"], [
-    { id: "house", shapes: [path("M5.5 11.25V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6.75"), groove("M10 20v-2.5a2 2 0 0 1 4 0V20")] },
+    { id: "house", shapes: [
+      { ...path("M5.5 11.25V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6.75"), only: "outline" },
+      { ...path("M5.5 13.75V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4.25Z"), only: "filled" },
+      groove("M10 20v-2.5a2 2 0 0 1 4 0V20"),
+    ] },
     moving("awning", [path("M4.5 9 6 5.25A1.25 1.25 0 0 1 7.15 4.5h9.7a1.25 1.25 0 0 1 1.15.75L19.5 9a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0Z")], "scaleY(1.1)", "squash", "12px 4.5px"),
   ], { type: "liquid", from: "top" }),
   symbol("Ticket", ["pass", "event"], [

@@ -6,6 +6,11 @@ const phone = "M4 7a3 3 0 0 1 3-3h1.5q.8 0 1.1.9l1.1 3.4q.2.7-.4 1.3l-1.6 1.6q1.
 const chatBubble = "M9 4.5h6a5 5 0 0 1 5 5v3a5 5 0 0 1-5 5h-4L5 20l.75-3.7A5 5 0 0 1 4 12.5v-3a5 5 0 0 1 5-5Z";
 const star = "M12 4.25l2.35 4.8 5.3.77-3.83 3.73.9 5.27L12 16.33l-4.72 2.49.9-5.27-3.83-3.73 5.3-.77z";
 const halfStar = "M12 4.25v12.08l-4.72 2.49.9-5.27-3.83-3.73 5.3-.77Z";
+const solidDot = (x: number, y: number) => [
+  { ...circle(x, y, 1.375, "knock"), only: "outline" as const },
+  { ...circle(x, y, .75), only: "filled" as const },
+];
+
 // The original Cloud, raised to leave room for weather below it.
 const highCloud = "M7.5 16a3.5 3.5 0 0 1-.5-6.97 5 5 0 0 1 9.6-1.4A4.25 4.25 0 0 1 16.25 16Z";
 // The original Cloud at 78%, tucked into the lower left beside a sun or moon.
@@ -125,7 +130,10 @@ export const icons: IconDef[] = [
     moving("mist", [ink("M5.5 19.25h8M16 19.25h2.5")], "translateX(1px)", "push-right"),
   ]),
   symbol("CloudLightning", ["weather", "storm"], [
-    { id: "cloud", shapes: [path(highCloud)] },
+    { id: "cloud", shapes: [
+      { ...path(highCloud), only: "outline" },
+      { ...path("M7.5 16a3.5 3.5 0 0 1-.5-6.97 5 5 0 0 1 9.6-1.4A4.25 4.25 0 0 1 16.25 16H16C16 9.25 8 9.25 8 16Z"), only: "filled" },
+    ] },
     moving("bolt", [ink("M12.5 13.5l-2 3.5h3l-2 3.5")], "translateY(1px)", "drop"),
   ]),
   symbol("CloudMoon", ["weather", "night"], [
@@ -138,7 +146,7 @@ export const icons: IconDef[] = [
   ]),
   symbol("CloudSnow", ["weather", "winter"], [
     { id: "cloud", shapes: [path(highCloud)] },
-    moving("flakes", [circle(8.5, 19.5, .75), circle(12.5, 19.5, .75), circle(16.5, 19.5, .75)], "translateY(1px)", "drop"),
+    moving("flakes", [...solidDot(8.5, 19.5), ...solidDot(12.5, 19.5), ...solidDot(16.5, 19.5)], "translateY(1px)", "drop"),
   ]),
   symbol("CloudSun", ["weather", "day"], [
     moving("sun", [ink("M12.45 10.36A3.25 3.25 0 1 1 18.55 10.36M15.5 4.75v-1M12.32 6.82l-.7-.7M18.68 6.82l.7-.7")], "rotate(-10deg)", "wiggle", "15.5px 9.25px"),
@@ -166,13 +174,13 @@ export const icons: IconDef[] = [
   ], bloom),
   symbol("Planet", ["space", "saturn"], [
     { id: "globe", shapes: [circle(12, 12, 5.5)] },
-    moving("ring", [ink("M16.61 7.56A9.25 2.75 -25 1 1 5.64 12.67"), { ...groove("M16.61 7.56A9.25 2.75 -25 1 1 5.64 12.67"), swMul: 2.6, only: "filled" }], "rotate(-8deg)", "wiggle"),
+    moving("ring", [ink("M16.61 7.56A9.25 2.75 -25 1 1 5.64 12.67")], "rotate(-8deg)", "wiggle"),
   ], bloom),
   platedSymbol("Snowflake", ["winter", "cold"], [
     moving("ice", [ink("M12 3.5v17M4.64 7.75l14.72 8.5M4.64 16.25l14.72-8.5M9.75 4.75 12 7l2.25-2.25M9.75 19.25 12 17l2.25 2.25")], "rotate(30deg)", "turn"),
   ]),
   symbol("SunDim", ["brightness", "light"], [
-    moving("rays", [0, 45, 90, 135, 180, 225, 270, 315].map(d => circle(+(12 + 7.5 * Math.cos(d * Math.PI / 180)).toFixed(2), +(12 + 7.5 * Math.sin(d * Math.PI / 180)).toFixed(2), .75)), "rotate(45deg)", "spin"),
+    moving("rays", [0, 45, 90, 135, 180, 225, 270, 315].flatMap(d => solidDot(+(12 + 7.5 * Math.cos(d * Math.PI / 180)).toFixed(2), +(12 + 7.5 * Math.sin(d * Math.PI / 180)).toFixed(2))), "rotate(45deg)", "spin"),
     moving("core", [circle(12, 12, 4)], "scale(1.1)", "pulse"),
   ], { type: "bloom", cx: 12, cy: 12, r: 4.75 }),
   symbol("SunHorizon", ["sunset", "dawn"], [

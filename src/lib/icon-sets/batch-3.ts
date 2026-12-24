@@ -48,7 +48,7 @@ export const icons: IconDef[] = [
     moving("plus", [groove("M12 8v5M9.5 10.5h5")], "rotate(90deg)", "turn", "12px 10.5px"),
   ], { type: "bloom", cx: 12, cy: 10, r: 12 }),
   symbol("Motorcycle", ["bike", "motor"], [
-    moving("bike", [circle(6.25, 16.5, 2.75), circle(17.75, 16.5, 2.75), ink("M6.25 16.5 9.5 11h4.5l3.75 5.5M14 11l-1.75-4h-2M11 11l1.75 5.5")], "translateY(-1px)", "bounce", "12px 19px"),
+    moving("bike", [circle(6.25, 16.5, 2.75), circle(17.75, 16.5, 2.75), path("M4 9.5h5l1.5-1.25H14L15 10l-3 4H9Z"), ink("M6.25 16.5H12l3-6.5 2.75 6.5M15 10l-1.5-4H11M15 9h3")], "translateY(-1px)", "bounce", "12px 19px"),
   ], bloom),
   symbol("NavigationArrow", ["direction", "location"], [
     moving("pointer", [path("M4.55 10.3 18.9 4.4a.55.55 0 0 1 .7.7L13.7 19.45a.55.55 0 0 1-1.03-.05L10.9 13.1 4.6 11.33a.55.55 0 0 1-.05-1.03Z")], "translate(1px,-1px)", "push-diag"),
@@ -134,7 +134,7 @@ export const icons: IconDef[] = [
   ]),
   platedSymbol("Shuffle", ["random", "mix"], [
     moving("rise", [ink("M3.5 17.5h2.75a4 4 0 0 0 3.3-1.75l4.9-7.5a4 4 0 0 1 3.3-1.75h2.75M17.5 3.75l3 2.75-3 2.75")], "translateX(1px)", "push-right"),
-    later(moving("fall", [ink("M3.5 6.5h2.75a4 4 0 0 1 3.3 1.75l.45.7M14.05 14.05l.45.7a4 4 0 0 0 3.3 1.75h2.7M17.5 14.75l3 2.75-3 2.75")], "translateX(1px)", "push-right"), 100),
+    later(moving("fall", [ink("M3.5 6.5h2.75a4 4 0 0 1 3.3 1.75l.45.7M14.05 15.14l.4.61a4 4 0 0 0 3.3 1.75h2.75M17.5 14.75l3 2.75-3 2.75")], "translateX(1px)", "push-right"), 100),
   ]),
   symbol("VideoOff", ["video camera slash", "video", "off"], [
     { id: "camera", shapes: [rect(3.5, 6, 11.5, 12, "medium"), path("M15 10l5.5-3v10L15 14Z")] },

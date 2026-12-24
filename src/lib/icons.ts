@@ -109,8 +109,8 @@ const actions: IconDef[] = [
 const LOGO = "translate(6 6) scale(.5)";
 const BARE = "translate(4.5 4.5) scale(.625)";
 const logo = (d: string): Shape => ({ ...cut(d), attrs: { d, transform: LOGO }, bare: BARE });
-const logoBlock = (x: number, y: number, width: number, height: number, rx: number): Shape => ({
-  tag: "rect", attrs: { x, y, width, height, rx, transform: LOGO }, role: "knock", bare: BARE,
+const logoBlock = (x: number, y: number, width: number, height: number, rx: number, transform = LOGO, bare = BARE): Shape => ({
+  tag: "rect", attrs: { x, y, width, height, rx, transform }, role: "knock", bare,
 });
 // Slack: one pill and one tab, turned four times around the centre.
 const slack = [[8, 2.5, 3.5, 9], [2.5, 8, 3.5, 3.5], [12.5, 8, 9, 3.5], [12.5, 2.5, 3.5, 3.5],
@@ -294,7 +294,7 @@ const social: IconDef[] = [
   ], sweep),
   symbol("Slack", ["chat", "workspace", "team"], [
     { id: "plate", shapes: [plate()] },
-    moving("logo", slack.map(([x, y, w, h]) => logoBlock(x, y, w, h, 1.75)), "rotate(-15deg)", "slack-logo"),
+    moving("logo", slack.map(([x, y, w, h]) => logoBlock(x, y, w, h, 1.75, grow(.65), grow(.85))), "rotate(-15deg)", "slack-logo"),
   ], bloom),
 ];
 
@@ -432,9 +432,20 @@ const media: IconDef[] = [
     moving("high", [circle(17.25, 15, 2.75)], "scale(1.18)", "music-high", "17.25px 15px"),
   ]),
   symbol("Film", ["movie", "cinema", "reel"], [
-    { id: "frame", shapes: [rect(3.5, 5, 17, 14, "medium"), groove("M8 5v14M16 5v14")] },
-    moving("holes", [groove("M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4")], "translate(0px,-1px)", "film-holes"),
-    moving("divider", [groove("M8 12h8")], "translate(0px,-1px)", "film-divider"),
+    { id: "frame", shapes: [
+      rect(3.5, 5, 17, 14, "medium"),
+      { ...groove("M8 5v14M16 5v14"), only: "outline" },
+      { ...groove("M8 6.5v11M16 6.5v11"), only: "filled" },
+    ] },
+    ...[9.5, 14.5].map((y, index) => ({
+      id: index ? "lower" : "upper",
+      shapes: [
+        { ...groove(`M4 ${y}h4M16 ${y}h4`), only: "outline" as const },
+        { ...groove(`M5 ${y}h3M16 ${y}h3`), only: "filled" as const },
+      ],
+      click: `mi-film-${index ? "lower" : "upper"} 900ms linear`,
+    })),
+    { id: "divider", shapes: [groove("M8 12h8")], click: "mi-film-divider 900ms linear" },
   ], sweep),
   symbol("Radio", ["broadcast", "live", "podcast"], [
     moving("center", [circle(12, 12, 2)], "scale(1.3)", "radio-center"),

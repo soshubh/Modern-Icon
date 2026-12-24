@@ -17,8 +17,8 @@ export const icons: IconDef[] = [
     moving("line", [groove("M7 15.5l3.25-3.75 3 2.25L17 8.5")], "scaleY(1.12)", "linechart-line", "7px 16px"),
   ], sweep),
   symbol("PieChart", ["pie graph", "share", "proportion", "analytics"], [
-    { id: "pie", shapes: [path("M11 13V5.5A7.5 7.5 0 1 0 18.5 13Z"), { ...groove("M12 3.5V12h8.5"), only: "filled" }] },
-    moving("slice", [path("M13 11V3.5A7.5 7.5 0 0 1 20.5 11Z")], "translate(.6px,-.6px)", "piechart-slice", "13px 11px"),
+    { id: "pie", shapes: [path("M10.75 13.25V5.5A7.75 7.75 0 1 0 18.5 13.25Z")] },
+    moving("slice", [path("M13.25 10.75V3.5A7.25 7.25 0 0 1 20.5 10.75Z")], "translate(.6px,-.6px)", "piechart-slice", "13px 11px"),
   ], bloom),
   symbol("DonutChart", ["ring chart", "breakdown", "proportion", "analytics"], [
     moving("ring", [path(segment(90, 360, 4.75, 8.5, 1.1))], "rotate(-4deg)", "donutchart-ring"),

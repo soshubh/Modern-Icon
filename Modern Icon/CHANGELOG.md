@@ -1,5 +1,9 @@
 # Modern Icon for Figma
 
+## Unreleased plugin update · 2026-12-24
+
+- Updated the 526-icon catalog with 17 refinements, including solid dots, clearer filled artwork and aligned Shuffle arrows. Film scrolls upward in the preview. Inserted vectors remain static.
+
 ## Unreleased · 2026-12-22
 
 - Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.

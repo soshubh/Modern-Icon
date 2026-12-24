@@ -6,6 +6,12 @@
 
 ## Universal
 
+### Planned release · 2026-12-24
+
+React 0.5.1 · Vue 0.5.1 · Svelte 0.5.1 · JavaScript 0.5.1 · Flutter 0.3.0-alpha.5 · React Native 0.3.0-alpha.7 · SwiftUI 0.3.0-alpha.4 · Android Compose 0.3.0-alpha.4 · MCP 0.3.1 · Figma plugin update
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 323 new animated icons · 2026-12-24
 
 React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3
@@ -23,11 +29,17 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 - Chat dots move in sequence, the two Copy sheets separate and settle, and the Home door responds as the house lands.
 - Bookmark settles into place, Folder tilts open and Play moves forward.
 
-### React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.3.0-alpha.4 · SwiftUI, Android Compose 0.3.0-alpha.1
+### 70 new animated icons · 2026-12-20
+
+React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.3.0-alpha.4 · SwiftUI, Android Compose 0.3.0-alpha.1
 
 - Add 70 animated icons in outline and filled variants, bringing the catalog to 203. New icons include activity, areachart, asterisk, atsign, ban.
 
 ## Website
+
+### Unreleased · 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
 
 ### 2026-12-24
 
@@ -68,29 +80,37 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions)
 
+### 0.3.1 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.3.0 · Published 2026-12-24
 
 - Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
 
-### 0.2.2
+### 0.2.2 · Published 2026-12-22
 
 - Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
 
-### 0.2.1
+### 0.2.1 · Published 2026-12-21
 
 - Add a copyable setup prompt, client-specific connection instructions and a ChatGPT web reference prompt to the MCP documentation.
 
-### 0.2.0
+### 0.2.0 · Published 2026-12-21
 
 - Generate interactive code for any icon or the full catalog in pages across all eight platforms. Include original web motion data and script-free SVG previews. Keep static SVG exports unchanged.
 
-### 0.1.0
+### 0.1.0 · Published 2026-12-21
 
 - Introduced a local MCP server for icon search, SVG export and integration examples across eight platforms.
 
 ## Figma
 
 [View Figma plugin](https://icon.whimsaas.online/figma)
+
+### Unreleased plugin update · 2026-12-24
+
+- Updated the 526-icon catalog with 17 refinements, including solid dots, clearer filled artwork and aligned Shuffle arrows. Film scrolls upward in the preview. Inserted vectors remain static.
 
 ### Unreleased · 2026-12-22
 
@@ -108,25 +128,33 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-react?activeTab=versions)
 
+### 0.5.1 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.5.0 · Published 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.4.1
+### 0.4.1 · Published 2026-12-22
 
 - Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 
-### 0.3.0
+### 0.4.0 · Published 2026-12-20
+
+- See Universal for the shared catalog changes.
+
+### 0.3.0 · Published 2026-12-20
 
 - Add opt-in loading, success, error, and disabled icon states
 
-### 0.2.1
+### 0.2.1 · Published 2026-12-19
 
 - Preserve the app's active selection during automatic hover, press and click animations. Outline icons with active set to false stay outlined, and selected icons stay filled when motion ends.
 - ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Login, Logout, ExternalLink, Link and Code now appear as cut-outs on a rounded background when selected or rendered with variant="filled". Their inactive outlines are unchanged. The cut-outs travel a shorter distance during clicks to stay inside the background.
 - Review screenshots and visual regression snapshots that show these icons in their active or filled states.
 
-### 0.2.0
+### 0.2.0 · Published 2026-12-19
 
 - Add animated Moon, Clock, Calendar, Pin, Chat, Folder and Play icons in outline and filled styles.
 - Add 50 animated icons for navigation, common actions, media, devices and commerce. Each includes outline and filled variants.
@@ -140,25 +168,33 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-vue?activeTab=versions)
 
+### 0.5.1 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.5.0 · Published 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.4.1
+### 0.4.1 · Published 2026-12-22
 
 - Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 
-### 0.3.0
+### 0.4.0 · Published 2026-12-20
+
+- See Universal for the shared catalog changes.
+
+### 0.3.0 · Published 2026-12-20
 
 - Add opt-in loading, success, error, and disabled icon states
 
-### 0.2.1
+### 0.2.1 · Published 2026-12-19
 
 - Preserve the app's active selection during automatic hover, press and click animations. Outline icons with active set to false stay outlined, and selected icons stay filled when motion ends.
 - ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Login, Logout, ExternalLink, Link and Code now appear as cut-outs on a rounded background when selected or rendered with variant="filled". Their inactive outlines are unchanged. The cut-outs travel a shorter distance during clicks to stay inside the background.
 - Review screenshots and visual regression snapshots that show these icons in their active or filled states.
 
-### 0.2.0
+### 0.2.0 · Published 2026-12-19
 
 - Add animated Moon, Clock, Calendar, Pin, Chat, Folder and Play icons in outline and filled styles.
 - Add 50 animated icons for navigation, common actions, media, devices and commerce. Each includes outline and filled variants.
@@ -172,25 +208,33 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-svelte?activeTab=versions)
 
+### 0.5.1 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.5.0 · Published 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.4.1
+### 0.4.1 · Published 2026-12-22
 
 - Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 
-### 0.3.0
+### 0.4.0 · Published 2026-12-20
+
+- See Universal for the shared catalog changes.
+
+### 0.3.0 · Published 2026-12-20
 
 - Add opt-in loading, success, error, and disabled icon states
 
-### 0.2.1
+### 0.2.1 · Published 2026-12-19
 
 - Preserve the app's active selection during automatic hover, press and click animations. Outline icons with active set to false stay outlined, and selected icons stay filled when motion ends.
 - ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Login, Logout, ExternalLink, Link and Code now appear as cut-outs on a rounded background when selected or rendered with variant="filled". Their inactive outlines are unchanged. The cut-outs travel a shorter distance during clicks to stay inside the background.
 - Review screenshots and visual regression snapshots that show these icons in their active or filled states.
 
-### 0.2.0
+### 0.2.0 · Published 2026-12-19
 
 - Add animated Moon, Clock, Calendar, Pin, Chat, Folder and Play icons in outline and filled styles.
 - Add 50 animated icons for navigation, common actions, media, devices and commerce. Each includes outline and filled variants.
@@ -204,25 +248,33 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon?activeTab=versions)
 
+### 0.5.1 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.5.0 · Published 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.4.1
+### 0.4.1 · Published 2026-12-22
 
 - Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
 
-### 0.3.0
+### 0.4.0 · Published 2026-12-20
+
+- See Universal for the shared catalog changes.
+
+### 0.3.0 · Published 2026-12-20
 
 - Add opt-in loading, success, error, and disabled icon states
 
-### 0.2.1
+### 0.2.1 · Published 2026-12-19
 
 - Preserve the app's active selection during automatic hover, press and click animations. Outline icons with active set to false stay outlined, and selected icons stay filled when motion ends.
 - ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Login, Logout, ExternalLink, Link and Code now appear as cut-outs on a rounded background when selected or rendered with variant="filled". Their inactive outlines are unchanged. The cut-outs travel a shorter distance during clicks to stay inside the background.
 - Review screenshots and visual regression snapshots that show these icons in their active or filled states.
 
-### 0.2.0
+### 0.2.0 · Published 2026-12-19
 
 - Add animated Moon, Clock, Calendar, Pin, Chat, Folder and Play icons in outline and filled styles.
 - Add 50 animated icons for navigation, common actions, media, devices and commerce. Each includes outline and filled variants.
@@ -236,21 +288,29 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://pub.dev/packages/modern_icon/versions)
 
+### 0.3.0-alpha.5 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.3.0-alpha.4 · Published 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.3.0-alpha.3
+### 0.3.0-alpha.3 · Published 2026-12-22
 
 - Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 
-### 0.3.0-alpha.1
+### 0.3.0-alpha.2 · Published 2026-12-20
+
+- See Universal for the shared catalog changes.
+
+### 0.3.0-alpha.1 · Published 2026-12-20
 
 - Add optional loading, success and error feedback with accessible status updates.
 - Draw the loading ring without the deprecated Material import and respect reduced motion.
 - Block taps while loading or disabled and support custom result colors.
 
-### 0.3.0-alpha.0
+### 0.3.0-alpha.0 · Published 2026-12-20
 
 - Introduce 133 icons with outline and filled variants.
 - Support tap motion, controlled selection, size, color and stroke width.
@@ -260,15 +320,23 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-native?activeTab=versions)
 
+### 0.3.0-alpha.7 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.3.0-alpha.6 · Published 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.3.0-alpha.5
+### 0.3.0-alpha.5 · Published 2026-12-22
 
 - Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 
-### 0.3.0-alpha.3
+### 0.3.0-alpha.4 · Published 2026-12-20
+
+- See Universal for the shared catalog changes.
+
+### 0.3.0-alpha.3 · Published 2026-12-20
 
 - Document disabled controls and app-managed request feedback. The renderer API is unchanged.
 
@@ -276,7 +344,7 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 - Added tag-based npm publishing for the alpha channel. The renderer API is unchanged.
 
-### 0.3.0-alpha.0
+### 0.3.0-alpha.0 · Published 2026-12-20
 
 - Added named components for 133 icons with tap animation, active selection, disabled controls and reduced motion for React Native and Expo.
 
@@ -284,21 +352,25 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.1)
 
-### 0.3.0-alpha.3 (pending)
+### 0.3.0-alpha.4 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
+### 0.3.0-alpha.3 (pending) · Updated 2026-12-24
 
 - SwiftUI 0.3.0-alpha.3 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
 
-### 0.3.0-alpha.2 (pending)
+### 0.3.0-alpha.2 (pending) · Updated 2026-12-22
 
 - Refined the Search lens and widened Bookmark for a more consistent visual weight.
 - Chat dots animate in sequence, Copy sheets separate and settle, and the Home door moves as the house lands.
 - Bookmark settles into place, Folder tilts open and Play moves forward.
 
-### 0.3.0-alpha.1
+### 0.3.0-alpha.1 · Updated 2026-12-20
 
 - Available in Xcode through Swift Package Manager. See Universal for the shared catalog changes.
 
-### 0.3.0-alpha.0
+### 0.3.0-alpha.0 · Updated 2026-12-20
 
 - Added the ModernIcon Swift Package Manager product for iOS 15+ and macOS 12+.
 - Added outline and filled icons, replayable tap motion, selection, accessibility labels and Reduce Motion support.
@@ -307,15 +379,23 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose)
 
+### 0.3.0-alpha.4 (planned) · Updated 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ### 0.3.0-alpha.3 · Published 2026-12-24
 
 - See Universal for the shared catalog changes.
 
-### 0.3.0-alpha.2
+### 0.3.0-alpha.2 · Published 2026-12-22
 
 - Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
 
-### 0.3.0-alpha.0
+### 0.3.0-alpha.1 · Published 2026-12-21
+
+- See Universal for the shared catalog changes.
+
+### 0.3.0-alpha.0 · Updated 2026-12-21
 
 - Added a local Jetpack Compose module for Android API 23+ with tap animations, active selection and reduced motion.
 - Aligned Java and Kotlin targets to JVM 17 and fixed Kotlin catalog compilation.

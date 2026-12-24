@@ -1,5 +1,9 @@
-import type { IconDef } from "../icon-model.ts";
-import { path, circle, rect, line, disc, cut, groove, ink, dot, moving, later, symbol, platedSymbol, bloom, sweep, turnedRect } from "../icon-kit.ts";
+import type { IconDef, Shape } from "../icon-model.ts";
+import { path, circle, rect, line, disc, cut, groove, ink, dot, moving, later, symbol, platedSymbol, bloom, sweep, turnedRect, plate, grow } from "../icon-kit.ts";
+
+const divideMark = (shape: Shape): Shape => ({
+  ...shape, attrs: { ...shape.attrs, transform: grow(.7) }, bare: "scale(1)",
+});
 
 const battery = [rect(3.5, 7, 15, 10, "medium"), line(20.75, 10.5, 20.75, 13.5)];
 const cloud = "M7.5 18.5a3.5 3.5 0 0 1-.5-6.97 5 5 0 0 1 9.6-1.4A4.25 4.25 0 0 1 16.25 18.5Z";
@@ -157,12 +161,13 @@ export const icons: IconDef[] = [
   ], sweep),
   symbol("Vibrate", ["phone", "buzz"], [
     moving("phone", [rect(7.5, 4, 9, 16, "medium"), groove("M10.75 16.5h2.5")], "rotate(-6deg)", "wiggle"),
-    later(moving("waves", [ink("M4.75 9v6M3.5 10.5v3M19.25 9v6M20.5 10.5v3")], "scale(1.1)", "pulse"), 80),
+    later(moving("waves", [ink("M4.75 8q-3 4 0 8M19.25 8q3 4 0 8")], "scale(1.1)", "pulse"), 80),
   ], sweep),
-  platedSymbol("Divide", ["math", "division"], [
-    { id: "bar", shapes: [ink("M5 12h14")] },
-    moving("dots", [dot(12, 7), dot(12, 17)], "scaleY(1.15)", "squash"),
-  ]),
+  symbol("Divide", ["math", "division"], [
+    { id: "plate", shapes: [plate()] },
+    { id: "bar", shapes: [divideMark(groove("M5 12h14"))] },
+    moving("dots", [7, 17].map(y => divideMark(circle(12, y, 1.5, "knock"))), "scaleY(1.15)", "squash"),
+  ], bloom),
   platedSymbol("Equals", ["math", "equal"], [
     moving("top", [ink("M5.5 9h13")], "translateX(-1px)", "push-left"),
     moving("bottom", [ink("M5.5 15h13")], "translateX(1px)", "push-right"),

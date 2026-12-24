@@ -1,5 +1,9 @@
 # Modern Icon website
 
+## Unreleased · 2026-12-24
+
+- Refine 17 icons. Film now scrolls upward without squeezing. Align Shuffle’s arrows, round Recycle’s turns and clarify the filled details in Planet, CloudLightning, Store, PieChart and Student. Improve small-size legibility in CloudSnow, SunDim, Divide, FolderOpen, UserCog, Handshake, Vibrate, Motorcycle and Slack.
+
 ## 2026-12-24
 
 - Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions.

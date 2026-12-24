@@ -12,17 +12,15 @@ const smileyFace = (mouth: string, name: string, tags: string[]) => symbol(name,
   { id: "face", shapes: [disc(), groove(mouth)] },
   moving("eyes", [dot(9.5, 10), dot(14.5, 10)], "scaleY(.6)", "blink", "12px 10px"),
 ], bloom);
-const turned = (points: [number, number][], deg: number, cx: number, cy: number) => {
-  const a = (deg * Math.PI) / 180;
-  return points.map(([x, y], i) => {
-    const dx = (x - cx) * 1.22, dy = (y - cy) * 1.22;
-    const px = +(cx + dx * Math.cos(a) - dy * Math.sin(a)).toFixed(2);
-    const py = +(cy + dx * Math.sin(a) + dy * Math.cos(a)).toFixed(2);
-    return `${i ? "L" : "M"}${px} ${py}`;
-  }).join("");
+const recycleArrow = (degrees: number) => {
+  const angle = degrees * Math.PI / 180;
+  const point = (x: number, y: number) => {
+    const px = 12 + x * Math.cos(angle) - y * Math.sin(angle);
+    const py = 13 + x * Math.sin(angle) + y * Math.cos(angle);
+    return `${+px.toFixed(2)} ${+py.toFixed(2)}`;
+  };
+  return `M${point(-4.25, -3)}L${point(-2, -6.9)}Q${point(0, -10.35)} ${point(2, -6.9)}L${point(3.25, -4.75)}M${point(-.1, -5.6)}L${point(3.25, -4.75)}L${point(4.1, -8.1)}`;
 };
-const recycleArrow = (deg: number) =>
-  turned([[5.76, 14.8], [10.08, 7.47]], deg, 12, 13) + turned([[7.73, 8.33], [10.08, 7.47], [10.51, 9.93]], deg, 12, 13);
 const dashedRing = Array.from({ length: 8 }, (_, i) => {
   const at = (deg: number) => {
     const a = ((deg - 90) * Math.PI) / 180;
@@ -161,9 +159,9 @@ export const icons: IconDef[] = [
     moving("teacher", [circle(7, 9.5, 2.25), path("M3.5 19.5c0-2.5 1.6-4.25 3.5-4.25s3.5 1.75 3.5 4.25a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1Z"), ink("M10 14.5l3.5-3")], "rotate(-4deg)", "tilt", "7px 20.5px"),
   ], bloom),
   symbol("Student", ["education", "graduate"], [
-    { id: "student", shapes: [path("M9.56 9.36A3.25 3.25 0 1 0 14.44 9.36L12.85 10.1a2 2 0 0 1-1.7 0Z"), path("M5.5 20.2c0-2.7 2.9-4.45 6.5-4.45s6.5 1.75 6.5 4.45a.3.3 0 0 1-.3.3H5.8a.3.3 0 0 1-.3-.3Z")] },
-    moving("cap", [path("M11.15 3.9a2 2 0 0 1 1.7 0l6.2 2.9a.25.25 0 0 1 0 .4l-6.2 2.9a2 2 0 0 1-1.7 0L4.95 7.2a.25.25 0 0 1 0-.4Z"), { ...groove("M4.95 7.2l6.2 2.9a2 2 0 0 0 1.7 0l6.2-2.9"), only: "filled" as const }], "translateY(-1px)", "bounce", "12px 10.2px"),
-    later(moving("tassel", [ink("M18.25 7.6v3.4")], "rotate(10deg)", "ring", "18.25px 7.6px"), 120),
+    { id: "student", shapes: [path("M9 9.1C8 16 16 16 15 9.1L12.85 10.1a2 2 0 0 1-1.7 0Z"), path("M5.5 20.2c0-2.5 2.9-4 6.5-4s6.5 1.5 6.5 4a.3.3 0 0 1-.3.3H5.8a.3.3 0 0 1-.3-.3Z")] },
+    moving("cap", [path("M11.15 3.9a2 2 0 0 1 1.7 0l6.2 2.9a.25.25 0 0 1 0 .4l-6.2 2.9a2 2 0 0 1-1.7 0L4.95 7.2a.25.25 0 0 1 0-.4Z"), { ...groove("M8 9.75 12 11.5 16 9.75"), only: "filled" as const }], "translateY(-1px)", "bounce", "12px 10.2px"),
+    later(moving("tassel", [ink("M18.25 7v4")], "rotate(10deg)", "ring", "18.25px 7.6px"), 120),
   ], bloom),
   symbol("FileAudio", ["music", "sound"], [
     sheet,

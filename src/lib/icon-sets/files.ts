@@ -12,8 +12,8 @@ export const icons: IconDef[] = [
       { ...path("M3.5 18V8a3 3 0 0 1 3-3H10l2.5 2.5h4a3 3 0 0 1 3 3V14H6Z"), only: "filled" },
     ] },
     moving("flap", [
-      path("M8.75 11H19.5a1 1 0 0 1 .95 1.3l-1.85 5.8a2 2 0 0 1-1.9 1.4H4.5a1 1 0 0 1-.83-1.56Z"),
-      { ...groove("M4.4 15.6 7.8 10.1a1.5 1.5 0 0 1 1.1-.6H17"), only: "filled" },
+      path("M8.75 11H19.5a1 1 0 0 1 .95 1.3l-1.85 5.8a2 2 0 0 1-1.9 1.4H4.75a1.25 1.25 0 0 1-1.1-1.85L7 12a2 2 0 0 1 1.75-1Z"),
+      { ...groove("M4.85 13.25l1.4-2.5a2.5 2.5 0 0 1 2.2-1.25H20"), only: "filled" },
     ], "skewX(-6deg) scaleY(.94)", "folderopen-flap", "12px 19.5px"),
   ]),
   symbol("FolderPlus", ["new folder", "create", "directory"], [
