@@ -13,6 +13,10 @@
 }
 
 @theme inline {
+  --color-client-selected: #242429;
+  --color-code-value: #73e6cb;
+  --color-code-action: #b39aff;
+  --color-code-key: #f58bd7;
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);

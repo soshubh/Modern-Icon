@@ -1,5 +1,6 @@
 "use client";
 
+import { PlatformMark } from "./PlatformMark";
 import { useActionIcon } from "./useActionIcon";
 import { useState } from "react";
 import type { IconDef, Variant } from "@/lib/icons";
@@ -37,10 +38,11 @@ export function Select<T extends string>({ label, value, options, onChange, fit 
   return (
     <label className={`relative flex items-center ${fit ? "flex-none" : "min-w-0 flex-1"}`}>
       <span className="sr-only">{label}</span>
+      {value === "react" && <span className="pointer-events-none absolute left-2 flex"><PlatformMark id="React" size={14} /></span>}
       <select
         value={value}
         onChange={(event) => onChange(event.target.value as T)}
-        className="min-w-0 flex-1 cursor-pointer appearance-none bg-transparent py-2.5 pl-3.5 pr-6 text-[13px] font-medium outline-none focus-visible:text-accent"
+        className={`min-w-0 flex-1 cursor-pointer appearance-none bg-transparent py-2.5 ${value === "react" ? "pl-7" : "pl-3.5"} pr-6 text-[13px] font-medium outline-none focus-visible:text-accent`}
       >
         {options.map((o) => (
           <option key={o.id} value={o.id}>{o.label}</option>
