@@ -6,7 +6,9 @@
 
 ## Universal
 
-### React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3
+### 323 new animated icons · 2026-12-24
+
+React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3
 
 - Add 323 animated icons across navigation, communication, design, devices, and more.
 - Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
@@ -29,7 +31,7 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 ### 2026-12-24
 
-- Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions. Package releases are pending.
+- Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions.
 - Added ⌘K and Ctrl+K shortcuts to focus gallery search.
 - Added platform logos and format hints to the homepage installation picker and platform logos to the installation guides.
 - Updated MCP setup with a client picker, highlighted commands and JSON, and one-click copying for the setup prompt and server command.
@@ -66,7 +68,7 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions)
 
-### 0.3.0
+### 0.3.0 · Published 2026-12-24
 
 - Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
 
@@ -106,6 +108,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-react?activeTab=versions)
 
+### 0.5.0 · Published 2026-12-24
+
+- See Universal for the shared catalog changes.
+
 ### 0.4.1
 
 - Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
@@ -133,6 +139,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 ## Vue
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-vue?activeTab=versions)
+
+### 0.5.0 · Published 2026-12-24
+
+- See Universal for the shared catalog changes.
 
 ### 0.4.1
 
@@ -162,6 +172,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-svelte?activeTab=versions)
 
+### 0.5.0 · Published 2026-12-24
+
+- See Universal for the shared catalog changes.
+
 ### 0.4.1
 
 - Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
@@ -189,6 +203,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 ## JavaScript
 
 [Check published versions](https://www.npmjs.com/package/modern-icon?activeTab=versions)
+
+### 0.5.0 · Published 2026-12-24
+
+- See Universal for the shared catalog changes.
 
 ### 0.4.1
 
@@ -218,6 +236,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://pub.dev/packages/modern_icon/versions)
 
+### 0.3.0-alpha.4 · Published 2026-12-24
+
+- See Universal for the shared catalog changes.
+
 ### 0.3.0-alpha.3
 
 - Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
@@ -237,6 +259,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 ## React Native
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-native?activeTab=versions)
+
+### 0.3.0-alpha.6 · Published 2026-12-24
+
+- See Universal for the shared catalog changes.
 
 ### 0.3.0-alpha.5
 
@@ -280,6 +306,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 ## Android Compose
 
 [Check published versions](https://central.sonatype.com/artifact/io.github.soshubh/modern-icon-compose)
+
+### 0.3.0-alpha.3 · Published 2026-12-24
+
+- See Universal for the shared catalog changes.
 
 ### 0.3.0-alpha.2
 

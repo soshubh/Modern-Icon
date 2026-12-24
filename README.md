@@ -4,9 +4,9 @@ Modern Icon provides animated outline and filled icons for four web and four nat
 
 [Gallery](https://icon.whimsaas.online/) · [Documentation](https://icon.whimsaas.online/documentation) · [Changelog](https://icon.whimsaas.online/changelog) · [AI reference](https://icon.whimsaas.online/ai.txt)
 
-## Catalog preview
+## Icon catalog
 
-The source catalog contains **526 icons**, including [323 additions in seven batches](icon-batches.md). Try `ChevronDown` for navigation, `CalendarCheck` for a confirmed event or `GitBranch` for version control. The additions are pending package releases. Check your installed version before importing a new icon.
+The source catalog contains **526 icons**, including [323 additions in seven batches](icon-batches.md). Try `ChevronDown` for navigation, `CalendarCheck` for a confirmed event or `GitBranch` for version control. The web packages, MCP, React Native, Flutter and Android Compose published the expanded catalog on 2026-12-24. See the [changelog](CHANGELOG.md) for versions and SwiftUI availability. Check your installed version before importing a new icon.
 
 Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux to focus gallery search. Choose a platform on the homepage to copy its installation command, or [choose an MCP client](https://icon.whimsaas.online/mcp#connect) for client-specific setup.
 

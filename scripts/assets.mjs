@@ -49,7 +49,7 @@ if (destination === "public") {
     for (const { version, notes, heading } of entries) {
       if (!notes.length) continue;
       lines.push("### " + (heading ?? version));
-      if (heading) lines.push(version);
+      if (heading && title === "Universal") lines.push(version);
       lines.push(notes.map(note => "- " + note).join("\n"));
     }
     return lines.join("\n\n");

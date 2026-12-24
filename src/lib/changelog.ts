@@ -4,6 +4,18 @@ import { join } from "node:path";
 
 type Entry = { version: string; notes: string[]; heading?: string };
 
+// Record confirmed registry dates (UTC) separately from version preparation.
+const published: Record<string, Record<string, string>> = {
+  react: { "0.5.0": "2026-12-24" },
+  vue: { "0.5.0": "2026-12-24" },
+  svelte: { "0.5.0": "2026-12-24" },
+  javascript: { "0.5.0": "2026-12-24" },
+  flutter: { "0.3.0-alpha.4": "2026-12-24" },
+  "react-native": { "0.3.0-alpha.6": "2026-12-24" },
+  "android-compose": { "0.3.0-alpha.3": "2026-12-24" },
+  mcp: { "0.3.0": "2026-12-24" },
+};
+
 function history(folder: string): Entry[] {
   return readFileSync(join(process.cwd(), folder, "CHANGELOG.md"), "utf8")
     .split(/^## /m).slice(1).map(block => {
@@ -97,7 +109,12 @@ export function changelog(): ChangelogSection[] {
       for (const entry of entries) entry.notes = entry.notes.filter(text => text !== note);
       const group = universal.find(entry => entry.version === version);
       if (group) group.notes.push(note);
-      else universal.push({ version, notes: [note] });
+      else {
+        const heading = release.version === "0.5.0"
+          ? "323 new animated icons · " + published.react[release.version]
+          : undefined;
+        universal.push({ heading, version, notes: [note] });
+      }
     }
   }
   const availability = swiftAvailability(swift.entries);
@@ -110,10 +127,20 @@ export function changelog(): ChangelogSection[] {
 
   if (availability) swift.entries[0].notes.push(availability);
 
+  const mcp = history("packages/mcp");
+  for (const { id, entries } of [...platforms, { id: "mcp", entries: mcp }]) {
+    for (const entry of entries) {
+      const date = published[id]?.[entry.version];
+      if (!date) continue;
+      entry.heading = entry.version + " · Published " + date;
+      if (!entry.notes.length) entry.notes.push("See Universal for the shared catalog changes.");
+    }
+  }
+
   return [
     ...(universal.length ? [{ id: "universal", title: "Universal", entries: universal }] : []),
     { id: "website", title: "Website", entries: history("src") },
-    { id: "mcp", title: "MCP", entries: history("packages/mcp"), url: "https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions" },
+    { id: "mcp", title: "MCP", entries: mcp, url: "https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions" },
     { id: "figma", title: "Figma", entries: history("Modern Icon"), url: "/figma", linkLabel: "View Figma plugin" },
     ...platforms,
   ];

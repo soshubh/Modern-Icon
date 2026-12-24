@@ -1060,11 +1060,18 @@ struct SaveButton: View {
 Code and original artwork are MIT licensed. Brand marks belong to their respective owners. Consult LICENSE and THIRD-PARTY-MARKS.md before distribution.
 
 Latest source changes (check registry availability):
-Universal React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3 — Add 323 animated icons across navigation, communication, design, devices, and more. Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
-Website 2026-12-24 — Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions. Package releases are pending. Added ⌘K and Ctrl+K shortcuts to focus gallery search. Added platform logos and format hints to the homepage installation picker and platform logos to the installation guides. Updated MCP setup with a client picker, highlighted commands and JSON, and one-click copying for the setup prompt and server command.
-MCP 0.3.0 — Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
+Universal 323 new animated icons · 2026-12-24 · React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3 — Add 323 animated icons across navigation, communication, design, devices, and more. Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
+Website 2026-12-24 — Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions. Added ⌘K and Ctrl+K shortcuts to focus gallery search. Added platform logos and format hints to the homepage installation picker and platform logos to the installation guides. Updated MCP setup with a client picker, highlighted commands and JSON, and one-click copying for the setup prompt and server command.
+MCP 0.3.0 · Published 2026-12-24 — Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
 Figma Unreleased · 2026-12-22 — Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.
+React 0.5.0 · Published 2026-12-24 — See Universal for the shared catalog changes.
+Vue 0.5.0 · Published 2026-12-24 — See Universal for the shared catalog changes.
+Svelte 0.5.0 · Published 2026-12-24 — See Universal for the shared catalog changes.
+JavaScript 0.5.0 · Published 2026-12-24 — See Universal for the shared catalog changes.
+Flutter 0.3.0-alpha.4 · Published 2026-12-24 — See Universal for the shared catalog changes.
+React Native 0.3.0-alpha.6 · Published 2026-12-24 — See Universal for the shared catalog changes.
 SwiftUI 0.3.0-alpha.3 (pending) — SwiftUI 0.3.0-alpha.3 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
+Android Compose 0.3.0-alpha.3 · Published 2026-12-24 — See Universal for the shared catalog changes.
 Icon guides: https://icon.whimsaas.online/guides
 Topic and icon index: https://icon.whimsaas.online/llms.txt
 Figma plugin guide: https://icon.whimsaas.online/figma

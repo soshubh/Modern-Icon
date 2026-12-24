@@ -2,7 +2,7 @@
 
 ## 2026-12-24
 
-- Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions. Package releases are pending.
+- Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions.
 - Added ⌘K and Ctrl+K shortcuts to focus gallery search.
 - Added platform logos and format hints to the homepage installation picker and platform logos to the installation guides.
 - Updated MCP setup with a client picker, highlighted commands and JSON, and one-click copying for the setup prompt and server command.
