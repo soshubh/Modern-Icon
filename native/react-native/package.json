@@ -1,6 +1,6 @@
 {
   "name": "modern-icon-native",
-  "version": "0.3.0-alpha.5",
+  "version": "0.3.0-alpha.6",
   "description": "Animated SVG icons for React Native and Expo with tap motion and controlled selection.",
   "repository": {
     "type": "git",

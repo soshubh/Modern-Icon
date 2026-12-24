@@ -6,6 +6,11 @@
 
 ## Universal
 
+### React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3
+
+- Add 323 animated icons across navigation, communication, design, devices, and more.
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
+
 ### Motion and interaction improvements · 2026-12-22
 
 React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.3.0-alpha.5 · SwiftUI 0.3.0-alpha.2 (pending) · Android Compose 0.3.0-alpha.2
@@ -60,6 +65,10 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 ## MCP
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-mcp?activeTab=versions)
+
+### 0.3.0
+
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
 
 ### 0.2.2
 
@@ -249,12 +258,15 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 [Check published versions](https://github.com/soshubh/Modern-Icon/releases/tag/0.3.0-alpha.1)
 
+### 0.3.0-alpha.3 (pending)
+
+- SwiftUI 0.3.0-alpha.3 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
+
 ### 0.3.0-alpha.2 (pending)
 
 - Refined the Search lens and widened Bookmark for a more consistent visual weight.
 - Chat dots animate in sequence, Copy sheets separate and settle, and the Home door moves as the house lands.
 - Bookmark settles into place, Folder tilts open and Play moves forward.
-- SwiftUI 0.3.0-alpha.2 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
 
 ### 0.3.0-alpha.1
 

@@ -49,6 +49,7 @@ Use disabled with onPress to block repeated taps. While saving, show ActivityInd
 [Changelog](https://icon.whimsaas.online/changelog#react-native)
 
 <!-- latest-release -->
-## Changes in 0.3.0-alpha.5
+## Changes in 0.3.0-alpha.6
 
-- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+- Add 323 animated icons across navigation, communication, design, devices, and more.
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.

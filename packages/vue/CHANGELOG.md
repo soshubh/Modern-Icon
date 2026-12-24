@@ -1,5 +1,12 @@
 # modern-icon-vue
 
+## 0.5.0
+
+### Minor Changes
+
+- d5d85bb: Add 323 animated icons across navigation, communication, design, devices, and more.
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
+
 ## 0.4.1
 
 ### Patch Changes

@@ -47,8 +47,9 @@ Use `disabled` to dim the icon and suppress interaction feedback. Disable the pa
 [Request example](https://icon.whimsaas.online/documentation#states) · [Changelog](https://icon.whimsaas.online/changelog#vue)
 
 <!-- latest-release -->
-## Changes in 0.4.1
+## Changes in 0.5.0
 
-### Patch Changes
+### Minor Changes
 
-- 73c2dda: Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
+- d5d85bb: Add 323 animated icons across navigation, communication, design, devices, and more.
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.

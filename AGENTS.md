@@ -49,10 +49,10 @@ npm install modern-icon-svelte
 
 For offline or local installs only, save the matching archive in vendor/. Run npm install ./vendor/<filename> with the actual filename.
 
-- [modern-icon](https://icon.whimsaas.online/modern-icon-0.4.1.tgz)
-- [modern-icon-react](https://icon.whimsaas.online/modern-icon-react-0.4.1.tgz)
-- [modern-icon-vue](https://icon.whimsaas.online/modern-icon-vue-0.4.1.tgz)
-- [modern-icon-svelte](https://icon.whimsaas.online/modern-icon-svelte-0.4.1.tgz)
+- [modern-icon](https://icon.whimsaas.online/modern-icon-0.5.0.tgz)
+- [modern-icon-react](https://icon.whimsaas.online/modern-icon-react-0.5.0.tgz)
+- [modern-icon-vue](https://icon.whimsaas.online/modern-icon-vue-0.5.0.tgz)
+- [modern-icon-svelte](https://icon.whimsaas.online/modern-icon-svelte-0.5.0.tgz)
 
 ## MCP server
 
@@ -149,7 +149,7 @@ iOS 15+ and macOS 12+: In Xcode, add https://github.com/soshubh/Modern-Icon.git 
 
 Android API 23+: Include mavenCentral() in dependencyResolutionManagement.repositories in settings.gradle.kts. Add implementation("io.github.soshubh:modern-icon-compose:0.3.0-alpha.2") to dependencies in the app’s build.gradle.kts and sync Gradle. Keep request state in the host composable. Show CircularProgressIndicator while saving and restore the icon on completion. Update active on success and use a Snackbar with a retry action on failure. The icon has no status parameter.
 
-Flutter: Run flutter pub add modern_icon:0.3.0-alpha.3. Flutter supports optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
+Flutter: Run flutter pub add modern_icon:0.3.0-alpha.4. Flutter supports optional request feedback. Set status to ModernIconStatus.loading to show a ring and block taps. Use ModernIconStatus.success or ModernIconStatus.error for the outcome, then null to reset. Set disabled to block taps independently. Keep active bound to selection and show a readable result message.
 
 Pass a tap handler to play motion and bind active to your app’s selection. Verify taps, selection and reduced motion on the target platform. The remaining examples use web APIs.
 
@@ -984,7 +984,7 @@ Animated icons for Flutter apps.
 Run this command in your Flutter app directory.
 
 ```
-flutter pub add modern_icon:0.3.0-alpha.3
+flutter pub add modern_icon:0.3.0-alpha.4
 ```
 
 Resource: https://pub.dev/packages/modern_icon
@@ -1060,18 +1060,11 @@ struct SaveButton: View {
 Code and original artwork are MIT licensed. Brand marks belong to their respective owners. Consult LICENSE and THIRD-PARTY-MARKS.md before distribution.
 
 Latest source changes (check registry availability):
-Universal Motion and interaction improvements · 2026-12-22 · React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.3.0-alpha.5 · SwiftUI 0.3.0-alpha.2 (pending) · Android Compose 0.3.0-alpha.2 — All 203 web icons now share updated press and release timing and a gentle rebound on selection. Reduced motion preferences are respected. On the web, fills expand or sweep into place at different speeds. Multi-part icons reveal their layers in sequence and reverse the order when deselected. Seven icons received additional refinements across web and native platforms. Search has a refined lens and Bookmark is wider for more consistent visual weight. Chat dots move in sequence, the two Copy sheets separate and settle, and the Home door responds as the house lands. Bookmark settles into place, Folder tilts open and Play moves forward.
+Universal React, Vue, Svelte, JavaScript 0.5.0 · Flutter 0.3.0-alpha.4 · React Native 0.3.0-alpha.6 · SwiftUI 0.3.0-alpha.3 (pending) · Android Compose 0.3.0-alpha.3 — Add 323 animated icons across navigation, communication, design, devices, and more. Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
 Website 2026-12-24 — Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions. Package releases are pending. Added ⌘K and Ctrl+K shortcuts to focus gallery search. Added platform logos and format hints to the homepage installation picker and platform logos to the installation guides. Updated MCP setup with a client picker, highlighted commands and JSON, and one-click copying for the setup prompt and server command.
-MCP 0.2.2 — Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
+MCP 0.3.0 — Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
 Figma Unreleased · 2026-12-22 — Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.
-React 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
-Vue 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
-Svelte 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
-JavaScript 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.
-Flutter 0.3.0-alpha.3 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
-React Native 0.3.0-alpha.5 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
-SwiftUI 0.3.0-alpha.2 (pending) — Refined the Search lens and widened Bookmark for a more consistent visual weight. Chat dots animate in sequence, Copy sheets separate and settle, and the Home door moves as the house lands. Bookmark settles into place, Folder tilts open and Play moves forward. SwiftUI 0.3.0-alpha.2 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
-Android Compose 0.3.0-alpha.2 — Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+SwiftUI 0.3.0-alpha.3 (pending) — SwiftUI 0.3.0-alpha.3 is awaiting a Git tag. For now, use 0.3.0-alpha.1 in Xcode.
 Icon guides: https://icon.whimsaas.online/guides
 Topic and icon index: https://icon.whimsaas.online/llms.txt
 Figma plugin guide: https://icon.whimsaas.online/figma

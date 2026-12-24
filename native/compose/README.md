@@ -37,6 +37,7 @@ Keep request state in the host composable. Show CircularProgressIndicator while 
 [Changelog](CHANGELOG.md)
 
 <!-- latest-release -->
-## Changes in 0.3.0-alpha.2
+## Changes in 0.3.0-alpha.3
 
-- Refine Search and Bookmark geometry and add individual motion for Copy, Chat, Home, Bookmark, Folder and Play.
+- Add 323 animated icons across navigation, communication, design, devices, and more.
+- Add 323 animated icons in outline and filled variants, bringing the catalog to 526. New icons include airplanelanding, airplanetakeoff, alignbottom, aligncenter, alignleft.
