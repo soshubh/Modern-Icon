@@ -337,7 +337,7 @@ Defaults are size 24, variant outline, inherited color and stroke width 1.25. Us
 
 Omit state for automatic animation. For controlled animation use idle, hover, press or click, then reset to idle after the animation. Keep reduced motion support. Label icon-only buttons and hide decorative icons from assistive technology. For a meaningful standalone web component, use role="img" and aria-label.
 
-## Available icons (203)
+## Available icons (526)
 
 Each row pairs the web component export with the icon name. Use the export in React, Vue and Svelte. Use the lowercase icon name in HTML, React Native, SwiftUI, Android Compose and Flutter.
 
@@ -546,6 +546,329 @@ ShieldAlert     shieldalert      security warning, threat, risk, protection
 Zap             zap              lightning, power, flash, energy, instant
 BellOff         belloff          notifications off, mute, silent, do not disturb
 Flag            flag             report, milestone, mark, country
+ChevronUp       chevronup        expand, previous
+ChevronDown     chevrondown      collapse, next
+ChevronLeft     chevronleft      back, previous
+ChevronRight    chevronright     next, forward
+ChevronsRight   chevronsright    forward, skip
+ChevronsUpDown  chevronsupdown   sort, select
+ArrowUpRight    arrowupright     external, diagonal
+Scan            scan             capture, focus
+Undo2           undo2            reverse, return
+BadgeCheck      badgecheck       verified, approval
+Circle          circle           round, shape
+Square          square           box, shape
+Dot             dot              point, indicator
+Sparkles        sparkles         magic, shine
+WandSparkles    wandsparkles     magic, assistant
+EyeOff          eyeoff           hidden, privacy
+Delete          delete           backspace, erase
+BrushCleaning   brushcleaning    sweep, clear
+Bot             bot              robot, assistant
+PhoneCall       phonecall        ring, call
+Quote           quote            citation, speech
+Languages       languages        translate, locale
+Newspaper       newspaper        press, news
+UserPen         userpen          edit, profile
+UserCog         usercog          settings, account
+ShieldUser      shielduser       security, identity
+IdCard          idcard           identity, pass
+Handshake       handshake        deal, agreement
+HeartHandshake  hearthandshake   care, partnership
+Store           store            shop, retail
+Ticket          ticket           pass, event
+HandCoins       handcoins        donate, pay
+Gem             gem              diamond, jewel
+Crown           crown            royal, premium
+Trophy          trophy           winner, cup
+Award           award            medal, prize
+List            list             menu, bullets
+ListChecks      listchecks       tasks, complete
+ListTodo        listtodo         tasks, checklist
+NotebookPen     notebookpen      write, journal
+GripVertical    gripvertical     move, drag
+FileSpreadsheet filespreadsheet  sheet, table
+Book            book             read, volume
+BookOpen        bookopen         read, pages
+Library         library          books, shelf
+CalendarClock   calendarclock    appointment, schedule
+CalendarCheck   calendarcheck    event, confirmed
+AudioWaveform   audiowaveform    sound, voice
+Map             map              travel, atlas
+Compass         compass          direction, north
+Route           route            trip, directions
+Plane           plane            flight, travel
+Car             car              vehicle, drive
+Rocket          rocket           launch, space
+Lightbulb       lightbulb        idea, light
+Brain           brain            mind, thought
+BrainCircuit    braincircuit     ai, neural
+GraduationCap   graduationcap    study, degree
+FlaskConical    flaskconical     science, lab
+Palette         palette          color, paint
+Wrench          wrench           tool, repair
+Cpu             cpu              processor, chip
+Leaf            leaf             nature, plant
+Sprout          sprout           plant, growth
+Flame           flame            fire, hot
+Scale           scale            balance, justice
+Utensils        utensils         food, restaurant
+Atom            atom             science, physics
+Bird            bird             animal, flight
+Cat             cat              pet, feline
+CloudFog        cloudfog         weather, mist
+CloudLightning  cloudlightning   weather, storm
+CloudMoon       cloudmoon        weather, night
+CloudRain       cloudrain        weather, rain
+CloudSnow       cloudsnow        weather, winter
+CloudSun        cloudsun         weather, day
+Dog             dog              pet, canine
+Drop            drop             water, liquid
+Feather         feather          write, quill
+Flower          flower           nature, bloom
+Mountains       mountains        landscape, hike
+PawPrint        pawprint         pet, animal
+Planet          planet           space, saturn
+Snowflake       snowflake        winter, cold
+SunDim          sundim           brightness, light
+SunHorizon      sunhorizon       sunset, dawn
+Thermometer     thermometer      temperature, fever
+Tree            tree             forest, nature
+Umbrella        umbrella         rain, shelter
+Waves           waves            water, ocean
+Wind            wind             air, breeze
+ChatOff         chatoff          chat slash, mute, conversation
+Hash            hash             tag, number
+Mailbox         mailbox          post, mail
+Numpad          numpad           digits, keypad
+PhoneDisconnect phonedisconnect  hangup, end
+PhoneIncoming   phoneincoming    receive, call
+PhoneOutgoing   phoneoutgoing    dial, call
+PhoneOff        phoneoff         phone slash, mute, call
+PhoneX          phonex           reject, call
+StarHalf        starhalf         rating, review
+Sticker         sticker          label, peel
+ThumbsDown      thumbsdown       dislike, feedback
+Voicemail       voicemail        message, record
+AirplaneLanding airplanelanding  arrival, flight
+AirplaneTakeoff airplanetakeoff  departure, flight
+Bicycle         bicycle          bike, cycle
+Boat            boat             ship, sail
+Bus             bus              transport, coach
+ChargingStation chargingstation  energy, vehicle
+FlagCheckered   flagcheckered    finish, race
+GasPump         gaspump          fuel, petrol
+Gps             gps              locate, position
+Hospital        hospital         medical, clinic
+MapPinPlus      mappinplus       location, add
+Motorcycle      motorcycle       bike, motor
+NavigationArrow navigationarrow  direction, location
+Signpost        signpost         direction, road
+SuitcaseRolling suitcaserolling  luggage, travel
+Tent            tent             camp, outdoors
+TrafficCone     trafficcone      warning, road
+Train           train            rail, transit
+CameraRotate    camerarotate     switch, camera
+CameraOff       cameraoff        camera slash, photo, disabled
+Captions        captions         closed captioning, captions, accessibility
+Copyright       copyright        rights, license
+CornersIn       cornersin        minimize, shrink
+CornersOut      cornersout       expand, fullscreen
+FilmSlate       filmslate        movie, clapper
+Gif             gif              loop, animation
+ImageBroken     imagebroken      photo, error
+MicrophoneOff   microphoneoff    microphone slash, mute, voice
+MiniPlayer      miniplayer       picture in picture, video, mini
+PlayPause       playpause        media, toggle
+Playlist        playlist         music, tracks
+Queue           queue            next, queue
+Repeat          repeat           loop, cycle
+RepeatOnce      repeatonce       loop, single
+Shuffle         shuffle          random, mix
+VideoOff        videooff         video camera slash, video, off
+CalendarPlus    calendarplus     event, add
+CalendarX       calendarx        event, cancel
+Timer           timer            clock countdown, timer, remaining
+History         history          clock counter clockwise, history, rewind
+Basketball      basketball       sport, ball
+Confetti        confetti         party, celebrate
+DiceFive        dicefive         game, chance
+GameController  gamecontroller   game, console
+HeartBreak      heartbreak       broken, love
+PuzzlePiece     puzzlepiece      extension, game
+Ranking         ranking          podium, score
+SoccerBall      soccerball       football, sport
+AlignBottom     alignbottom      layout, bottom
+AlignCenter     aligncenter      align center horizontal, layout, center
+AlignMiddle     alignmiddle      align center vertical, layout, center
+AlignLeft       alignleft        layout, left
+AlignRight      alignright       layout, right
+AlignTop        aligntop         layout, top
+BezierCurve     beziercurve      vector, curve
+CircleDashed    circledashed     selection, round
+CircleHalf      circlehalf       contrast, half
+Columns         columns          layout, vertical
+Crop            crop             trim, resize
+Cube            cube             box, volume
+Eraser          eraser           remove, rubber
+Exclude         exclude          boolean, difference
+Eyedropper      eyedropper       color, sample
+FlipHorizontal  fliphorizontal   mirror, horizontal
+FlipVertical    flipvertical     mirror, vertical
+Gradient        gradient         shade, fade
+Hexagon         hexagon          polygon, shape
+Highlighter     highlighter      marker, annotate
+Intersect       intersect        overlap, boolean
+Lasso           lasso            selection, loop
+PaintBrush      paintbrush       paint, art
+PaintBucket     paintbucket      paint, fill
+PenNib          pennib           vector, draw
+Resize          resize           scale, expand
+Rows            rows             layout, horizontal
+Ruler           ruler            measure, length
+Scissors        scissors         cut, trim
+Scribble        scribble         draw, sketch
+Selection       selection        select, marquee
+Shapes          shapes           geometry, objects
+SplitHorizontal splithorizontal  divide, horizontal
+SplitVertical   splitvertical    divide, vertical
+Stamp           stamp            seal, print
+Subtract        subtract         boolean, minus
+Swatches        swatches         color, samples
+Triangle        triangle         shape, polygon
+Unite           unite            boolean, union
+Bandaids        bandaids         health, bandage
+Barbell         barbell          gym, weight
+Bed             bed              sleep, room
+FirstAid        firstaid         medical, help
+Buoy            buoy             rescue, safety, float ring
+Pill            pill             medicine, capsule
+Stethoscope     stethoscope      doctor, health
+Syringe         syringe          injection, vaccine
+AppWindow       appwindow        desktop, panel
+BatteryCharging batterycharging  power, charge
+BatteryEmpty    batteryempty     power, empty
+BatteryLow      batterylow       power, low
+BatteryWarning  batterywarning   power, alert
+BellZ           bellz            sleep, silent
+Bluetooth       bluetooth        wireless, connection
+BluetoothOn     bluetoothon      bluetooth connected, wireless, paired
+BluetoothOff    bluetoothoff     bluetooth slash, wireless, disabled
+Browser         browser          web, internet
+SignalOff       signaloff        cell signal slash, offline, network
+CloudArrowDown  cloudarrowdown   download, cloud
+CloudCheck      cloudcheck       sync, saved
+CloudOff        cloudoff         cloud slash, offline, cloud
+Command         command          keyboard, shortcut
+Cursor          cursor           pointer, select
+CursorClick     cursorclick      pointer, click
+DeviceRotate    devicerotate     orientation, screen
+DeviceTablet    devicetablet     tablet, screen
+Devices         devices          screens, responsive
+Flashlight      flashlight       torch, light
+Keyboard        keyboard         typing, keys
+LinkBreak       linkbreak        unlink, disconnect
+ZoomOut         zoomout          magnifying glass minus, zoom, out
+ZoomIn          zoomin           magnifying glass plus, zoom, in
+Mouse           mouse            pointer, scroll
+Plug            plug             electric, connect
+PlugsConnected  plugsconnected   connection, power
+Power           power            shutdown, on
+ScanSmiley      scansmiley       face, recognition
+SimCard         simcard          mobile, network
+Tabs            tabs             browser, windows
+TreeView        treeview         hierarchy, nodes
+Vibrate         vibrate          phone, buzz
+Divide          divide           math, division
+Equals          equals           math, equal
+Function        function         math, formula
+Infinity        infinity         loop, forever
+NotEquals       notequals        math, unequal
+PlusMinus       plusminus        math, operation
+Sigma           sigma            sum, math
+Cake            cake             birthday, party
+Coffee          coffee           drink, cafe
+Contactless     contactless      contactless payment, payment, nfc
+Door            door             entry, room
+Factory         factory          industry, building
+Hammer          hammer           tool, build
+TShirt          tshirt           shirt, clothing
+Toolbox         toolbox          tools, case
+Warehouse       warehouse        storage, building
+CornerUpRight   cornerupright    arrow bend up right, turn, forward
+ArrowDownLeft   arrowdownleft    diagonal, back
+ArrowDownRight  arrowdownright   diagonal, next
+ArrowUpLeft     arrowupleft      diagonal, back
+ArrowsMerge     arrowsmerge      combine, join
+ArrowsSplit     arrowssplit      fork, branch
+CaretDoubleDown caretdoubledown  down, skip
+CaretDoubleLeft caretdoubleleft  back, skip
+CaretDoubleUp   caretdoubleup    up, skip
+Recycle         recycle          reuse, cycle
+HandGrabbing    handgrabbing     grab, hold
+HandPointing    handpointing     tap, finger
+HandsClapping   handsclapping    applause, celebrate
+Person          person           human, body
+Run             run              person simple run, run, sport
+Walk            walk             person simple walk, walk, steps
+Smiley          smiley           happy, face
+SmileyMeh       smileymeh        neutral, face
+SmileySad       smileysad        sad, face
+UserCheck       usercheck        profile, approved
+UserDashed      userdashed       user circle dashed, account, placeholder
+UserList        userlist         members, directory
+UserMinus       userminus        remove, member
+UserSwitch      userswitch       switch, account
+Wheelchair      wheelchair       accessibility, mobility
+BracketsCurly   bracketscurly    code, object
+GitBranch       gitbranch        source, branch
+GitCommit       gitcommit        source, revision
+GitDiff         gitdiff          source, compare
+GitFork         gitfork          source, fork
+GitMerge        gitmerge         source, merge
+GitPullRequest  gitpullrequest   source, review
+Detective       detective        spy, private
+Fingerprint     fingerprint      biometric, identity
+LockOpen        lockopen         unlock, access
+Password        password         login, secret
+Siren           siren            alert, alarm
+Certificate     certificate      diploma, award
+Teacher         teacher          chalkboard teacher, class, lesson
+Student         student          education, graduate
+FileAudio       fileaudio        music, sound
+FileCode        filecode         source, code
+FileImage       fileimage        picture, photo
+FileLock        filelock         secure, document
+FileSearch      filesearch       file magnifying glass, search, document
+FileMinus       fileminus        remove, document
+FilePdf         filepdf          pdf, document
+FileVideo       filevideo        movie, document
+FileX           filex            delete, document
+FolderLock      folderlock       secure, folder
+FolderMinus     folderminus      remove, folder
+FolderUser      folderuser       shared, folder
+Folders         folders          directory, files
+FunnelX         funnelx          clear, filter
+ListNumbers     listnumbers      ordered, list
+ListPlus        listplus         add, list
+Note            note             memo, sticky
+Paragraph       paragraph        text, format
+PushPin         pushpin          pin, attach
+PushPinOff      pushpinoff       push pin slash, unpin, remove
+TextAa          textaa           font, case
+TextAlignCenter textaligncenter  center, paragraph
+TextAlignLeft   textalignleft    left, paragraph
+TextAlignRight  textalignright   right, paragraph
+TextB           textb            bold, font
+TextHOne        texthone         heading, title
+TextHThree      texththree       heading, title
+TextHTwo        texthtwo         heading, title
+TextIndent      textindent       paragraph, indent
+TextItalic      textitalic       italic, font
+TextOutdent     textoutdent      paragraph, outdent
+Strikethrough   strikethrough    text strikethrough, strike, font
+TextT           textt            type, font
+TextUnderline   textunderline    underline, font
 ```
 
 ## Verify the result
@@ -738,7 +1061,7 @@ Code and original artwork are MIT licensed. Brand marks belong to their respecti
 
 Latest source changes (check registry availability):
 Universal Motion and interaction improvements · 2026-12-22 · React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.3.0-alpha.5 · SwiftUI 0.3.0-alpha.2 (pending) · Android Compose 0.3.0-alpha.2 — All 203 web icons now share updated press and release timing and a gentle rebound on selection. Reduced motion preferences are respected. On the web, fills expand or sweep into place at different speeds. Multi-part icons reveal their layers in sequence and reverse the order when deselected. Seven icons received additional refinements across web and native platforms. Search has a refined lens and Bookmark is wider for more consistent visual weight. Chat dots move in sequence, the two Copy sheets separate and settle, and the Home door responds as the house lands. Bookmark settles into place, Folder tilts open and Play moves forward.
-Website 2026-12-22 — Updated Android Compose installation examples to 0.3.0-alpha.2 on Maven Central. Added a five-button navigation demo to the homepage. Select an icon with a click, tap, Enter or Space to see the previous selection drain and the new one fill. Replaced static icons in installation, Copy for AI, export, search, bundle details and mobile menu controls. The whole button responds to interaction. Standardized icon sizes and stroke weights for inline actions, standalone buttons and navigation. Enlarged the clear-search target. Refined Search and Bookmark shapes, added staggered Chat dots and gave Copy, Home, Bookmark, Folder and Play distinct movements. Added staggered fills and reverse drains for layered icons. Touch skips hover, and reduced motion keeps state changes immediate.
+Website 2026-12-24 — Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions. Package releases are pending. Added ⌘K and Ctrl+K shortcuts to focus gallery search. Added platform logos and format hints to the homepage installation picker and platform logos to the installation guides. Updated MCP setup with a client picker, highlighted commands and JSON, and one-click copying for the setup prompt and server command.
 MCP 0.2.2 — Update SVG exports and animation data for the revised Search and Bookmark shapes and the new Home, Chat, Copy, Bookmark, Folder and Play movements.
 Figma Unreleased · 2026-12-22 — Updated the local plugin catalog with revised Search and Bookmark outlines and new preview motion for Home, Chat, Copy, Bookmark, Folder and Play. Inserted vectors remain static.
 React 0.4.1 — Give selected icons a shared rebound, distinct bloom, sweep and directional fill timing, and staggered reveals for multi-part icons. Respect reduced motion for inset marks. Reverse the sequence on deselection, skip touch hover, and refine the geometry and motion of Home, Search, Bookmark, Chat, Folder, Play and Copy.

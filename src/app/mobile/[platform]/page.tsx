@@ -32,7 +32,7 @@ export default async function MobileGuide({ params }: { params: Promise<{ platfo
   const guide = mobileGuides[platform as Platform];
 
   return (
-    <PlatformGuideLayout title={`Modern Icon for ${guide.title}`} description={guide.description} sections={sections}>
+    <PlatformGuideLayout platform={platform === "android-compose" ? "compose" : platform} title={`Modern Icon for ${guide.title}`} description={guide.description} sections={sections}>
       <section id="install" className={guideSectionClass}>
         <h2 className={guideHeadingClass}>Install</h2>
         {guide.steps.map((step, index) => (

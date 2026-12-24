@@ -70,6 +70,9 @@ export const bloom = { type: "bloom", cx: 12, cy: 12, r: 12 } as const;
 export const sweep = { type: "sweep" } as const;
 
 export const grow = (k: number) => `translate(12 12) scale(${k}) translate(-12 -12)`;
+// Starts a part after its neighbours so multi-part marks move in sequence.
+export const later = (part: IconDef["parts"][number], ms: number) => ({ ...part, click: `${part.click} ${ms}ms` });
+
 export const plate = (): Shape => ({ ...tile(), role: "plate" });
 
 export const ink = (d: string) => path(d, "stroke");
@@ -88,4 +91,32 @@ export function platedSymbol(name: string, tags: string[], parts: IconDef["parts
     })),
   }));
   return symbol(name, tags, [{ id: "plate", shapes: [plate()] }, ...marks], bloom);
+}
+
+const fix = (v: number) => +v.toFixed(2);
+
+// A regular polygon whose corners are arcs of radius r, matching the rounded rects.
+export function polygon(sides: number, radius: number, r: number, cx = 12, cy = 12, rotate = 0) {
+  const pts = Array.from({ length: sides }, (_, i) => {
+    const a = ((rotate + (i * 360) / sides - 90) * Math.PI) / 180;
+    return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
+  });
+  const inset = r / Math.tan(((sides - 2) * Math.PI) / sides / 2);
+  const toward = (a: number[], b: number[]) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return [fix(a[0] + ((b[0] - a[0]) * inset) / len), fix(a[1] + ((b[1] - a[1]) * inset) / len)];
+  };
+  return pts.map((p, i) => {
+    const a = toward(p, pts[(i + sides - 1) % sides]);
+    const b = toward(p, pts[(i + 1) % sides]);
+    return `${i ? "L" : "M"}${a[0]} ${a[1]}A${r} ${r} 0 0 1 ${b[0]} ${b[1]}`;
+  }).join("") + "Z";
+}
+
+// A rounded rect of size w×h centred on (cx, cy) and turned by deg.
+export function turnedRect(cx: number, cy: number, w: number, h: number, deg: number, r: number) {
+  const a = (deg * Math.PI) / 180;
+  const at = (x: number, y: number) => `${fix(cx + x * Math.cos(a) - y * Math.sin(a))} ${fix(cy + x * Math.sin(a) + y * Math.cos(a))}`;
+  const x = w / 2, y = h / 2;
+  return `M${at(-x + r, -y)}L${at(x - r, -y)}A${r} ${r} 0 0 1 ${at(x, -y + r)}L${at(x, y - r)}A${r} ${r} 0 0 1 ${at(x - r, y)}L${at(-x + r, y)}A${r} ${r} 0 0 1 ${at(-x, y - r)}L${at(-x, -y + r)}A${r} ${r} 0 0 1 ${at(-x + r, -y)}Z`;
 }

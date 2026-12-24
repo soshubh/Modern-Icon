@@ -2252,3 +2252,282 @@
   68% { transform: skewY(1.5deg); }
   84% { transform: none; }
 }
+
+
+@keyframes mi-chevronup-tip {
+  16% { transform: translateY(1.5px); }
+  45% { transform: translateY(-2.5px) scaleY(.8); }
+  70% { transform: translateY(.6px); }
+}
+
+@keyframes mi-chevrondown-tip {
+  16% { transform: translateY(-1.5px); }
+  45% { transform: translateY(2.5px) scaleY(.8); }
+  70% { transform: translateY(-.6px); }
+}
+
+@keyframes mi-chevronleft-tip {
+  18% { transform: translate(calc(1.5px * var(--mi-travel, 1)), 0px); }
+  50% { transform: translate(calc(-2.5px * var(--mi-travel, 1)), 0px) scaleX(.82); }
+  75% { transform: translate(calc(.5px * var(--mi-travel, 1)), 0px); }
+}
+
+@keyframes mi-chevronright-tip {
+  18% { transform: translate(calc(-1.5px * var(--mi-travel, 1)), 0px); }
+  50% { transform: translate(calc(2.5px * var(--mi-travel, 1)), 0px) scaleX(.82); }
+  75% { transform: translate(calc(-.5px * var(--mi-travel, 1)), 0px); }
+}
+
+@keyframes mi-userpen-person {
+  14% { transform: scale(1.03, .95); }
+  34% { transform: translateY(-.8px); }
+  52% { transform: none; }
+}
+
+@keyframes mi-userpen-pen {
+  15% { transform: translate(-.8px, .8px) rotate(-6deg); }
+  30% { transform: translate(.6px, -.2px); }
+  45% { transform: translate(-.6px, .6px); }
+  60% { transform: translate(.4px, 0px); }
+  78% { transform: none; }
+}
+
+@keyframes mi-shielduser-shield {
+  18% { transform: none; }
+  30% { transform: scale(1.04, .93); }
+  48% { transform: scale(.98, 1.04); }
+  66% { transform: none; }
+}
+
+@keyframes mi-shielduser-person {
+  0% { opacity: 0; transform: translateY(2px) scale(.8); }
+  32% { opacity: 1; transform: translateY(-.6px) scale(1.06); }
+  50% { transform: none; }
+}
+
+@keyframes mi-trophy-cup {
+  18% { transform: translateY(.6px) scale(1.04, .94); }
+  40% { transform: translateY(-2px) rotate(-6deg); }
+  58% { transform: translateY(-.5px) rotate(4deg); }
+  76% { transform: none; }
+}
+
+@keyframes mi-list-bullets {
+  12% { transform: translateX(-1px); }
+  40% { transform: translateX(.5px); }
+  60% { transform: none; }
+}
+
+@keyframes mi-list-first {
+  12% { transform: scaleX(.2); }
+  38% { transform: scaleX(1.06); }
+  52% { transform: none; }
+}
+
+@keyframes mi-list-second {
+  22% { transform: scaleX(.2); }
+  48% { transform: scaleX(1.06); }
+  62% { transform: none; }
+}
+
+@keyframes mi-list-third {
+  32% { transform: scaleX(.2); }
+  58% { transform: scaleX(1.06); }
+  72% { transform: none; }
+}
+
+@keyframes mi-listchecks-top {
+  20% { transform: scale(0); }
+  48% { transform: scale(1.3); }
+  66% { transform: scale(.94); }
+  80% { transform: none; }
+}
+
+@keyframes mi-listchecks-bottom {
+  30% { transform: scale(0); }
+  58% { transform: scale(1.3); }
+  76% { transform: scale(.94); }
+  90% { transform: none; }
+}
+
+@keyframes mi-listchecks-rows {
+  15% { transform: scaleX(.4); }
+  45% { transform: scaleX(1.05); }
+  60% { transform: none; }
+}
+
+@keyframes mi-book-cover {
+  18% { transform: rotate(-6deg); }
+  40% { transform: translateY(-.5px) rotate(3deg); }
+  60% { transform: rotate(-1deg); }
+  78% { transform: none; }
+}
+
+@keyframes mi-book-ribbon {
+  25% { transform: scaleY(.6); }
+  50% { transform: scaleY(1.15); }
+  70% { transform: none; }
+}
+
+@keyframes mi-hearthandshake-heart {
+  0% { transform: scale(.9); }
+  20% { transform: scale(1.14); }
+  36% { transform: scale(.97); }
+  52% { transform: scale(1.06); }
+  72% { transform: none; }
+}
+
+@keyframes mi-hearthandshake-hands {
+  20% { transform: translateY(.6px); }
+  40% { transform: translateY(-.8px); }
+  56% { transform: translateY(.3px); }
+  70% { transform: none; }
+}
+
+@keyframes mi-eyeoff-lid {
+  20% { transform: scaleY(.15); }
+  42% { transform: scaleY(1.05); }
+  58% { transform: none; }
+}
+
+@keyframes mi-eyeoff-slash {
+  0%, 30% { transform: scale(0); }
+  58% { transform: scale(1.06); }
+  74% { transform: none; }
+}
+
+@keyframes mi-plane-jet {
+  0% { transform: scale(.9); opacity: 1; }
+  38% { transform: translate(10px, -10px) scale(.85); opacity: 0; }
+  39% { transform: translate(-9px, 9px) scale(.85); opacity: 0; }
+  75% { transform: translate(.5px, -.5px); opacity: 1; }
+  100% { transform: none; }
+}
+
+@keyframes mi-award-medal {
+  20% { transform: scale(.9); }
+  45% { transform: scale(1.1) rotate(-8deg); }
+  65% { transform: rotate(4deg); }
+  82% { transform: none; }
+}
+
+@keyframes mi-award-tails {
+  25% { transform: scaleY(.85); }
+  50% { transform: scaleY(1.08); }
+  70% { transform: none; }
+}
+
+/* Shared part motions for the expanded catalog. */
+@keyframes mi-tick {
+  12% { transform: scale(.6); opacity: 0; }
+  30% { transform: scale(0); opacity: 0; }
+  58% { transform: scale(1.22); opacity: 1; }
+  80% { transform: scale(.96); }
+}
+
+@keyframes mi-type {
+  0% { transform: scaleX(1); }
+  22% { transform: scaleX(0); }
+  60% { transform: scaleX(1.12); }
+  80% { transform: scaleX(.97); }
+}
+
+@keyframes mi-push-right {
+  18% { transform: translate(calc(-1.5px * var(--mi-travel, 1)), 0px); }
+  50% { transform: translate(calc(3px * var(--mi-travel, 1)), 0px) scaleX(.9); }
+  75% { transform: translate(calc(-.5px * var(--mi-travel, 1)), 0px); }
+}
+
+@keyframes mi-push-left {
+  18% { transform: translate(calc(1.5px * var(--mi-travel, 1)), 0px); }
+  50% { transform: translate(calc(-3px * var(--mi-travel, 1)), 0px) scaleX(.9); }
+  75% { transform: translate(calc(.5px * var(--mi-travel, 1)), 0px); }
+}
+
+@keyframes mi-push-up {
+  20% { transform: translate(0px, calc(2px * var(--mi-travel, 1))) scaleY(.85); }
+  52% { transform: translate(0px, calc(-3px * var(--mi-travel, 1))); }
+  76% { transform: translate(0px, calc(.5px * var(--mi-travel, 1))); }
+}
+
+@keyframes mi-push-down {
+  20% { transform: translate(0px, calc(-2px * var(--mi-travel, 1))) scaleY(.85); }
+  52% { transform: translate(0px, calc(3px * var(--mi-travel, 1))); }
+  76% { transform: translate(0px, calc(-.5px * var(--mi-travel, 1))); }
+}
+
+@keyframes mi-push-diag {
+  22% { transform: translate(calc(-2px * var(--mi-travel, 1)), calc(2px * var(--mi-travel, 1))); }
+  56% { transform: translate(calc(2px * var(--mi-travel, 1)), calc(-2px * var(--mi-travel, 1))); }
+  78% { transform: translate(calc(-.5px * var(--mi-travel, 1)), calc(.5px * var(--mi-travel, 1))); }
+}
+
+@keyframes mi-push-down-left {
+  22% { transform: translate(calc(2px * var(--mi-travel, 1)), calc(-2px * var(--mi-travel, 1))); }
+  56% { transform: translate(calc(-2px * var(--mi-travel, 1)), calc(2px * var(--mi-travel, 1))); }
+  78% { transform: translate(calc(0.5px * var(--mi-travel, 1)), calc(-0.5px * var(--mi-travel, 1))); }
+}
+
+@keyframes mi-push-down-right {
+  22% { transform: translate(calc(-2px * var(--mi-travel, 1)), calc(-2px * var(--mi-travel, 1))); }
+  56% { transform: translate(calc(2px * var(--mi-travel, 1)), calc(2px * var(--mi-travel, 1))); }
+  78% { transform: translate(calc(-0.5px * var(--mi-travel, 1)), calc(-0.5px * var(--mi-travel, 1))); }
+}
+
+@keyframes mi-push-up-left {
+  22% { transform: translate(calc(2px * var(--mi-travel, 1)), calc(2px * var(--mi-travel, 1))); }
+  56% { transform: translate(calc(-2px * var(--mi-travel, 1)), calc(-2px * var(--mi-travel, 1))); }
+  78% { transform: translate(calc(0.5px * var(--mi-travel, 1)), calc(0.5px * var(--mi-travel, 1))); }
+}
+
+@keyframes mi-tilt {
+  20% { transform: rotate(-12deg) scale(.94); }
+  50% { transform: rotate(8deg) scale(1.04); }
+  72% { transform: rotate(-3deg); }
+}
+
+@keyframes mi-blink {
+  20% { transform: scaleY(.1); }
+  42% { transform: scaleY(1.08); }
+  60% { transform: none; }
+}
+
+@keyframes mi-flip {
+  40% { transform: scaleX(-1); }
+  70% { transform: scaleX(-1); }
+}
+
+@keyframes mi-turn {
+  20% { transform: rotate(-20deg) scale(.9); }
+  70% { transform: rotate(200deg) scale(1.04); }
+  100% { transform: rotate(180deg); }
+}
+
+@keyframes mi-level {
+  20% { transform: scaleY(.45); }
+  50% { transform: scaleY(1.2); }
+  75% { transform: scaleY(.92); }
+}
+
+@keyframes mi-flip-y {
+  40% { transform: scaleY(-1); }
+  70% { transform: scaleY(-1); }
+}
+
+@keyframes mi-open-up {
+  25% { transform: rotate(-14deg); }
+  55% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+@keyframes mi-open-down {
+  25% { transform: rotate(14deg); }
+  55% { transform: rotate(-4deg); }
+  75% { transform: rotate(2deg); }
+}
+
+@keyframes mi-cycle {
+  20% { transform: rotate(-15deg) scale(.92); }
+  70% { transform: rotate(130deg) scale(1.04); }
+  100% { transform: rotate(120deg); }
+}

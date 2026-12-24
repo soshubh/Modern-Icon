@@ -68,7 +68,7 @@ try {
     assert.equal(await catalog.first().innerText(), expected, query);
   }
   await search.fill("payment");
-  assert.deepEqual(await catalog.allTextContents(), ["Wallet", "CreditCard"]);
+  assert.deepEqual(await catalog.allTextContents(), ["Wallet", "CreditCard", "Contactless"]);
   await page.getByRole("button", { name: "Clear search" }).click();
   assert.equal(await catalog.count(), totalIcons);
   await search.fill("social");
@@ -83,7 +83,9 @@ try {
   assert.equal(await catalog.first().innerText(), "X");
   await search.fill("Life");
   await page.locator("#library button[title=Heart]").waitFor();
-  assert.equal(await page.locator("#library button[title]").count(), 1);
+  assert.deepEqual(await catalog.allTextContents(), ["Heart"]);
+  await search.fill("Buoy");
+  assert.equal(await catalog.first().innerText(), "Buoy");
   await search.fill("not-a-real-icon");
   await page.getByText(/No icons found/).waitFor();
   await search.clear();
@@ -328,11 +330,13 @@ try {
   assert.equal(new Set(installs).size, 8);
   for (const install of installs) assert.ok(full.includes(install), install);
   await page.goto("/");
-  const platforms = page.getByLabel("Choose installation platform");
-  const options = await platforms.locator("option").evaluateAll(items => items.map(item => item.value));
-  assert.equal(options.length, installs.length);
-  for (const option of options) {
-    await platforms.selectOption(option);
+  const platforms = page.getByRole("button", { name: /Choose installation platform/ });
+  await platforms.click();
+  const options = page.getByRole("listbox", { name: "Platform" }).getByRole("option");
+  assert.equal(await options.count(), installs.length);
+  for (let index = 0; index < installs.length; index++) {
+    if (index) await platforms.click();
+    await options.nth(index).click();
     const snippet = await page.locator("code[aria-live]").innerText();
     assert.ok(installs.includes(snippet), snippet);
     const installCopy = page.locator('button[aria-label="Copy install command"], button[aria-label$="setup snippet"]');

@@ -24,7 +24,7 @@ const sections = [
 export default function SwiftUIGuide() {
   const availability = swiftAvailability();
   return (
-    <PlatformGuideLayout title="Modern Icon for SwiftUI"
+    <PlatformGuideLayout platform="swiftui" title="Modern Icon for SwiftUI"
       description="Animated icons for iOS 15+ and macOS 12+. Install with Swift Package Manager and use selection to control the icon appearance."
       sections={sections}>
       <section id="install" className={guideSectionClass}>

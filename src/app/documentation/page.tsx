@@ -1,3 +1,4 @@
+import { PlatformMark } from "@/components/PlatformMark";
 import Link from "next/link";
 import { McpSetup } from "@/components/McpSetup";
 import { guide, mobileGuidePath, mobilePlatforms, objective, offlineInstall, packages, script } from "@/lib/guide";
@@ -45,7 +46,7 @@ export default function Documentation() {
                 const platform = id === "mobile" && mobilePlatforms.find(item => item.setup === text);
                 return platform ? (
                   <div key={platform.id} id={platform.id} className="scroll-mt-8 space-y-2">
-                    <h3 className="font-medium text-accent">{platform.label}</h3>
+                    <h3 className="flex items-center gap-2 font-medium text-accent"><PlatformMark id={platform.id} />{platform.label}</h3>
                     <InstallSnippet value={platform.install} />
                     <p className="break-words text-muted">{text}</p>
                     <div className="flex flex-wrap gap-4 text-sm text-accent">
@@ -60,10 +61,10 @@ export default function Documentation() {
               )}
               {id === "install" && (
                 <div className="divide-y divide-line-strong rounded-xl border border-line-strong bg-surface">
-                  {packages.map(({ label, name, npmUrl, install }) => (
+                  {packages.map(({ label, name, npmUrl, install, framework }) => (
                     <a key={name} href={npmUrl} className="flex items-center justify-between gap-3 px-4 py-3 hover:text-accent">
                       <span>
-                        <span className="block text-sm font-medium">{label}</span>
+                        <span className="flex items-center gap-2 text-sm font-medium"><PlatformMark id={framework} />{label}</span>
                         <code className="break-all text-xs text-muted">{install}</code>
                       </span>
                       <span className="text-sm text-accent">npm ↗</span>

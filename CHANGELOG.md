@@ -22,6 +22,13 @@ React, Vue, Svelte, JavaScript 0.4.1 · Flutter 0.3.0-alpha.3 · React Native 0.
 
 ## Website
 
+### 2026-12-24
+
+- Expanded the gallery from 203 to 526 icons. The 323 additions include navigation controls, weather symbols, design tools and Git actions. Package releases are pending.
+- Added ⌘K and Ctrl+K shortcuts to focus gallery search.
+- Added platform logos and format hints to the homepage installation picker and platform logos to the installation guides.
+- Updated MCP setup with a client picker, highlighted commands and JSON, and one-click copying for the setup prompt and server command.
+
 ### 2026-12-22
 
 - Updated Android Compose installation examples to 0.3.0-alpha.2 on Maven Central.

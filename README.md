@@ -4,6 +4,12 @@ Modern Icon provides animated outline and filled icons for four web and four nat
 
 [Gallery](https://icon.whimsaas.online/) · [Documentation](https://icon.whimsaas.online/documentation) · [Changelog](https://icon.whimsaas.online/changelog) · [AI reference](https://icon.whimsaas.online/ai.txt)
 
+## Catalog preview
+
+The source catalog contains **526 icons**, including [323 additions in seven batches](icon-batches.md). Try `ChevronDown` for navigation, `CalendarCheck` for a confirmed event or `GitBranch` for version control. The additions are pending package releases. Check your installed version before importing a new icon.
+
+Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux to focus gallery search. Choose a platform on the homepage to copy its installation command, or [choose an MCP client](https://icon.whimsaas.online/mcp#connect) for client-specific setup.
+
 ## Icon design guides
 
 [Browse all guides](https://icon.whimsaas.online/guides), learn [how to design a consistent icon set](https://icon.whimsaas.online/iconography) or [create an interactive SVG icon](https://icon.whimsaas.online/create).
@@ -125,6 +131,7 @@ Run `npm ci --legacy-peer-deps` and `npm run dev`. The legacy peer setting accom
 
 - `npm run build:icons` regenerates all four dist directories.
 - `npm run pack:icons` rebuilds and writes all four archives to the repository root.
+- `npm run test:style` checks the catalog against the [icon style guide](ICON-STYLE.md) in Chrome.
 - `npm run test:icons` installs the React archive and checks types, server rendering and SVG files.
 - `npm run test:packages` installs the three other archives and verifies their types and animations in Chrome.
 - `npm run test:web` checks the running gallery in Chrome. Set BASE_URL for a server other than http://localhost:3000.
@@ -156,19 +163,19 @@ New icons automatically include `modern-icon-mcp` in the catalog version PR. For
 3. Review the versions, README updates and changelogs. Merging the version PR authorizes npm publication of changed stable web and MCP versions after checks. The same rule applies to direct version bumps on main. Configure the npm trusted publisher for `release.yml` in `soshubh/Modern-Icon`. MCP uses GitHub OIDC without an npm token.
 4. Follow [native releases](native/RELEASING.md) for native publishing. The Actions summary lists source versions, check results and npm publication outcomes. Manual runs default to checks only. To retry from the corrected commit, start a new run of Modern Icon checks and releases on main and select **Publish missing web and MCP versions to npm**. This checks all platforms and retries the current stable web and MCP versions. Already published versions are skipped.
 
-## Bundle measurements for the 203-icon catalog
+## Bundle measurements for the 526-icon catalog
 
-The React Heart component with motion styles totals **11.2 KB gzip**, excluding React. The full JavaScript web component with all 203 icons and animations totals **49.4 KB gzip**.
+The React Heart component with motion styles totals **12.0 KB gzip**, excluding React. The full JavaScript web component with all 526 icons and animations totals **73.7 KB gzip**.
 
 These measurements use decimal KB and exclude framework runtimes. JavaScript and CSS are compressed separately and their gzip sizes are added together.
 
 | Import pattern | Minified | Gzip |
 | --- | ---: | ---: |
-| JavaScript full catalog (`import "modern-icon"`) | 161.9 KB | 49.4 KB |
-| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 68.0 KB | 14.0 KB |
-| React Heart + styles | 52.4 KB | 11.2 KB |
-| Vue Heart | 68.2 KB | 14.1 KB |
-| Svelte Heart | 68.5 KB | 14.2 KB |
+| JavaScript full catalog (`import "modern-icon"`) | 246.2 KB | 73.7 KB |
+| JavaScript Heart only (`import "modern-icon/icons/heart"`) | 76.3 KB | 14.9 KB |
+| React Heart + styles | 59.1 KB | 12.0 KB |
+| Vue Heart | 76.5 KB | 15.0 KB |
+| Svelte Heart | 76.8 KB | 15.2 KB |
 
 The JavaScript package supports per-icon imports. Vue and Svelte include the shared renderer once and only the imported icon definitions. Run `npm run size` to check for regressions. A passing result means gzip size is within 10% growth of the committed baseline.
 

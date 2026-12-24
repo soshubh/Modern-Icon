@@ -14,6 +14,7 @@
     "build:icons": "node scripts/build-icons.mjs",
     "pack:icons": "npm run build:icons && node scripts/assets.mjs .",
     "test:icons": "node scripts/test-icons.mjs",
+    "test:style": "node scripts/check-style.mjs",
     "predev": "npm run assets",
     "prebuild": "npm run assets",
     "assets": "npm run build:icons && node scripts/assets.mjs",
@@ -29,6 +30,7 @@
   },
   "dependencies": {
     "minisearch": "^7.2.0",
+    "modern-icon-native": "^0.3.0-alpha.5",
     "modern-icon-react": "^0.4.1",
     "next": "16.5.3",
     "react": "19.3.1",

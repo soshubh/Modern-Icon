@@ -1,3 +1,10 @@
+import { icons as batch1Icons } from "./icon-sets/batch-1.ts";
+import { icons as batch2Icons } from "./icon-sets/batch-2.ts";
+import { icons as batch3Icons } from "./icon-sets/batch-3.ts";
+import { icons as batch4Icons } from "./icon-sets/batch-4.ts";
+import { icons as batch5Icons } from "./icon-sets/batch-5.ts";
+import { icons as batch6Icons } from "./icon-sets/batch-6.ts";
+import { icons as batch7Icons } from "./icon-sets/batch-7.ts";
 import type { IconDef, Shape } from "./icon-model.ts";
 export * from "./icon-model.ts";
 import {
@@ -912,4 +919,11 @@ export const ICONS: IconDef[] = [
   ...communicationIcons,
   ...financeIcons,
   ...statusIcons,
+  ...batch1Icons,
+  ...batch2Icons,
+  ...batch3Icons,
+  ...batch4Icons,
+  ...batch5Icons,
+  ...batch6Icons,
+  ...batch7Icons,
 ];

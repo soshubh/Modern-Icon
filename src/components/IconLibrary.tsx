@@ -3,7 +3,7 @@
 import { useActionIcon } from "./useActionIcon";
 import Link from "next/link";
 import { searchIcons } from "@/lib/icon-search";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { DEFAULT_STROKE, ICONS, type IconDef, type IconState, type Variant } from "@/lib/icons";
 import { AnimatedIcon } from "./AnimatedIcon";
 import { useIconState } from "./useIconState";
@@ -38,6 +38,8 @@ export function IconLibrary() {
   const [strokeWidth, setStrokeWidth] = useState(DEFAULT_STROKE);
   const [look, setLook] = useState<PreviewState>("default");
   const library = useRef<HTMLElement>(null);
+  const searchField = useRef<HTMLInputElement>(null);
+  const shortcut = useSyncExternalStore(noSubscription, platformShortcut, () => "⌘K");
   const visible = useVisibleMotion(library);
   const tick = useLoop(visible && preview === "click", REPLAY_MS);
   const replayKey = preview === "click" ? String(tick) : "live";
@@ -46,6 +48,22 @@ export function IconLibrary() {
 
   const selectedIcon = results.find(icon => icon.slug === selected) ?? results[0];
   const stagger = Math.min(45, STAGGER_WINDOW_MS / Math.max(1, results.length - 1));
+
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      const field = searchField.current;
+      if (!field || event.isComposing) return;
+      const shortcut = event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey;
+      const typing = event.key.length === 1 && event.key !== " " && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditable(document.activeElement);
+      if (!shortcut && !typing) return;
+      if (shortcut) event.preventDefault();
+      field.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      field.focus({ preventScroll: true });
+      if (shortcut) field.select();
+    }
+    document.addEventListener("keydown", focusSearch);
+    return () => document.removeEventListener("keydown", focusSearch);
+  }, []);
 
   function selectIcon(slug: string) {
     setSelected(slug);
@@ -72,12 +90,17 @@ export function IconLibrary() {
             {search.glyph}
             <input
               {...search.handlers}
+              ref={searchField}
+              aria-keyshortcuts="Meta+K Control+K"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search icons or keywords"
               aria-label="Search icons"
               className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
             />
+            {!query && (
+              <kbd aria-hidden="true" className="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 font-sans text-[0.6875rem] text-muted max-sm:hidden">{shortcut}</kbd>
+            )}
             {query && (
               <button {...clear.handlers} onClick={() => setQuery("")} aria-label="Clear search" className="-mr-2 grid size-9 shrink-0 place-items-center rounded-full text-muted hover:text-foreground focus-visible:outline-accent">
                 {clear.glyph}
@@ -154,7 +177,7 @@ function IconCard({
       aria-pressed={selected}
       aria-label={icon.name}
       title={icon.name}
-      className="flex h-24 cursor-pointer select-none flex-col items-center justify-center gap-2 rounded-2xl transition-colors hover:bg-surface-2 focus-visible:outline-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
+      className="flex h-24 min-w-0 cursor-pointer select-none flex-col items-center justify-center gap-2 rounded-2xl transition-colors hover:bg-surface-2 focus-visible:outline-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
     >
       <AnimatedIcon
         key={replayKey}
@@ -164,7 +187,7 @@ function IconCard({
         size={GRID_ICON_SIZE}
         delay={forced === "click" ? `${delayMs}ms` : undefined}
       />
-      <span className={`text-xs ${selected ? "text-accent" : "text-muted"}`}>{icon.name}</span>
+      <span className={`max-w-full truncate px-2 text-xs ${selected ? "text-accent" : "text-muted"}`}>{icon.name}</span>
     </button>
   );
 }
@@ -304,3 +327,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
     </div>
   );
 }
+
+const noSubscription = () => () => {};
+const platformShortcut = () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K");
+const isEditable = (element: Element | null) =>
+  element instanceof HTMLElement && (element.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(element.tagName));
