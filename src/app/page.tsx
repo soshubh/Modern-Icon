@@ -42,7 +42,7 @@ export default function Home() {
               Built-in motion for every interaction. Full control over every state.
             </p>
             <p>
-              Explore {ICONS.length} free interactive icons. Download SVG or PNG, or use animated icons across eight web and native platforms.
+              Modern Icon is a free, open-source library of {ICONS.length} interactive icons. Download SVG or PNG, or use animated icons across eight web and native platforms.
             </p>
           </div>
           <HeroStrip />
