@@ -2,6 +2,21 @@
   "name": "modern-icon-vue",
   "version": "0.5.1",
   "description": "Animated outline and filled SVG icons for Vue 3.",
+  "homepage": "https://icon.whimsaas.online/documentation",
+  "bugs": {
+    "url": "https://github.com/soshubh/Modern-Icon/issues"
+  },
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "interactive-icons",
+    "svg-icons",
+    "icon-library",
+    "modern-icon",
+    "vue",
+    "nuxt",
+    "vue-icons"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/soshubh/Modern-Icon.git",

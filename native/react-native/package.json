@@ -2,6 +2,21 @@
   "name": "modern-icon-native",
   "version": "0.3.0-alpha.7",
   "description": "Animated SVG icons for React Native and Expo with tap motion and controlled selection.",
+  "homepage": "https://icon.whimsaas.online/mobile/react-native",
+  "bugs": {
+    "url": "https://github.com/soshubh/Modern-Icon/issues"
+  },
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "interactive-icons",
+    "svg-icons",
+    "icon-library",
+    "modern-icon",
+    "react-native",
+    "expo",
+    "mobile"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/soshubh/Modern-Icon.git",

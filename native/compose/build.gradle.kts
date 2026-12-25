@@ -45,7 +45,7 @@ publishing {
             pom {
                 name.set("Modern Icon Compose")
                 description.set("Animated icons for Android Jetpack Compose with controlled selection.")
-                url.set("https://github.com/soshubh/Modern-Icon")
+                url.set("https://icon.whimsaas.online/mobile/android-compose")
                 licenses {
                     license {
                         name.set("MIT License")

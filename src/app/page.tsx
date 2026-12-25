@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { CopyAiText } from "@/components/CopyAiText";
 import { HeroStrip } from "@/components/HeroStrip";
@@ -8,12 +8,32 @@ import { IconLibrary } from "@/components/IconLibrary";
 import { GuideCards } from "@/components/GuideCards";
 import { ICONS } from "@/lib/icons";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, alternateName: ["ModernIcon", "modern-icon", "Modern Icons"], url: SITE_URL, description: SITE_DESCRIPTION, publisher: { "@id": `${SITE_URL}/#whim` } },
+    { "@type": "Organization", "@id": `${SITE_URL}/#whim`, name: "Whim", url: "https://whimsaas.online", sameAs: ["https://linkedin.com/company/whimsaas"] },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      alternateName: "modern-icon",
+      url: SITE_URL,
+      description: `${ICONS.length} free interactive and animated SVG icons for React, Vue, Svelte, web components, React Native, SwiftUI, Android Compose and Flutter.`,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web, iOS, Android, macOS",
+      license: "https://opensource.org/license/mit",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": `${SITE_URL}/#whim` },
+      sameAs: ["https://github.com/soshubh/Modern-Icon", "https://www.npmjs.com/package/modern-icon-react", "https://pub.dev/packages/modern_icon"],
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main id="library" className="scroll-mt-24 pb-24 pt-8 sm:pt-16 md:pt-24 [--section-space:--spacing(12)] md:[--section-space:--spacing(16)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL,
-      }).replaceAll("<", "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} />
       <div className="flex flex-wrap items-center justify-between gap-6">
         <div className="min-w-0 max-w-md">
           <h1 className="text-4xl font-medium tracking-tight md:text-6xl">Icons that react.</h1>

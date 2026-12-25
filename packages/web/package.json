@@ -2,6 +2,21 @@
   "name": "modern-icon",
   "version": "0.5.1",
   "description": "Animated outline and filled SVG icons for JavaScript.",
+  "homepage": "https://icon.whimsaas.online/documentation",
+  "bugs": {
+    "url": "https://github.com/soshubh/Modern-Icon/issues"
+  },
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "interactive-icons",
+    "svg-icons",
+    "icon-library",
+    "modern-icon",
+    "web-components",
+    "custom-elements",
+    "javascript"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/soshubh/Modern-Icon.git",

@@ -2,6 +2,21 @@
   "name": "modern-icon-react",
   "version": "0.5.1",
   "description": "Animated SVG icons for React and web components, with standalone SVGs and TypeScript types.",
+  "homepage": "https://icon.whimsaas.online/documentation",
+  "bugs": {
+    "url": "https://github.com/soshubh/Modern-Icon/issues"
+  },
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "interactive-icons",
+    "svg-icons",
+    "icon-library",
+    "modern-icon",
+    "react",
+    "nextjs",
+    "react-icons"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/soshubh/Modern-Icon.git",
