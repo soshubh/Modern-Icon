@@ -1,5 +1,11 @@
 # modern-icon-svelte
 
+## 0.5.2
+
+### Patch Changes
+
+- 002c0de: Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
+
 ## 0.5.1
 
 ### Published 2026-12-24 · 17 refined icons

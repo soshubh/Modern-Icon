@@ -142,6 +142,10 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-react?activeTab=versions)
 
+### 0.5.2
+
+- Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
+
 ### 0.5.1 · Published 2026-12-24
 
 - Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
@@ -181,6 +185,10 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 ## Vue
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-vue?activeTab=versions)
+
+### 0.5.2
+
+- Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
 
 ### 0.5.1 · Published 2026-12-24
 
@@ -222,6 +230,10 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 
 [Check published versions](https://www.npmjs.com/package/modern-icon-svelte?activeTab=versions)
 
+### 0.5.2
+
+- Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
+
 ### 0.5.1 · Published 2026-12-24
 
 - Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
@@ -261,6 +273,10 @@ React, Vue, Svelte, JavaScript 0.4.0 · Flutter 0.3.0-alpha.2 · React Native 0.
 ## JavaScript
 
 [Check published versions](https://www.npmjs.com/package/modern-icon?activeTab=versions)
+
+### 0.5.2
+
+- Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
 
 ### 0.5.1 · Published 2026-12-24
 

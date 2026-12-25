@@ -49,10 +49,10 @@ npm install modern-icon-svelte
 
 For offline or local installs only, save the matching archive in vendor/. Run npm install ./vendor/<filename> with the actual filename.
 
-- [modern-icon](https://icon.whimsaas.online/modern-icon-0.5.1.tgz)
-- [modern-icon-react](https://icon.whimsaas.online/modern-icon-react-0.5.1.tgz)
-- [modern-icon-vue](https://icon.whimsaas.online/modern-icon-vue-0.5.1.tgz)
-- [modern-icon-svelte](https://icon.whimsaas.online/modern-icon-svelte-0.5.1.tgz)
+- [modern-icon](https://icon.whimsaas.online/modern-icon-0.5.2.tgz)
+- [modern-icon-react](https://icon.whimsaas.online/modern-icon-react-0.5.2.tgz)
+- [modern-icon-vue](https://icon.whimsaas.online/modern-icon-vue-0.5.2.tgz)
+- [modern-icon-svelte](https://icon.whimsaas.online/modern-icon-svelte-0.5.2.tgz)
 
 ## MCP server
 
@@ -1064,10 +1064,10 @@ Universal 17 refined icons · Published 2026-12-24 · React, Vue, Svelte, JavaSc
 Website Icon gallery and installation guides · 2026-12-24 — Film fills first, then scrolls its dividers upward while the frame stays still. Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark. Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots. FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes. Updated SwiftUI and Android Compose installation examples to 0.3.0-alpha.4. The changelog now shows dates on the right and marks new sections in the sidebar.
 MCP 0.3.1 · Published 2026-12-24 — Film fills first, then scrolls its dividers upward while the frame stays still. Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark. Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots. FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
 Figma Unreleased plugin update · 2026-12-24 — In the preview, Film fills first, then scrolls its dividers upward while the frame stays still. Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark. Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots. FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes. Inserted vectors remain static and editable.
-React 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
-Vue 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
-Svelte 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
-JavaScript 0.5.1 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
+React 0.5.2 — Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
+Vue 0.5.2 — Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
+Svelte 0.5.2 — Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
+JavaScript 0.5.2 — Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
 Flutter 0.3.0-alpha.5 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 React Native 0.3.0-alpha.7 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.
 SwiftUI 0.3.0-alpha.4 · Published 2026-12-24 — Includes all 17 refinements, including Film’s upward scroll, aligned Shuffle arrows and curved Recycle arrows.

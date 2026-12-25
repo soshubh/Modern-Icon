@@ -47,11 +47,8 @@ Use `disabled` to dim the icon and suppress interaction feedback. Disable the pa
 [Request example](https://icon.whimsaas.online/documentation#states) · [Changelog](https://icon.whimsaas.online/changelog#vue)
 
 <!-- latest-release -->
-## Changes in 0.5.1
+## Changes in 0.5.2
 
-### Published 2026-12-24 · 17 refined icons
+### Patch Changes
 
-- Film fills first, then scrolls its dividers upward while the frame stays still.
-- Shuffle’s arrows now align. Recycle has curved turns, Motorcycle has a clearer silhouette and Slack uses a larger mark.
-- Planet, CloudLightning, Store, PieChart and Student have clearer filled shapes. CloudSnow, SunDim and Divide use solid dots.
-- FolderOpen, UserCog, Handshake and Vibrate are easier to read at small sizes.
+- 002c0de: Link each package to the Modern Icon documentation and issue tracker, and add search keywords.
